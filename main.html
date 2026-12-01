@@ -856,11 +856,25 @@
       }
 
       // One result card, same look as your book cards
+            // Books that have their own page in book.html (title -> id in book.html)
+      var BOOK_PAGES = {
+        pickingdaisiesonsundays: "daisies",
+        "thehousemaid'ssecret": "housemaid",
+        theletthemtheory: "let-them",
+        thenightingale: "nightingale",
+        beachread: "beach-read",
+        atomichabits: "atomic-habits",
+        thepsychologyofmoney: "psychology-money",
+      };
+
+      // One result card, same look as your book cards
       function resultCard(b) {
+        var page = BOOK_PAGES[norm(b.title)]; // undefined if the book has no page
         var c = el(
-          "div",
+          page ? "a" : "div", // a link if it has a page, a plain box if not
           "width:195px;background:#fffdf7;border:1px solid #e3d8c8;border-radius:12px;padding:12px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.06)",
         );
+        if (page) c.href = "book.html#" + page;
         var cover = el(
           "div",
           "position:relative;width:130px;height:195px;margin:0 auto;background:#e8d5c4;border-radius:4px;display:flex;align-items:center;justify-content:center;padding:10px;box-sizing:border-box;font-size:13px;color:#640049",
