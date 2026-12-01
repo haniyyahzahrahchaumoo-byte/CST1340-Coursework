@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="style.css" />
+    <title>My Wishlist</title>
+    <style>
+        .wishlist-page {
+            padding: 30px 20px;
+        }
+
+        .wishlist-heading {
+            text-align: center;
+            color: #640049;
+            margin-bottom: 10px;
+        }
+
+        #wishlist-count {
+            text-align: center;
+            color: #6b625c;
+            margin-bottom: 30px;
+        }
+
+        .wishlist-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 22px;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #6b625c;
+            margin: 40px 0;
+        }
+
+        .remove-btn {
+            background-color: #640049;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 9px 16px;
+            cursor: pointer;
+        }
+
+        .remove-btn:hover {
+            background-color: #8a1768;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header-->
+    <section id="top">
+      <div class="header-box">
+        <h1 class="main-title">
+          Bookshop Corner
+        </h1>
+        <p class="tagline">
+          A little corner of endless stories, where books come alive
+        </p>
+      </div>
+
+      <!--Navigation Bar-->
+      <nav class="navbar">
+        <a href="main.html">Home</a>
+        <a href="#newsletter">Newsletter</a>
+        <a href="#contact">Contact Us</a>
+        <a href="#visit">Address</a>
+        <a href="book.html">Our Books</a>
+        <a href="wishlist.html" id="wishlist">Wishlist</a>
+        </nav>
+    </section>
+
+    <!-- Wishlist Page Content -->
+    <main class="wishlist-page">
+        
+        <div class="wishlist-heading">
+            <h1>My Wishlist</h1>
+            <p>Your collection of books is waiting to be discovered</p>
+            <p id="wishlist-count">You have 0 books in your wishlist</p>
+        </div>
+
+        <!--Book Grid-->
+        <section id="wishlist-container" class="wishlist-grid">
+            <!-- Book items will be dynamically added here -->
+        </section>
+
+        <div id="empty-message" class="empty-message">
+            <p>Your wishlist is currently empty.</p>
+            <p>You haven't added any books yet. Explore our collection and find your next favourite read.</p>
+            <a href="main.html#results" class="browse-btn">Explore Books</a>
+        </div>
+
+    </main>
+</body>
+</html>
