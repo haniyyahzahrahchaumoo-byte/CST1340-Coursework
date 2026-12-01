@@ -525,3 +525,34 @@ a.book-card {
   color: inherit;
   text-decoration: none;
 }
+
+/* ---------- Hover effect for search result cards ---------- */
+/* The cards are made by JavaScript inside #results-list,
+   so we select them as "every div directly inside #results-list" */
+#results-list > div {
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+#results-list > div:hover {
+  transform: translateY(-8px);
+  /* !important is needed because the JavaScript gives each card
+     an inline box-shadow, and inline styles beat style.css */
+  box-shadow: 0 14px 24px rgba(100, 0, 73, .18) !important;
+}
+
+/* the cover tilts slightly, like on the home page */
+#results-list img {
+  transition: transform .3s ease;
+}
+
+#results-list > div:hover img {
+  transform: rotate(-2deg) scale(1.04);
+}
+
+/* no animation for people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  #results-list > div,
+  #results-list img {
+    transition: none;
+  }
+}
