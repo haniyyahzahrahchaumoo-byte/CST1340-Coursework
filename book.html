@@ -87,6 +87,8 @@
         border-radius: 10px;
       }
       .badge.soft { background: #e3e9d6; color: #556b2f; }
+      /* style.css places .badge absolutely on the home page cards; here they sit in a normal row */
+      .badges .badge { position: static; }
 
       .info h1 { font-size: 46px; line-height: 1.1; color: #1f1a17; margin: 0 0 8px; }
       .author { font-size: 17px; margin: 0 0 12px; color: #6b625c; }
@@ -110,6 +112,8 @@
         margin: 0;
       }
       .stock::before { content: "\25CF  "; }
+      .stock.out { color: #b23b3b; }
+      .stock.soon { color: #b07a1e; }
 
       /* ---------- stars (grey stars with gold stars on top, cut to a width) ---------- */
       .stars {
@@ -211,7 +215,7 @@
       .review p { margin: 0; font-size: 15px; line-height: 1.6; color: #4a403a; }
       .demo-note { font-size: 12px; color: #8a7d74; margin: 14px 0 0; }
 
-      /* ---------- more books (works as navigation between books) ---------- */
+      /* ---------- more books in the same genre (works as navigation between books) ---------- */
       .more { margin-top: 60px; padding-top: 40px; border-top: 1px solid #e3d8c8; }
       .more h2 { font-size: 30px; margin: 0 0 24px; color: #1f1a17; text-align: center; }
       .more-row { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; }
@@ -247,6 +251,68 @@
       @media (prefers-reduced-motion: reduce) {
         .mini .cover { transition: none; }
       }
+    
+      /* widths for the gold stars and the rating bars (pct-90 = 90% wide) */
+      .pct-0 { width: 0%; }
+      .pct-2 { width: 2%; }
+      .pct-3 { width: 3%; }
+      .pct-4 { width: 4%; }
+      .pct-5 { width: 5%; }
+      .pct-6 { width: 6%; }
+      .pct-7 { width: 7%; }
+      .pct-8 { width: 8%; }
+      .pct-9 { width: 9%; }
+      .pct-10 { width: 10%; }
+      .pct-11 { width: 11%; }
+      .pct-12 { width: 12%; }
+      .pct-14 { width: 14%; }
+      .pct-15 { width: 15%; }
+      .pct-17 { width: 17%; }
+      .pct-18 { width: 18%; }
+      .pct-19 { width: 19%; }
+      .pct-20 { width: 20%; }
+      .pct-21 { width: 21%; }
+      .pct-22 { width: 22%; }
+      .pct-23 { width: 23%; }
+      .pct-24 { width: 24%; }
+      .pct-25 { width: 25%; }
+      .pct-26 { width: 26%; }
+      .pct-28 { width: 28%; }
+      .pct-43 { width: 43%; }
+      .pct-54 { width: 54%; }
+      .pct-56 { width: 56%; }
+      .pct-58 { width: 58%; }
+      .pct-60 { width: 60%; }
+      .pct-61 { width: 61%; }
+      .pct-62 { width: 62%; }
+      .pct-63 { width: 63%; }
+      .pct-64 { width: 64%; }
+      .pct-65 { width: 65%; }
+      .pct-66 { width: 66%; }
+      .pct-67 { width: 67%; }
+      .pct-69 { width: 69%; }
+      .pct-70 { width: 70%; }
+      .pct-71 { width: 71%; }
+      .pct-72 { width: 72%; }
+      .pct-74 { width: 74%; }
+      .pct-75 { width: 75%; }
+      .pct-76 { width: 76%; }
+      .pct-77 { width: 77%; }
+      .pct-78 { width: 78%; }
+      .pct-80 { width: 80%; }
+      .pct-82 { width: 82%; }
+      .pct-83 { width: 83%; }
+      .pct-84 { width: 84%; }
+      .pct-86 { width: 86%; }
+      .pct-88 { width: 88%; }
+      .pct-90 { width: 90%; }
+      .pct-92 { width: 92%; }
+      .pct-94 { width: 94%; }
+      .pct-96 { width: 96%; }
+      .pct-100 { width: 100%; }
+
+      /* footer text centred on this page */
+      #contact p { text-align: center; }
     </style>
   </head>
 
@@ -257,190 +323,208 @@
         <p class="tagline">A little corner of endless stories, where books come alive</p>
       </div>
       <nav class="navbar">
-        <a href="main.html#top">Home</a>
+        <a href="main.html">Home</a>
         <a href="main.html#newsletter">Newsletter</a>
         <a href="main.html#contact">Contact Us</a>
         <a href="main.html#visit">Address</a>
-        <a href="books.xml">Our Books</a>
+        <a href="main.html#results">Our Books</a>
       </nav>
     </section>
 
     <main>
-      <p class="no-book">Choose a book below to see its details.</p>
+      <p class="no-book">Choose a book from <a href="main.html#results">Our Books</a> to see its details.</p>
+      <!-- One <article> per book in books.xml. The id is "isbn-" + the book's ISBN,
+           so main.html can link to book.html#isbn-9780553213102 and so on. -->
 
-      <!-- ===================== PICKING DAISIES ON SUNDAYS ===================== -->
-      <!-- Placeholder book: replace the synopsis and details with the real ones -->
-      <article class="book-page" id="daisies">
-        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#new">New Arrivals</a> / <span>Picking Daisies on Sundays</span></nav>
+      <!-- ===================== PRIDE AND PREJUDICE (book 1 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9780553213102">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>Pride and Prejudice</span></nav>
         <div class="hero">
           <div class="cover-panel">
-            <div class="cover">Picking Daisies on Sundays
-              <img src="https://covers.openlibrary.org/b/isbn/9798396490833-L.jpg" alt="Cover of Picking Daisies on Sundays" />
-            </div>
+            <div class="cover">Pride and Prejudice<img src="https://covers.openlibrary.org/b/isbn/9780553213102-L.jpg" alt="Cover of Pride and Prejudice" /></div>
           </div>
           <div class="info">
-            <div class="badges"><span class="badge">NEW</span><span class="badge soft">Fiction</span></div>
-            <h1>Picking Daisies on Sundays</h1>
-            <p class="author">by <strong>Liana Cincotti</strong></p>
+            <div class="badges"><span class="badge soft">Romance</span></div>
+            <h1>Pride and Prejudice</h1>
+            <p class="author">by <strong>Jane Austen</strong></p>
             <div class="rating-line">
-              <span class="stars"><span class="fill" style="width:92%">★★★★★</span>★★★★★</span>
-              <b>4.6</b> · 26 reviews
+              <span class="stars"><span class="fill pct-94">★★★★★</span>★★★★★</span>
+              <b>4.7</b> · 53 reviews
             </div>
-            <p class="hook">A quiet, hopeful story about slowing down and noticing the small things.</p>
-            <p class="stock">Available at our Caudan Waterfront shop</p>
+            <p class="hook">First impressions can be very, very wrong.</p>
+            <p class="stock">In stock at our Caudan Waterfront shop</p>
           </div>
         </div>
         <div class="about">
           <div class="synopsis">
             <h2>Synopsis</h2>
-            <p>Write the book's synopsis here. Two or three short paragraphs work best: who the story is about, what changes in their life, and what kind of feeling the book leaves you with.</p>
+            <p>Elizabeth Bennet is one of five sisters, and their mother is determined to see every one of them married. At a local ball Elizabeth meets the wealthy Mr Darcy, finds him proud and rude, and decides she dislikes him completely.</p>
+            <p>As misunderstandings, family scandals and a very surprising proposal pile up, both of them have to face their own pride and their own prejudice. Witty and sharp, it is still one of the best-loved love stories ever written.</p>
           </div>
           <div class="details">
             <h2>Details</h2>
             <table>
-              <tr><td>Author</td><td>Liana Cincotti</td></tr>
-              <tr><td>Genre</td><td>Fiction</td></tr>
-              <tr><td>ISBN-13</td><td>979-8-39-649083-3</td></tr>
-              <tr><td>Publisher</td><td>Add publisher</td></tr>
-              <tr><td>First published</td><td>Add year</td></tr>
-              <tr><td>Language</td><td>English</td></tr>
-              <tr><td>Price in store</td><td>Rs 450</td></tr>
+              <tr><td>Author</td><td>Jane Austen</td></tr>
+              <tr><td>Category</td><td>Fiction</td></tr>
+              <tr><td>Genre</td><td>Romance</td></tr>
+              <tr><td>ISBN-13</td><td>9780553213102</td></tr>
+              <tr><td>Publisher</td><td>Bantam Classic</td></tr>
+              <tr><td>Published</td><td>1 March 2003</td></tr>
+              <tr><td>Availability</td><td>In Stock</td></tr>
+              <tr><td>Price in store</td><td>Rs 600</td></tr>
             </table>
           </div>
         </div>
         <div class="reviews">
           <div class="summary">
             <h2>Reader reviews</h2>
-            <div class="big-score">4.6</div>
-            <span class="stars"><span class="fill" style="width:92%">★★★★★</span>★★★★★</span>
-            <p class="based">Based on 26 reviews</p>
-            <div class="bar-row"><span>5 star</span><div class="bar"><span style="width:69%"></span></div><span>18</span></div>
-            <div class="bar-row"><span>4 star</span><div class="bar"><span style="width:23%"></span></div><span>6</span></div>
-            <div class="bar-row"><span>3 star</span><div class="bar"><span style="width:8%"></span></div><span>2</span></div>
-            <div class="bar-row"><span>2 star</span><div class="bar"><span style="width:0%"></span></div><span>0</span></div>
-            <div class="bar-row"><span>1 star</span><div class="bar"><span style="width:0%"></span></div><span>0</span></div>
+            <div class="big-score">4.7</div>
+            <span class="stars"><span class="fill pct-94">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 53 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-77"></span></div><span>41</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-17"></span></div><span>9</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-4"></span></div><span>2</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-2"></span></div><span>1</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
             <p class="demo-note">Example reviews for this coursework site.</p>
           </div>
           <div class="review-list">
             <div class="review">
-              <div class="review-top"><div class="avatar">AL</div><div class="who">Aisha L.<small>October 12, 2026</small></div><span class="stars"><span class="fill" style="width:100%">★★★★★</span>★★★★★</span></div>
-              <h3>A perfect Sunday read</h3>
-              <p>Gentle and warm. I read it in one afternoon with a cup of tea.</p>
+              <div class="review-top"><div class="avatar">AD</div><div class="who">Amelia D.<small>November 21, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Funnier than I expected</h3>
+              <p>Elizabeth is so sharp. I laughed out loud more than once.</p>
             </div>
             <div class="review">
-              <div class="review-top"><div class="avatar">RK</div><div class="who">Ravi K.<small>September 28, 2026</small></div><span class="stars"><span class="fill" style="width:80%">★★★★★</span>★★★★★</span></div>
-              <h3>Lovely, if a little slow</h3>
-              <p>The middle drags a bit, but the ending made it worth it.</p>
+              <div class="review-top"><div class="avatar">HB</div><div class="who">Hassan B.<small>October 4, 2026</small></div><span class="stars"><span class="fill pct-80">★★★★★</span>★★★★★</span></div>
+              <h3>A classic for a reason</h3>
+              <p>The language takes a few chapters to get used to, then you are hooked.</p>
             </div>
           </div>
         </div>
+        <section class="more">
+          <h2>More Romance books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9780743477116"><div class="cover">Romeo and Juliet<img src="https://covers.openlibrary.org/b/isbn/9780743477116-M.jpg" alt="" /></div>Romeo and Juliet</a>
+          <a class="mini" href="#isbn-9781984806734"><div class="cover">Beach Read<img src="https://covers.openlibrary.org/b/isbn/9781984806734-M.jpg" alt="" /></div>Beach Read</a>
+          <a class="mini" href="#isbn-9781534467637"><div class="cover">Better Than The Movies<img src="https://covers.openlibrary.org/b/isbn/9781534467637-M.jpg" alt="" /></div>Better Than The Movies</a>
+          <a class="mini" href="#isbn-9798396490833"><div class="cover">Picking Daisies on Sundays<img src="https://covers.openlibrary.org/b/isbn/9798396490833-M.jpg" alt="" /></div>Picking Daisies on Sundays</a>
+          <a class="mini" href="#isbn-9780593334836"><div class="cover">Book Lovers<img src="https://covers.openlibrary.org/b/isbn/9780593334836-M.jpg" alt="" /></div>Book Lovers</a>
+          <a class="mini" href="#isbn-9780593438534"><div class="cover">Every Summer After<img src="https://covers.openlibrary.org/b/isbn/9780593438534-M.jpg" alt="" /></div>Every Summer After</a>
+          </div>
+        </section>
       </article>
-
-      <!-- ===================== THE HOUSEMAID'S SECRET ===================== -->
-      <article class="book-page" id="housemaid">
-        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#new">New Arrivals</a> / <span>The Housemaid's Secret</span></nav>
+      <!-- ===================== ROMEO AND JULIET (book 2 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9780743477116">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>Romeo and Juliet</span></nav>
         <div class="hero">
           <div class="cover-panel">
-            <div class="cover">The Housemaid's Secret
-              <img src="https://covers.openlibrary.org/b/isbn/9780349132617-L.jpg" alt="Cover of The Housemaid's Secret" />
-            </div>
+            <div class="cover">Romeo and Juliet<img src="https://covers.openlibrary.org/b/isbn/9780743477116-L.jpg" alt="Cover of Romeo and Juliet" /></div>
           </div>
           <div class="info">
-            <div class="badges"><span class="badge">NEW</span><span class="badge soft">Mystery</span></div>
-            <h1>The Housemaid's Secret</h1>
-            <p class="author">by <strong>Freida McFadden</strong></p>
+            <div class="badges"><span class="badge soft">Romance</span></div>
+            <h1>Romeo and Juliet</h1>
+            <p class="author">by <strong>William Shakespeare</strong></p>
             <div class="rating-line">
-              <span class="stars"><span class="fill" style="width:90%">★★★★★</span>★★★★★</span>
-              <b>4.5</b> · 45 reviews
+              <span class="stars"><span class="fill pct-86">★★★★★</span>★★★★★</span>
+              <b>4.3</b> · 38 reviews
             </div>
-            <p class="hook">A new job in a Manhattan penthouse, and a locked guest room nobody talks about.</p>
-            <p class="stock">Available at our Caudan Waterfront shop</p>
+            <p class="hook">Two young lovers from two families at war.</p>
+            <p class="stock out">Out of stock at the moment. Ask us and we can order a copy in.</p>
           </div>
         </div>
         <div class="about">
           <div class="synopsis">
             <h2>Synopsis</h2>
-            <p>Millie is trying to keep her past behind her, so a cleaning job with the wealthy Garrick family looks like a lucky break. The only rule is to leave Mrs Garrick alone. Her husband says she is unwell and must not be disturbed in the guest room.</p>
-            <p>But Millie hears crying behind the door, and the small things she notices around the apartment do not add up. The more she learns, the more she is pulled into a secret that could put her own life at risk. This is the second book in the Housemaid series.</p>
+            <p>In Verona, the Montagues and the Capulets have hated each other for generations. When Romeo, a Montague, meets Juliet, a Capulet, at a masked party, they fall in love at first sight and marry in secret.</p>
+            <p>A street fight, a banishment and a desperate plan follow one after another in Shakespeare&#x27;s famous tragedy about young love, rushing into things, and the cost of old hatreds.</p>
           </div>
           <div class="details">
             <h2>Details</h2>
             <table>
-              <tr><td>Author</td><td>Freida McFadden</td></tr>
-              <tr><td>Genre</td><td>Mystery / Thriller</td></tr>
-              <tr><td>Series</td><td>The Housemaid, book 2</td></tr>
-              <tr><td>ISBN-13</td><td>978-0-349-13261-7</td></tr>
-              <tr><td>Publisher</td><td>Sphere</td></tr>
-              <tr><td>First published</td><td>2023</td></tr>
-              <tr><td>Language</td><td>English</td></tr>
-              <tr><td>Price in store</td><td>Rs 650</td></tr>
+              <tr><td>Author</td><td>William Shakespeare</td></tr>
+              <tr><td>Category</td><td>Fiction</td></tr>
+              <tr><td>Genre</td><td>Romance</td></tr>
+              <tr><td>ISBN-13</td><td>9780743477116</td></tr>
+              <tr><td>Publisher</td><td>Washington Square Press</td></tr>
+              <tr><td>Published</td><td>1 January 2002</td></tr>
+              <tr><td>Availability</td><td>Out of Stock</td></tr>
+              <tr><td>Price in store</td><td>Rs 500</td></tr>
             </table>
           </div>
         </div>
         <div class="reviews">
           <div class="summary">
             <h2>Reader reviews</h2>
-            <div class="big-score">4.5</div>
-            <span class="stars"><span class="fill" style="width:90%">★★★★★</span>★★★★★</span>
-            <p class="based">Based on 45 reviews</p>
-            <div class="bar-row"><span>5 star</span><div class="bar"><span style="width:67%"></span></div><span>30</span></div>
-            <div class="bar-row"><span>4 star</span><div class="bar"><span style="width:22%"></span></div><span>10</span></div>
-            <div class="bar-row"><span>3 star</span><div class="bar"><span style="width:7%"></span></div><span>3</span></div>
-            <div class="bar-row"><span>2 star</span><div class="bar"><span style="width:2%"></span></div><span>1</span></div>
-            <div class="bar-row"><span>1 star</span><div class="bar"><span style="width:2%"></span></div><span>1</span></div>
+            <div class="big-score">4.3</div>
+            <span class="stars"><span class="fill pct-86">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 38 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-58"></span></div><span>22</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-26"></span></div><span>10</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-11"></span></div><span>4</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-3"></span></div><span>1</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-3"></span></div><span>1</span></div>
             <p class="demo-note">Example reviews for this coursework site.</p>
           </div>
           <div class="review-list">
             <div class="review">
-              <div class="review-top"><div class="avatar">NP</div><div class="who">Nadia P.<small>November 3, 2026</small></div><span class="stars"><span class="fill" style="width:100%">★★★★★</span>★★★★★</span></div>
-              <h3>Could not put it down</h3>
-              <p>Short chapters, big twists. I stayed up far too late finishing it.</p>
+              <div class="review-top"><div class="avatar">CP</div><div class="who">Chloe P.<small>November 2, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Great edition for school</h3>
+              <p>The notes on each page explain the old words. It made studying it so much easier.</p>
             </div>
             <div class="review">
-              <div class="review-top"><div class="avatar">JM</div><div class="who">Jason M.<small>October 19, 2026</small></div><span class="stars"><span class="fill" style="width:80%">★★★★★</span>★★★★★</span></div>
-              <h3>Read the first book before this one</h3>
-              <p>Fun on its own, but it is much better if you already know Millie's story.</p>
+              <div class="review-top"><div class="avatar">VR</div><div class="who">Vikash R.<small>September 30, 2026</small></div><span class="stars"><span class="fill pct-80">★★★★★</span>★★★★★</span></div>
+              <h3>Better on a second read</h3>
+              <p>I did not enjoy it in class but loved it reading it again on my own.</p>
             </div>
           </div>
         </div>
+        <section class="more">
+          <h2>More Romance books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9780553213102"><div class="cover">Pride and Prejudice<img src="https://covers.openlibrary.org/b/isbn/9780553213102-M.jpg" alt="" /></div>Pride and Prejudice</a>
+          <a class="mini" href="#isbn-9781984806734"><div class="cover">Beach Read<img src="https://covers.openlibrary.org/b/isbn/9781984806734-M.jpg" alt="" /></div>Beach Read</a>
+          <a class="mini" href="#isbn-9781534467637"><div class="cover">Better Than The Movies<img src="https://covers.openlibrary.org/b/isbn/9781534467637-M.jpg" alt="" /></div>Better Than The Movies</a>
+          <a class="mini" href="#isbn-9798396490833"><div class="cover">Picking Daisies on Sundays<img src="https://covers.openlibrary.org/b/isbn/9798396490833-M.jpg" alt="" /></div>Picking Daisies on Sundays</a>
+          <a class="mini" href="#isbn-9780593334836"><div class="cover">Book Lovers<img src="https://covers.openlibrary.org/b/isbn/9780593334836-M.jpg" alt="" /></div>Book Lovers</a>
+          <a class="mini" href="#isbn-9780593438534"><div class="cover">Every Summer After<img src="https://covers.openlibrary.org/b/isbn/9780593438534-M.jpg" alt="" /></div>Every Summer After</a>
+          </div>
+        </section>
       </article>
-
-      <!-- ===================== THE LET THEM THEORY ===================== -->
-      <article class="book-page" id="let-them">
-        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#new">New Arrivals</a> / <span>The Let Them Theory</span></nav>
+      <!-- ===================== BEACH READ (book 3 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9781984806734">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>Beach Read</span></nav>
         <div class="hero">
           <div class="cover-panel">
-            <div class="cover">The Let Them Theory
-              <img src="https://covers.openlibrary.org/b/isbn/9781401971373-L.jpg" alt="Cover of The Let Them Theory" />
-            </div>
+            <div class="cover">Beach Read<img src="https://covers.openlibrary.org/b/isbn/9781984806734-L.jpg" alt="Cover of Beach Read" /></div>
           </div>
           <div class="info">
-            <div class="badges"><span class="badge">NEW</span><span class="badge soft">Self-Help</span></div>
-            <h1>The Let Them Theory</h1>
-            <p class="author">by <strong>Mel Robbins</strong></p>
+            <div class="badges"><span class="badge">BEST SELLER</span><span class="badge soft">Romance</span></div>
+            <h1>Beach Read</h1>
+            <p class="author">by <strong>Emily Henry</strong></p>
             <div class="rating-line">
-              <span class="stars"><span class="fill" style="width:90%">★★★★★</span>★★★★★</span>
-              <b>4.5</b> · 35 reviews
+              <span class="stars"><span class="fill pct-90">★★★★★</span>★★★★★</span>
+              <b>4.5</b> · 40 reviews
             </div>
-            <p class="hook">Two simple words for letting go of what other people think and do.</p>
-            <p class="stock">Available at our Caudan Waterfront shop</p>
+            <p class="hook">Two writers, one summer, and a bet to swap genres.</p>
+            <p class="stock">In stock at our Caudan Waterfront shop</p>
           </div>
         </div>
         <div class="about">
           <div class="synopsis">
             <h2>Synopsis</h2>
-            <p>Much of our stress comes from trying to control things we cannot control: other people's opinions, choices and moods. Mel Robbins' idea is simple. Let them. Let people think, feel and act the way they want, and stop spending your energy trying to change them.</p>
-            <p>The second half of the idea is "Let me": take that energy back and use it on your own goals, habits and relationships. The book uses real stories and research to show how the idea works with friends, family, work and dating.</p>
+            <p>January Andrews writes happy-ever-after romance novels, but after a hard year she no longer believes in them. With a deadline coming and no ideas, she moves into her late father&#x27;s lake house for the summer.</p>
+            <p>Her neighbour turns out to be Gus Everett, a serious literary writer and her old college rival. Both are stuck, so they make a deal: she will write something dark and literary, and he will try a romance. What starts as a game slowly becomes something much more real.</p>
           </div>
           <div class="details">
             <h2>Details</h2>
             <table>
-              <tr><td>Author</td><td>Mel Robbins</td></tr>
-              <tr><td>Genre</td><td>Self-Help</td></tr>
-              <tr><td>ISBN-13</td><td>978-1-4019-7137-3</td></tr>
-              <tr><td>Publisher</td><td>Hay House</td></tr>
-              <tr><td>First published</td><td>2024</td></tr>
-              <tr><td>Language</td><td>English</td></tr>
+              <tr><td>Author</td><td>Emily Henry</td></tr>
+              <tr><td>Category</td><td>Fiction</td></tr>
+              <tr><td>Genre</td><td>Romance</td></tr>
+              <tr><td>ISBN-13</td><td>9781984806734</td></tr>
+              <tr><td>Publisher</td><td>Berkley</td></tr>
+              <tr><td>Published</td><td>19 May 2020</td></tr>
+              <tr><td>Availability</td><td>In Stock</td></tr>
               <tr><td>Price in store</td><td>Rs 550</td></tr>
             </table>
           </div>
@@ -449,49 +533,975 @@
           <div class="summary">
             <h2>Reader reviews</h2>
             <div class="big-score">4.5</div>
-            <span class="stars"><span class="fill" style="width:90%">★★★★★</span>★★★★★</span>
-            <p class="based">Based on 35 reviews</p>
-            <div class="bar-row"><span>5 star</span><div class="bar"><span style="width:63%"></span></div><span>22</span></div>
-            <div class="bar-row"><span>4 star</span><div class="bar"><span style="width:26%"></span></div><span>9</span></div>
-            <div class="bar-row"><span>3 star</span><div class="bar"><span style="width:9%"></span></div><span>3</span></div>
-            <div class="bar-row"><span>2 star</span><div class="bar"><span style="width:3%"></span></div><span>1</span></div>
-            <div class="bar-row"><span>1 star</span><div class="bar"><span style="width:0%"></span></div><span>0</span></div>
+            <span class="stars"><span class="fill pct-90">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 40 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-62"></span></div><span>25</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-25"></span></div><span>10</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-10"></span></div><span>4</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-2"></span></div><span>1</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
             <p class="demo-note">Example reviews for this coursework site.</p>
           </div>
           <div class="review-list">
             <div class="review">
-              <div class="review-top"><div class="avatar">SB</div><div class="who">Sarah B.<small>November 10, 2026</small></div><span class="stars"><span class="fill" style="width:100%">★★★★★</span>★★★★★</span></div>
-              <h3>Changed how I deal with people</h3>
-              <p>Simple idea, but I catch myself using it every single day now.</p>
+              <div class="review-top"><div class="avatar">EC</div><div class="who">Elena C.<small>November 8, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Funny and surprisingly deep</h3>
+              <p>I expected a light romance and got a story about grief too. Loved it.</p>
             </div>
             <div class="review">
-              <div class="review-top"><div class="avatar">DT</div><div class="who">Dev T.<small>October 2, 2026</small></div><span class="stars"><span class="fill" style="width:60%">★★★★★</span>★★★★★</span></div>
-              <h3>Good, but repetitive</h3>
-              <p>The main idea is great. The book could have been half as long.</p>
+              <div class="review-top"><div class="avatar">TR</div><div class="who">Tina R.<small>September 21, 2026</small></div><span class="stars"><span class="fill pct-80">★★★★★</span>★★★★★</span></div>
+              <h3>Great banter</h3>
+              <p>The arguments between January and Gus are the best part of the book.</p>
             </div>
           </div>
         </div>
+        <section class="more">
+          <h2>More Romance books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9780553213102"><div class="cover">Pride and Prejudice<img src="https://covers.openlibrary.org/b/isbn/9780553213102-M.jpg" alt="" /></div>Pride and Prejudice</a>
+          <a class="mini" href="#isbn-9780743477116"><div class="cover">Romeo and Juliet<img src="https://covers.openlibrary.org/b/isbn/9780743477116-M.jpg" alt="" /></div>Romeo and Juliet</a>
+          <a class="mini" href="#isbn-9781534467637"><div class="cover">Better Than The Movies<img src="https://covers.openlibrary.org/b/isbn/9781534467637-M.jpg" alt="" /></div>Better Than The Movies</a>
+          <a class="mini" href="#isbn-9798396490833"><div class="cover">Picking Daisies on Sundays<img src="https://covers.openlibrary.org/b/isbn/9798396490833-M.jpg" alt="" /></div>Picking Daisies on Sundays</a>
+          <a class="mini" href="#isbn-9780593334836"><div class="cover">Book Lovers<img src="https://covers.openlibrary.org/b/isbn/9780593334836-M.jpg" alt="" /></div>Book Lovers</a>
+          <a class="mini" href="#isbn-9780593438534"><div class="cover">Every Summer After<img src="https://covers.openlibrary.org/b/isbn/9780593438534-M.jpg" alt="" /></div>Every Summer After</a>
+          </div>
+        </section>
       </article>
-
-      <!-- ===================== THE NIGHTINGALE ===================== -->
-      <article class="book-page" id="nightingale">
-        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#new">New Arrivals</a> / <span>The Nightingale</span></nav>
+      <!-- ===================== BETTER THAN THE MOVIES (book 4 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9781534467637">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>Better Than The Movies</span></nav>
         <div class="hero">
           <div class="cover-panel">
-            <div class="cover">The Nightingale
-              <img src="https://covers.openlibrary.org/b/isbn/9780312577223-L.jpg" alt="Cover of The Nightingale" />
+            <div class="cover">Better Than The Movies<img src="https://covers.openlibrary.org/b/isbn/9781534467637-L.jpg" alt="Cover of Better Than The Movies" /></div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge soft">Romance</span></div>
+            <h1>Better Than The Movies</h1>
+            <p class="author">by <strong>Lynn Painter</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill pct-92">★★★★★</span>★★★★★</span>
+              <b>4.6</b> · 42 reviews
             </div>
+            <p class="hook">A hopeless romantic, a childhood crush, and the annoying boy next door.</p>
+            <p class="stock">In stock at our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>Liz Buxbaum loves romantic comedies and wants a movie-perfect love story of her own. When her childhood crush Michael moves back to town, she has one last chance to win him over before graduation.</p>
+            <p>To get close to him she asks for help from Wes Bennett, the neighbour who has annoyed her for years. As they set up meet-cutes and grand gestures, Liz starts to wonder whether the romance she wanted was next door the whole time.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Lynn Painter</td></tr>
+              <tr><td>Category</td><td>Fiction</td></tr>
+              <tr><td>Genre</td><td>Romance</td></tr>
+              <tr><td>ISBN-13</td><td>9781534467637</td></tr>
+              <tr><td>Publisher</td><td>Simon and Schuster</td></tr>
+              <tr><td>Published</td><td>26 July 2022</td></tr>
+              <tr><td>Availability</td><td>In Stock</td></tr>
+              <tr><td>Price in store</td><td>Rs 500</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.6</div>
+            <span class="stars"><span class="fill pct-92">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 42 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-71"></span></div><span>30</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-21"></span></div><span>9</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-7"></span></div><span>3</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">ZK</div><div class="who">Zara K.<small>November 12, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Pure comfort read</h3>
+              <p>Every chapter felt like a romcom. Wes is the best.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">MT</div><div class="who">Mitchell T.<small>October 18, 2026</small></div><span class="stars"><span class="fill pct-80">★★★★★</span>★★★★★</span></div>
+              <h3>Cute and quick</h3>
+              <p>Predictable, but in the best way. I finished it in two days.</p>
+            </div>
+          </div>
+        </div>
+        <section class="more">
+          <h2>More Romance books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9780553213102"><div class="cover">Pride and Prejudice<img src="https://covers.openlibrary.org/b/isbn/9780553213102-M.jpg" alt="" /></div>Pride and Prejudice</a>
+          <a class="mini" href="#isbn-9780743477116"><div class="cover">Romeo and Juliet<img src="https://covers.openlibrary.org/b/isbn/9780743477116-M.jpg" alt="" /></div>Romeo and Juliet</a>
+          <a class="mini" href="#isbn-9781984806734"><div class="cover">Beach Read<img src="https://covers.openlibrary.org/b/isbn/9781984806734-M.jpg" alt="" /></div>Beach Read</a>
+          <a class="mini" href="#isbn-9798396490833"><div class="cover">Picking Daisies on Sundays<img src="https://covers.openlibrary.org/b/isbn/9798396490833-M.jpg" alt="" /></div>Picking Daisies on Sundays</a>
+          <a class="mini" href="#isbn-9780593334836"><div class="cover">Book Lovers<img src="https://covers.openlibrary.org/b/isbn/9780593334836-M.jpg" alt="" /></div>Book Lovers</a>
+          <a class="mini" href="#isbn-9780593438534"><div class="cover">Every Summer After<img src="https://covers.openlibrary.org/b/isbn/9780593438534-M.jpg" alt="" /></div>Every Summer After</a>
+          </div>
+        </section>
+      </article>
+      <!-- ===================== PICKING DAISIES ON SUNDAYS (book 5 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9798396490833">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>Picking Daisies on Sundays</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">Picking Daisies on Sundays<img src="https://covers.openlibrary.org/b/isbn/9798396490833-L.jpg" alt="Cover of Picking Daisies on Sundays" /></div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge">NEW</span><span class="badge soft">Romance</span></div>
+            <h1>Picking Daisies on Sundays</h1>
+            <p class="author">by <strong>Liana Cincotti</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill pct-92">★★★★★</span>★★★★★</span>
+              <b>4.6</b> · 26 reviews
+            </div>
+            <p class="hook">A new romance from Liana Cincotti.</p>
+            <p class="stock">In stock at our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>Synopsis coming soon.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Liana Cincotti</td></tr>
+              <tr><td>Category</td><td>Fiction</td></tr>
+              <tr><td>Genre</td><td>Romance</td></tr>
+              <tr><td>ISBN-13</td><td>9798396490833</td></tr>
+              <tr><td>Publisher</td><td>Forever</td></tr>
+              <tr><td>Published</td><td>17 February 2026</td></tr>
+              <tr><td>Availability</td><td>In Stock</td></tr>
+              <tr><td>Price in store</td><td>Rs 450</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.6</div>
+            <span class="stars"><span class="fill pct-92">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 26 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-69"></span></div><span>18</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-23"></span></div><span>6</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-8"></span></div><span>2</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">AL</div><div class="who">Aisha L.<small>October 12, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>A perfect Sunday read</h3>
+              <p>Gentle and warm. I read it in one afternoon with a cup of tea.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">RK</div><div class="who">Ravi K.<small>September 28, 2026</small></div><span class="stars"><span class="fill pct-80">★★★★★</span>★★★★★</span></div>
+              <h3>Lovely, if a little slow</h3>
+              <p>The middle drags a bit, but the ending made it worth it.</p>
+            </div>
+          </div>
+        </div>
+        <section class="more">
+          <h2>More Romance books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9780553213102"><div class="cover">Pride and Prejudice<img src="https://covers.openlibrary.org/b/isbn/9780553213102-M.jpg" alt="" /></div>Pride and Prejudice</a>
+          <a class="mini" href="#isbn-9780743477116"><div class="cover">Romeo and Juliet<img src="https://covers.openlibrary.org/b/isbn/9780743477116-M.jpg" alt="" /></div>Romeo and Juliet</a>
+          <a class="mini" href="#isbn-9781984806734"><div class="cover">Beach Read<img src="https://covers.openlibrary.org/b/isbn/9781984806734-M.jpg" alt="" /></div>Beach Read</a>
+          <a class="mini" href="#isbn-9781534467637"><div class="cover">Better Than The Movies<img src="https://covers.openlibrary.org/b/isbn/9781534467637-M.jpg" alt="" /></div>Better Than The Movies</a>
+          <a class="mini" href="#isbn-9780593334836"><div class="cover">Book Lovers<img src="https://covers.openlibrary.org/b/isbn/9780593334836-M.jpg" alt="" /></div>Book Lovers</a>
+          <a class="mini" href="#isbn-9780593438534"><div class="cover">Every Summer After<img src="https://covers.openlibrary.org/b/isbn/9780593438534-M.jpg" alt="" /></div>Every Summer After</a>
+          </div>
+        </section>
+      </article>
+      <!-- ===================== THE HOUSEMAID (book 6 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9781538742570">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>The Housemaid</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">The Housemaid<img src="https://covers.openlibrary.org/b/isbn/9781538742570-L.jpg" alt="Cover of The Housemaid" /></div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge soft">Mystery</span></div>
+            <h1>The Housemaid</h1>
+            <p class="author">by <strong>Freida McFadden</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill pct-92">★★★★★</span>★★★★★</span>
+              <b>4.6</b> · 65 reviews
+            </div>
+            <p class="hook">Her new room is in the attic, and the door locks from the outside.</p>
+            <p class="stock">In stock at our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>Millie has just been released from prison and has nowhere to go, so a live-in cleaning job with the wealthy Winchester family feels like a fresh start. Her tiny room is in the attic, and the door only locks from the outside.</p>
+            <p>Nina Winchester is moody and cruel, and her husband Andrew seems kind and charming. But nothing in the house is what it seems, and its secrets turn out to be far more dangerous than Millie&#x27;s own. This is the first book in the Housemaid series.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Freida McFadden</td></tr>
+              <tr><td>Category</td><td>Fiction</td></tr>
+              <tr><td>Genre</td><td>Mystery</td></tr>
+              <tr><td>ISBN-13</td><td>9781538742570</td></tr>
+              <tr><td>Publisher</td><td>Grand Central Publishing</td></tr>
+              <tr><td>Published</td><td>23 August 2022</td></tr>
+              <tr><td>Availability</td><td>In Stock</td></tr>
+              <tr><td>Price in store</td><td>Rs 600</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.6</div>
+            <span class="stars"><span class="fill pct-92">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 65 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-74"></span></div><span>48</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-18"></span></div><span>12</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-5"></span></div><span>3</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-2"></span></div><span>1</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-2"></span></div><span>1</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">FZ</div><div class="who">Fatima Z.<small>November 25, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>That twist!</h3>
+              <p>I did not see it coming at all. Read it in one night.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">DO</div><div class="who">Daniel O.<small>October 9, 2026</small></div><span class="stars"><span class="fill pct-80">★★★★★</span>★★★★★</span></div>
+              <h3>Very addictive</h3>
+              <p>Short chapters make it impossible to stop reading.</p>
+            </div>
+          </div>
+        </div>
+        <section class="more">
+          <h2>More Mystery books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9780593374238"><div class="cover">The Reappearance of Rachel Price<img src="https://covers.openlibrary.org/b/isbn/9780593374238-M.jpg" alt="" /></div>The Reappearance of Rachel Price</a>
+          <a class="mini" href="#isbn-9780743477154"><div class="cover">Postmortem<img src="https://covers.openlibrary.org/b/isbn/9780743477154-M.jpg" alt="" /></div>Postmortem</a>
+          <a class="mini" href="#isbn-9780007119318"><div class="cover">Murder on the Orient Express<img src="https://covers.openlibrary.org/b/isbn/9780007119318-M.jpg" alt="" /></div>Murder on the Orient Express</a>
+          <a class="mini" href="#isbn-9781420925531"><div class="cover">A Study in Scarlet<img src="https://covers.openlibrary.org/b/isbn/9781420925531-M.jpg" alt="" /></div>A Study in Scarlet</a>
+          <a class="mini" href="#isbn-9781984896391"><div class="cover">A Good Girl&#x27;s Guide to Murder<img src="https://covers.openlibrary.org/b/isbn/9781984896391-M.jpg" alt="" /></div>A Good Girl&#x27;s Guide to Murder</a>
+          <a class="mini" href="#isbn-9780349132617"><div class="cover">The Housemaid&#x27;s Secret<img src="https://covers.openlibrary.org/b/isbn/9780349132617-M.jpg" alt="" /></div>The Housemaid&#x27;s Secret</a>
+          </div>
+        </section>
+      </article>
+      <!-- ===================== THE REAPPEARANCE OF RACHEL PRICE (book 7 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9780593374238">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>The Reappearance of Rachel Price</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">The Reappearance of Rachel Price<img src="https://covers.openlibrary.org/b/isbn/9780593374238-L.jpg" alt="Cover of The Reappearance of Rachel Price" /></div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge soft">Mystery</span></div>
+            <h1>The Reappearance of Rachel Price</h1>
+            <p class="author">by <strong>Holly Jackson</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill pct-90">★★★★★</span>★★★★★</span>
+              <b>4.5</b> · 31 reviews
+            </div>
+            <p class="hook">Sixteen years after she vanished, Rachel Price comes home.</p>
+            <p class="stock">In stock at our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>Bel Price was two years old when her mother Rachel disappeared, leaving her alone in a car. Sixteen years later, while Bel&#x27;s family is filming a documentary about the case, Rachel suddenly walks back into their lives.</p>
+            <p>Rachel says she was held captive the whole time, but Bel does not believe her story. As she starts digging, she uncovers secrets that could change everything she knows about her family.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Holly Jackson</td></tr>
+              <tr><td>Category</td><td>Fiction</td></tr>
+              <tr><td>Genre</td><td>Mystery</td></tr>
+              <tr><td>ISBN-13</td><td>9780593374238</td></tr>
+              <tr><td>Publisher</td><td>Delacorte Press</td></tr>
+              <tr><td>Published</td><td>4 November 2025</td></tr>
+              <tr><td>Availability</td><td>In Stock</td></tr>
+              <tr><td>Price in store</td><td>Rs 550</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.5</div>
+            <span class="stars"><span class="fill pct-90">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 31 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-65"></span></div><span>20</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-26"></span></div><span>8</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-6"></span></div><span>2</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-3"></span></div><span>1</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">LM</div><div class="who">Leila M.<small>November 17, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Holly Jackson does it again</h3>
+              <p>So many twists. The documentary format is really clever.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">SW</div><div class="who">Sam W.<small>October 27, 2026</small></div><span class="stars"><span class="fill pct-80">★★★★★</span>★★★★★</span></div>
+              <h3>Gripping</h3>
+              <p>Bel is prickly, but you end up rooting for her.</p>
+            </div>
+          </div>
+        </div>
+        <section class="more">
+          <h2>More Mystery books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9781538742570"><div class="cover">The Housemaid<img src="https://covers.openlibrary.org/b/isbn/9781538742570-M.jpg" alt="" /></div>The Housemaid</a>
+          <a class="mini" href="#isbn-9780743477154"><div class="cover">Postmortem<img src="https://covers.openlibrary.org/b/isbn/9780743477154-M.jpg" alt="" /></div>Postmortem</a>
+          <a class="mini" href="#isbn-9780007119318"><div class="cover">Murder on the Orient Express<img src="https://covers.openlibrary.org/b/isbn/9780007119318-M.jpg" alt="" /></div>Murder on the Orient Express</a>
+          <a class="mini" href="#isbn-9781420925531"><div class="cover">A Study in Scarlet<img src="https://covers.openlibrary.org/b/isbn/9781420925531-M.jpg" alt="" /></div>A Study in Scarlet</a>
+          <a class="mini" href="#isbn-9781984896391"><div class="cover">A Good Girl&#x27;s Guide to Murder<img src="https://covers.openlibrary.org/b/isbn/9781984896391-M.jpg" alt="" /></div>A Good Girl&#x27;s Guide to Murder</a>
+          <a class="mini" href="#isbn-9780349132617"><div class="cover">The Housemaid&#x27;s Secret<img src="https://covers.openlibrary.org/b/isbn/9780349132617-M.jpg" alt="" /></div>The Housemaid&#x27;s Secret</a>
+          </div>
+        </section>
+      </article>
+      <!-- ===================== POSTMORTEM (book 8 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9780743477154">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>Postmortem</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">Postmortem<img src="https://covers.openlibrary.org/b/isbn/9780743477154-L.jpg" alt="Cover of Postmortem" /></div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge soft">Mystery</span></div>
+            <h1>Postmortem</h1>
+            <p class="author">by <strong>Patricia Cornwell</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill pct-88">★★★★★</span>★★★★★</span>
+              <b>4.4</b> · 25 reviews
+            </div>
+            <p class="hook">A killer is loose in Richmond, and the evidence is all she has.</p>
+            <p class="stock">In stock at our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>In Richmond, Virginia, a killer is attacking women in their own homes. Dr Kay Scarpetta, the city&#x27;s Chief Medical Examiner, uses forensic science to search for clues the police might miss.</p>
+            <p>At the same time she has to deal with suspicious colleagues, political pressure and the press. This is the first novel in Patricia Cornwell&#x27;s long-running Kay Scarpetta series.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Patricia Cornwell</td></tr>
+              <tr><td>Category</td><td>Fiction</td></tr>
+              <tr><td>Genre</td><td>Mystery</td></tr>
+              <tr><td>ISBN-13</td><td>9780743477154</td></tr>
+              <tr><td>Publisher</td><td>Pocket Books</td></tr>
+              <tr><td>Published</td><td>30 December 2003</td></tr>
+              <tr><td>Availability</td><td>In Stock</td></tr>
+              <tr><td>Price in store</td><td>Rs 600</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.4</div>
+            <span class="stars"><span class="fill pct-88">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 25 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-56"></span></div><span>14</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-28"></span></div><span>7</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-12"></span></div><span>3</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-4"></span></div><span>1</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">KS</div><div class="who">Karine S.<small>October 22, 2026</small></div><span class="stars"><span class="fill pct-80">★★★★★</span>★★★★★</span></div>
+              <h3>Great start to a series</h3>
+              <p>The forensic details are fascinating, even if some of the tech is dated now.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">NH</div><div class="who">Neil H.<small>September 10, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Tense from start to finish</h3>
+              <p>Scarpetta is a brilliant main character.</p>
+            </div>
+          </div>
+        </div>
+        <section class="more">
+          <h2>More Mystery books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9781538742570"><div class="cover">The Housemaid<img src="https://covers.openlibrary.org/b/isbn/9781538742570-M.jpg" alt="" /></div>The Housemaid</a>
+          <a class="mini" href="#isbn-9780593374238"><div class="cover">The Reappearance of Rachel Price<img src="https://covers.openlibrary.org/b/isbn/9780593374238-M.jpg" alt="" /></div>The Reappearance of Rachel Price</a>
+          <a class="mini" href="#isbn-9780007119318"><div class="cover">Murder on the Orient Express<img src="https://covers.openlibrary.org/b/isbn/9780007119318-M.jpg" alt="" /></div>Murder on the Orient Express</a>
+          <a class="mini" href="#isbn-9781420925531"><div class="cover">A Study in Scarlet<img src="https://covers.openlibrary.org/b/isbn/9781420925531-M.jpg" alt="" /></div>A Study in Scarlet</a>
+          <a class="mini" href="#isbn-9781984896391"><div class="cover">A Good Girl&#x27;s Guide to Murder<img src="https://covers.openlibrary.org/b/isbn/9781984896391-M.jpg" alt="" /></div>A Good Girl&#x27;s Guide to Murder</a>
+          <a class="mini" href="#isbn-9780349132617"><div class="cover">The Housemaid&#x27;s Secret<img src="https://covers.openlibrary.org/b/isbn/9780349132617-M.jpg" alt="" /></div>The Housemaid&#x27;s Secret</a>
+          </div>
+        </section>
+      </article>
+      <!-- ===================== MURDER ON THE ORIENT EXPRESS (book 9 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9780007119318">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>Murder on the Orient Express</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">Murder on the Orient Express<img src="https://covers.openlibrary.org/b/isbn/9780007119318-L.jpg" alt="Cover of Murder on the Orient Express" /></div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge soft">Mystery</span></div>
+            <h1>Murder on the Orient Express</h1>
+            <p class="author">by <strong>Agatha Christie</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill pct-94">★★★★★</span>★★★★★</span>
+              <b>4.7</b> · 46 reviews
+            </div>
+            <p class="hook">A train stuck in the snow, a murdered passenger, and twelve suspects.</p>
+            <p class="stock">In stock at our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>Detective Hercule Poirot is travelling across Europe on the Orient Express when a snowdrift stops the train in the middle of the night. By morning, an American passenger has been found stabbed in his locked compartment.</p>
+            <p>Every passenger seems to have an alibi, and every clue seems to point in a different direction. Poirot must work out who the killer is before the line is cleared and the train moves on.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Agatha Christie</td></tr>
+              <tr><td>Category</td><td>Fiction</td></tr>
+              <tr><td>Genre</td><td>Mystery</td></tr>
+              <tr><td>ISBN-13</td><td>9780007119318</td></tr>
+              <tr><td>Publisher</td><td>HarperCollins</td></tr>
+              <tr><td>Published</td><td>4 June 2007</td></tr>
+              <tr><td>Availability</td><td>In Stock</td></tr>
+              <tr><td>Price in store</td><td>Rs 400</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.7</div>
+            <span class="stars"><span class="fill pct-94">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 46 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-78"></span></div><span>36</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-17"></span></div><span>8</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-4"></span></div><span>2</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">GN</div><div class="who">Grace N.<small>November 6, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>The ending is genius</h3>
+              <p>I had heard about it but still could not believe it.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">AP</div><div class="who">Arjun P.<small>October 1, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Perfect first Christie</h3>
+              <p>Short, clever and very easy to read.</p>
+            </div>
+          </div>
+        </div>
+        <section class="more">
+          <h2>More Mystery books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9781538742570"><div class="cover">The Housemaid<img src="https://covers.openlibrary.org/b/isbn/9781538742570-M.jpg" alt="" /></div>The Housemaid</a>
+          <a class="mini" href="#isbn-9780593374238"><div class="cover">The Reappearance of Rachel Price<img src="https://covers.openlibrary.org/b/isbn/9780593374238-M.jpg" alt="" /></div>The Reappearance of Rachel Price</a>
+          <a class="mini" href="#isbn-9780743477154"><div class="cover">Postmortem<img src="https://covers.openlibrary.org/b/isbn/9780743477154-M.jpg" alt="" /></div>Postmortem</a>
+          <a class="mini" href="#isbn-9781420925531"><div class="cover">A Study in Scarlet<img src="https://covers.openlibrary.org/b/isbn/9781420925531-M.jpg" alt="" /></div>A Study in Scarlet</a>
+          <a class="mini" href="#isbn-9781984896391"><div class="cover">A Good Girl&#x27;s Guide to Murder<img src="https://covers.openlibrary.org/b/isbn/9781984896391-M.jpg" alt="" /></div>A Good Girl&#x27;s Guide to Murder</a>
+          <a class="mini" href="#isbn-9780349132617"><div class="cover">The Housemaid&#x27;s Secret<img src="https://covers.openlibrary.org/b/isbn/9780349132617-M.jpg" alt="" /></div>The Housemaid&#x27;s Secret</a>
+          </div>
+        </section>
+      </article>
+      <!-- ===================== A STUDY IN SCARLET (book 10 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9781420925531">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>A Study in Scarlet</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">A Study in Scarlet<img src="https://covers.openlibrary.org/b/isbn/9781420925531-L.jpg" alt="Cover of A Study in Scarlet" /></div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge soft">Mystery</span></div>
+            <h1>A Study in Scarlet</h1>
+            <p class="author">by <strong>Arthur Conan Doyle</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill pct-90">★★★★★</span>★★★★★</span>
+              <b>4.5</b> · 31 reviews
+            </div>
+            <p class="hook">The first meeting of Sherlock Holmes and Dr Watson.</p>
+            <p class="stock">In stock at our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>Dr John Watson has just come back from the war and needs somewhere cheap to live. A friend introduces him to Sherlock Holmes, an odd and brilliant young man, and the two share rooms at 221B Baker Street.</p>
+            <p>Soon Holmes is called to an empty house where a man lies dead and a single word is written on the wall in blood. The trail leads to a story of love and revenge that began far away in America.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Arthur Conan Doyle</td></tr>
+              <tr><td>Category</td><td>Fiction</td></tr>
+              <tr><td>Genre</td><td>Mystery</td></tr>
+              <tr><td>ISBN-13</td><td>9781420925531</td></tr>
+              <tr><td>Publisher</td><td>Digireads.com</td></tr>
+              <tr><td>Published</td><td>1 January 2005</td></tr>
+              <tr><td>Availability</td><td>In Stock</td></tr>
+              <tr><td>Price in store</td><td>Rs 450</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.5</div>
+            <span class="stars"><span class="fill pct-90">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 31 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-61"></span></div><span>19</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-26"></span></div><span>8</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-10"></span></div><span>3</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-3"></span></div><span>1</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">OJ</div><div class="who">Oliver J.<small>November 14, 2026</small></div><span class="stars"><span class="fill pct-80">★★★★★</span>★★★★★</span></div>
+              <h3>Where it all began</h3>
+              <p>Fun to see how Holmes and Watson first met.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">SA</div><div class="who">Sophie A.<small>September 25, 2026</small></div><span class="stars"><span class="fill pct-80">★★★★★</span>★★★★★</span></div>
+              <h3>Surprising second half</h3>
+              <p>The middle part goes somewhere I did not expect, but it all comes together.</p>
+            </div>
+          </div>
+        </div>
+        <section class="more">
+          <h2>More Mystery books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9781538742570"><div class="cover">The Housemaid<img src="https://covers.openlibrary.org/b/isbn/9781538742570-M.jpg" alt="" /></div>The Housemaid</a>
+          <a class="mini" href="#isbn-9780593374238"><div class="cover">The Reappearance of Rachel Price<img src="https://covers.openlibrary.org/b/isbn/9780593374238-M.jpg" alt="" /></div>The Reappearance of Rachel Price</a>
+          <a class="mini" href="#isbn-9780743477154"><div class="cover">Postmortem<img src="https://covers.openlibrary.org/b/isbn/9780743477154-M.jpg" alt="" /></div>Postmortem</a>
+          <a class="mini" href="#isbn-9780007119318"><div class="cover">Murder on the Orient Express<img src="https://covers.openlibrary.org/b/isbn/9780007119318-M.jpg" alt="" /></div>Murder on the Orient Express</a>
+          <a class="mini" href="#isbn-9781984896391"><div class="cover">A Good Girl&#x27;s Guide to Murder<img src="https://covers.openlibrary.org/b/isbn/9781984896391-M.jpg" alt="" /></div>A Good Girl&#x27;s Guide to Murder</a>
+          <a class="mini" href="#isbn-9780349132617"><div class="cover">The Housemaid&#x27;s Secret<img src="https://covers.openlibrary.org/b/isbn/9780349132617-M.jpg" alt="" /></div>The Housemaid&#x27;s Secret</a>
+          </div>
+        </section>
+      </article>
+      <!-- ===================== THE SHINING (book 11 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9780450040184">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>The Shining</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">The Shining<img src="https://covers.openlibrary.org/b/isbn/9780450040184-L.jpg" alt="Cover of The Shining" /></div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge soft">Horror</span></div>
+            <h1>The Shining</h1>
+            <p class="author">by <strong>Stephen King</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill pct-94">★★★★★</span>★★★★★</span>
+              <b>4.7</b> · 52 reviews
+            </div>
+            <p class="hook">A winter alone in an empty hotel with a dark past.</p>
+            <p class="stock">In stock at our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>Jack Torrance takes a job as the winter caretaker of the Overlook Hotel, high in the Colorado mountains. He moves in with his wife Wendy and their young son Danny, who has a gift called &quot;the shining&quot; that lets him sense things others cannot.</p>
+            <p>As the snow cuts the family off from the world, the hotel&#x27;s violent history starts to work on Jack&#x27;s mind, and Danny realises that the Overlook is far from empty.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Stephen King</td></tr>
+              <tr><td>Category</td><td>Fiction</td></tr>
+              <tr><td>Genre</td><td>Horror</td></tr>
+              <tr><td>ISBN-13</td><td>9780450040184</td></tr>
+              <tr><td>Publisher</td><td>New English Library</td></tr>
+              <tr><td>Published</td><td>1 July 1980</td></tr>
+              <tr><td>Availability</td><td>In Stock</td></tr>
+              <tr><td>Price in store</td><td>Rs 600</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.7</div>
+            <span class="stars"><span class="fill pct-94">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 52 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-75"></span></div><span>39</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-19"></span></div><span>10</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-4"></span></div><span>2</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-2"></span></div><span>1</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">ML</div><div class="who">Marcus L.<small>November 28, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Genuinely scary</h3>
+              <p>I had to stop reading it at night. The hotel feels alive.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">IF</div><div class="who">Ines F.<small>October 15, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Better than the film</h3>
+              <p>The book goes so much deeper into Jack&#x27;s mind.</p>
+            </div>
+          </div>
+        </div>
+        <section class="more">
+          <h2>More Horror books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9780393970128"><div class="cover">Dracula<img src="https://covers.openlibrary.org/b/isbn/9780393970128-M.jpg" alt="" /></div>Dracula</a>
+          <a class="mini" href="#isbn-9780143131847"><div class="cover">Frankenstein<img src="https://covers.openlibrary.org/b/isbn/9780143131847-M.jpg" alt="" /></div>Frankenstein</a>
+          <a class="mini" href="#isbn-9780143039983"><div class="cover">The Haunting of Hill House<img src="https://covers.openlibrary.org/b/isbn/9780143039983-M.jpg" alt="" /></div>The Haunting of Hill House</a>
+          <a class="mini" href="#isbn-9780525620785"><div class="cover">Mexican Gothic<img src="https://covers.openlibrary.org/b/isbn/9780525620785-M.jpg" alt="" /></div>Mexican Gothic</a>
+          <a class="mini" href="#isbn-9781416524304"><div class="cover">Carrie<img src="https://covers.openlibrary.org/b/isbn/9781416524304-M.jpg" alt="" /></div>Carrie</a>
+          </div>
+        </section>
+      </article>
+      <!-- ===================== DRACULA (book 12 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9780393970128">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>Dracula</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">Dracula<img src="https://covers.openlibrary.org/b/isbn/9780393970128-L.jpg" alt="Cover of Dracula" /></div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge soft">Horror</span></div>
+            <h1>Dracula</h1>
+            <p class="author">by <strong>Bram Stoker</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill pct-90">★★★★★</span>★★★★★</span>
+              <b>4.5</b> · 41 reviews
+            </div>
+            <p class="hook">A journey to Transylvania that should never have been made.</p>
+            <p class="stock">In stock at our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>Young solicitor Jonathan Harker travels to Transylvania to help Count Dracula buy a house in England. At the Count&#x27;s castle, he soon realises he is a prisoner and that his host is something far from human.</p>
+            <p>When Dracula arrives in England, Jonathan&#x27;s fiancée Mina, her friend Lucy and Professor Van Helsing must find a way to stop him. The story is told through diaries, letters and newspaper reports.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Bram Stoker</td></tr>
+              <tr><td>Category</td><td>Fiction</td></tr>
+              <tr><td>Genre</td><td>Horror</td></tr>
+              <tr><td>ISBN-13</td><td>9780393970128</td></tr>
+              <tr><td>Publisher</td><td>Norton</td></tr>
+              <tr><td>Published</td><td>12 May 1986</td></tr>
+              <tr><td>Availability</td><td>In Stock</td></tr>
+              <tr><td>Price in store</td><td>Rs 600</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.5</div>
+            <span class="stars"><span class="fill pct-90">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 41 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-66"></span></div><span>27</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-22"></span></div><span>9</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-10"></span></div><span>4</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-2"></span></div><span>1</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">ET</div><div class="who">Elise T.<small>October 30, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Spooky season essential</h3>
+              <p>The diary format makes it feel very real.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">KA</div><div class="who">Kofi A.<small>September 19, 2026</small></div><span class="stars"><span class="fill pct-80">★★★★★</span>★★★★★</span></div>
+              <h3>Slow in places</h3>
+              <p>The first part in the castle is brilliant. The middle takes its time.</p>
+            </div>
+          </div>
+        </div>
+        <section class="more">
+          <h2>More Horror books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9780450040184"><div class="cover">The Shining<img src="https://covers.openlibrary.org/b/isbn/9780450040184-M.jpg" alt="" /></div>The Shining</a>
+          <a class="mini" href="#isbn-9780143131847"><div class="cover">Frankenstein<img src="https://covers.openlibrary.org/b/isbn/9780143131847-M.jpg" alt="" /></div>Frankenstein</a>
+          <a class="mini" href="#isbn-9780143039983"><div class="cover">The Haunting of Hill House<img src="https://covers.openlibrary.org/b/isbn/9780143039983-M.jpg" alt="" /></div>The Haunting of Hill House</a>
+          <a class="mini" href="#isbn-9780525620785"><div class="cover">Mexican Gothic<img src="https://covers.openlibrary.org/b/isbn/9780525620785-M.jpg" alt="" /></div>Mexican Gothic</a>
+          <a class="mini" href="#isbn-9781416524304"><div class="cover">Carrie<img src="https://covers.openlibrary.org/b/isbn/9781416524304-M.jpg" alt="" /></div>Carrie</a>
+          </div>
+        </section>
+      </article>
+      <!-- ===================== FRANKENSTEIN (book 13 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9780143131847">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>Frankenstein</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">Frankenstein<img src="https://covers.openlibrary.org/b/isbn/9780143131847-L.jpg" alt="Cover of Frankenstein" /></div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge soft">Horror</span></div>
+            <h1>Frankenstein</h1>
+            <p class="author">by <strong>Mary Shelley</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill pct-92">★★★★★</span>★★★★★</span>
+              <b>4.6</b> · 40 reviews
+            </div>
+            <p class="hook">A young scientist creates life, then runs from what he has made.</p>
+            <p class="stock">In stock at our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>Victor Frankenstein is a brilliant young scientist who becomes obsessed with the secret of life. He builds a creature and brings it to life, but is so horrified by it that he runs away.</p>
+            <p>Abandoned and rejected by everyone it meets, the creature grows lonely and angry and turns to revenge. Written over two hundred years ago, it is a story about ambition, responsibility and what it means to be human.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Mary Shelley</td></tr>
+              <tr><td>Category</td><td>Fiction</td></tr>
+              <tr><td>Genre</td><td>Horror</td></tr>
+              <tr><td>ISBN-13</td><td>9780143131847</td></tr>
+              <tr><td>Publisher</td><td>Penguin Classics</td></tr>
+              <tr><td>Published</td><td>1 January 1818</td></tr>
+              <tr><td>Availability</td><td>In Stock</td></tr>
+              <tr><td>Price in store</td><td>Rs 550</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.6</div>
+            <span class="stars"><span class="fill pct-92">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 40 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-70"></span></div><span>28</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-20"></span></div><span>8</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-8"></span></div><span>3</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-2"></span></div><span>1</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">NS</div><div class="who">Nadia S.<small>November 9, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Not what I expected</h3>
+              <p>The creature is so much more sympathetic than in the films.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">TE</div><div class="who">Thomas E.<small>October 3, 2026</small></div><span class="stars"><span class="fill pct-80">★★★★★</span>★★★★★</span></div>
+              <h3>Beautifully written</h3>
+              <p>Some long descriptions, but the ideas are amazing.</p>
+            </div>
+          </div>
+        </div>
+        <section class="more">
+          <h2>More Horror books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9780450040184"><div class="cover">The Shining<img src="https://covers.openlibrary.org/b/isbn/9780450040184-M.jpg" alt="" /></div>The Shining</a>
+          <a class="mini" href="#isbn-9780393970128"><div class="cover">Dracula<img src="https://covers.openlibrary.org/b/isbn/9780393970128-M.jpg" alt="" /></div>Dracula</a>
+          <a class="mini" href="#isbn-9780143039983"><div class="cover">The Haunting of Hill House<img src="https://covers.openlibrary.org/b/isbn/9780143039983-M.jpg" alt="" /></div>The Haunting of Hill House</a>
+          <a class="mini" href="#isbn-9780525620785"><div class="cover">Mexican Gothic<img src="https://covers.openlibrary.org/b/isbn/9780525620785-M.jpg" alt="" /></div>Mexican Gothic</a>
+          <a class="mini" href="#isbn-9781416524304"><div class="cover">Carrie<img src="https://covers.openlibrary.org/b/isbn/9781416524304-M.jpg" alt="" /></div>Carrie</a>
+          </div>
+        </section>
+      </article>
+      <!-- ===================== THE HAUNTING OF HILL HOUSE (book 14 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9780143039983">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>The Haunting of Hill House</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">The Haunting of Hill House<img src="https://covers.openlibrary.org/b/isbn/9780143039983-L.jpg" alt="Cover of The Haunting of Hill House" /></div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge soft">Horror</span></div>
+            <h1>The Haunting of Hill House</h1>
+            <p class="author">by <strong>Shirley Jackson</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill pct-90">★★★★★</span>★★★★★</span>
+              <b>4.5</b> · 33 reviews
+            </div>
+            <p class="hook">Some houses are born bad.</p>
+            <p class="stock">In stock at our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>Dr Montague wants scientific proof of the supernatural, so he rents Hill House, a mansion with a dark reputation, and invites guests to stay with him. Among them is Eleanor Vance, a lonely young woman looking for somewhere she belongs.</p>
+            <p>Joined by the lively Theodora and Luke, the heir to the house, they settle in for the summer. But the house seems to take a special interest in Eleanor, and she begins to feel it wants her to stay.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Shirley Jackson</td></tr>
+              <tr><td>Category</td><td>Fiction</td></tr>
+              <tr><td>Genre</td><td>Horror</td></tr>
+              <tr><td>ISBN-13</td><td>9780143039983</td></tr>
+              <tr><td>Publisher</td><td>Penguin Classics</td></tr>
+              <tr><td>Published</td><td>28 November 2006</td></tr>
+              <tr><td>Availability</td><td>In Stock</td></tr>
+              <tr><td>Price in store</td><td>Rs 500</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.5</div>
+            <span class="stars"><span class="fill pct-90">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 33 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-64"></span></div><span>21</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-24"></span></div><span>8</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-9"></span></div><span>3</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-3"></span></div><span>1</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">PD</div><div class="who">Priyanka D.<small>October 29, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Quietly terrifying</h3>
+              <p>Nothing jumps out at you. It just gets under your skin.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">LM</div><div class="who">Luca M.<small>September 16, 2026</small></div><span class="stars"><span class="fill pct-80">★★★★★</span>★★★★★</span></div>
+              <h3>A classic ghost story</h3>
+              <p>Short and very atmospheric. Perfect for a rainy evening.</p>
+            </div>
+          </div>
+        </div>
+        <section class="more">
+          <h2>More Horror books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9780450040184"><div class="cover">The Shining<img src="https://covers.openlibrary.org/b/isbn/9780450040184-M.jpg" alt="" /></div>The Shining</a>
+          <a class="mini" href="#isbn-9780393970128"><div class="cover">Dracula<img src="https://covers.openlibrary.org/b/isbn/9780393970128-M.jpg" alt="" /></div>Dracula</a>
+          <a class="mini" href="#isbn-9780143131847"><div class="cover">Frankenstein<img src="https://covers.openlibrary.org/b/isbn/9780143131847-M.jpg" alt="" /></div>Frankenstein</a>
+          <a class="mini" href="#isbn-9780525620785"><div class="cover">Mexican Gothic<img src="https://covers.openlibrary.org/b/isbn/9780525620785-M.jpg" alt="" /></div>Mexican Gothic</a>
+          <a class="mini" href="#isbn-9781416524304"><div class="cover">Carrie<img src="https://covers.openlibrary.org/b/isbn/9781416524304-M.jpg" alt="" /></div>Carrie</a>
+          </div>
+        </section>
+      </article>
+      <!-- ===================== MEXICAN GOTHIC (book 15 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9780525620785">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>Mexican Gothic</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">Mexican Gothic<img src="https://covers.openlibrary.org/b/isbn/9780525620785-L.jpg" alt="Cover of Mexican Gothic" /></div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge soft">Horror</span></div>
+            <h1>Mexican Gothic</h1>
+            <p class="author">by <strong>Silvia Moreno-Garcia</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill pct-90">★★★★★</span>★★★★★</span>
+              <b>4.5</b> · 37 reviews
+            </div>
+            <p class="hook">A glamorous socialite, a crumbling mansion, and a family full of secrets.</p>
+            <p class="stock">In stock at our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>In 1950s Mexico, Noemí Taboada receives a strange letter from her newly married cousin Catalina, begging for help. Noemí leaves the parties of Mexico City behind and travels to High Place, a decaying house in the countryside owned by Catalina&#x27;s English in-laws.</p>
+            <p>The family is cold and controlling, the house seems to rot around her, and Noemí begins to have terrible dreams. The longer she stays, the harder it becomes to leave.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Silvia Moreno-Garcia</td></tr>
+              <tr><td>Category</td><td>Fiction</td></tr>
+              <tr><td>Genre</td><td>Horror</td></tr>
+              <tr><td>ISBN-13</td><td>9780525620785</td></tr>
+              <tr><td>Publisher</td><td>Del Rey</td></tr>
+              <tr><td>Published</td><td>30 June 2020</td></tr>
+              <tr><td>Availability</td><td>In Stock</td></tr>
+              <tr><td>Price in store</td><td>Rs 500</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.5</div>
+            <span class="stars"><span class="fill pct-90">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 37 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-65"></span></div><span>24</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-24"></span></div><span>9</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-8"></span></div><span>3</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-3"></span></div><span>1</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">IR</div><div class="who">Isabella R.<small>November 19, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>So creepy and beautiful</h3>
+              <p>Noemí is a fantastic heroine. The ending is wild.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">AK</div><div class="who">Ahmed K.<small>October 11, 2026</small></div><span class="stars"><span class="fill pct-80">★★★★★</span>★★★★★</span></div>
+              <h3>Slow start, big payoff</h3>
+              <p>Stick with the first hundred pages. It is worth it.</p>
+            </div>
+          </div>
+        </div>
+        <section class="more">
+          <h2>More Horror books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9780450040184"><div class="cover">The Shining<img src="https://covers.openlibrary.org/b/isbn/9780450040184-M.jpg" alt="" /></div>The Shining</a>
+          <a class="mini" href="#isbn-9780393970128"><div class="cover">Dracula<img src="https://covers.openlibrary.org/b/isbn/9780393970128-M.jpg" alt="" /></div>Dracula</a>
+          <a class="mini" href="#isbn-9780143131847"><div class="cover">Frankenstein<img src="https://covers.openlibrary.org/b/isbn/9780143131847-M.jpg" alt="" /></div>Frankenstein</a>
+          <a class="mini" href="#isbn-9780143039983"><div class="cover">The Haunting of Hill House<img src="https://covers.openlibrary.org/b/isbn/9780143039983-M.jpg" alt="" /></div>The Haunting of Hill House</a>
+          <a class="mini" href="#isbn-9781416524304"><div class="cover">Carrie<img src="https://covers.openlibrary.org/b/isbn/9781416524304-M.jpg" alt="" /></div>Carrie</a>
+          </div>
+        </section>
+      </article>
+      <!-- ===================== THE NIGHTINGALE (book 16 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9780312577223">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>The Nightingale</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">The Nightingale<img src="https://covers.openlibrary.org/b/isbn/9780312577223-L.jpg" alt="Cover of The Nightingale" /></div>
           </div>
           <div class="info">
             <div class="badges"><span class="badge">NEW</span><span class="badge soft">Historical</span></div>
             <h1>The Nightingale</h1>
             <p class="author">by <strong>Kristin Hannah</strong></p>
             <div class="rating-line">
-              <span class="stars"><span class="fill" style="width:96%">★★★★★</span>★★★★★</span>
+              <span class="stars"><span class="fill pct-96">★★★★★</span>★★★★★</span>
               <b>4.8</b> · 48 reviews
             </div>
             <p class="hook">Two sisters in occupied France, each finding her own way to resist.</p>
-            <p class="stock">Available at our Caudan Waterfront shop</p>
+            <p class="stock">In stock at our Caudan Waterfront shop</p>
           </div>
         </div>
         <div class="about">
@@ -504,11 +1514,12 @@
             <h2>Details</h2>
             <table>
               <tr><td>Author</td><td>Kristin Hannah</td></tr>
-              <tr><td>Genre</td><td>Historical Fiction</td></tr>
-              <tr><td>ISBN-13</td><td>978-0-312-57722-3</td></tr>
-              <tr><td>Publisher</td><td>St. Martin's Press</td></tr>
-              <tr><td>First published</td><td>2015</td></tr>
-              <tr><td>Language</td><td>English</td></tr>
+              <tr><td>Category</td><td>Fiction</td></tr>
+              <tr><td>Genre</td><td>Historical</td></tr>
+              <tr><td>ISBN-13</td><td>9780312577223</td></tr>
+              <tr><td>Publisher</td><td>St Martin&#x27;s Press</td></tr>
+              <tr><td>Published</td><td>3 February 2015</td></tr>
+              <tr><td>Availability</td><td>In Stock</td></tr>
               <tr><td>Price in store</td><td>Rs 450</td></tr>
             </table>
           </div>
@@ -517,66 +1528,223 @@
           <div class="summary">
             <h2>Reader reviews</h2>
             <div class="big-score">4.8</div>
-            <span class="stars"><span class="fill" style="width:96%">★★★★★</span>★★★★★</span>
+            <span class="stars"><span class="fill pct-96">★★★★★</span>★★★★★</span>
             <p class="based">Based on 48 reviews</p>
-            <div class="bar-row"><span>5 star</span><div class="bar"><span style="width:83%"></span></div><span>40</span></div>
-            <div class="bar-row"><span>4 star</span><div class="bar"><span style="width:15%"></span></div><span>7</span></div>
-            <div class="bar-row"><span>3 star</span><div class="bar"><span style="width:2%"></span></div><span>1</span></div>
-            <div class="bar-row"><span>2 star</span><div class="bar"><span style="width:0%"></span></div><span>0</span></div>
-            <div class="bar-row"><span>1 star</span><div class="bar"><span style="width:0%"></span></div><span>0</span></div>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-83"></span></div><span>40</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-15"></span></div><span>7</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-2"></span></div><span>1</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
             <p class="demo-note">Example reviews for this coursework site.</p>
           </div>
           <div class="review-list">
             <div class="review">
-              <div class="review-top"><div class="avatar">ML</div><div class="who">Marie L.<small>November 15, 2026</small></div><span class="stars"><span class="fill" style="width:100%">★★★★★</span>★★★★★</span></div>
+              <div class="review-top"><div class="avatar">ML</div><div class="who">Marie L.<small>November 15, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
               <h3>Keep tissues nearby</h3>
               <p>Beautiful and heartbreaking. The two sisters will stay with me for a long time.</p>
             </div>
             <div class="review">
-              <div class="review-top"><div class="avatar">KA</div><div class="who">Kevin A.<small>October 30, 2026</small></div><span class="stars"><span class="fill" style="width:100%">★★★★★</span>★★★★★</span></div>
-              <h3>Our book club's favourite this year</h3>
+              <div class="review-top"><div class="avatar">KA</div><div class="who">Kevin A.<small>October 30, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Our book club&#x27;s favourite this year</h3>
               <p>Everyone had a different sister they related to. Great for discussion.</p>
             </div>
           </div>
         </div>
+        <section class="more">
+          <h2>More Historical books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9780330107372"><div class="cover">The Diary of a Young Girl<img src="https://covers.openlibrary.org/b/isbn/9780330107372-M.jpg" alt="" /></div>The Diary of a Young Girl</a>
+          <a class="mini" href="#isbn-9780743226721"><div class="cover">1776<img src="https://covers.openlibrary.org/b/isbn/9780743226721-M.jpg" alt="" /></div>1776</a>
+          <a class="mini" href="#isbn-9780679721031"><div class="cover">Hiroshima<img src="https://covers.openlibrary.org/b/isbn/9780679721031-M.jpg" alt="" /></div>Hiroshima</a>
+          <a class="mini" href="#isbn-9780060935467"><div class="cover">To Kill a Mockingbird<img src="https://covers.openlibrary.org/b/isbn/9780060935467-M.jpg" alt="" /></div>To Kill a Mockingbird</a>
+          </div>
+        </section>
       </article>
-
-      <!-- ===================== BEACH READ ===================== -->
-      <article class="book-page" id="beach-read">
-        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#Best">Best Sellers</a> / <span>Beach Read</span></nav>
+      <!-- ===================== THE DIARY OF A YOUNG GIRL (book 17 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9780330107372">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>The Diary of a Young Girl</span></nav>
         <div class="hero">
           <div class="cover-panel">
-            <div class="cover">Beach Read
-              <img src="https://covers.openlibrary.org/b/isbn/9781984806734-L.jpg" alt="Cover of Beach Read" />
-            </div>
+            <div class="cover">The Diary of a Young Girl<img src="https://covers.openlibrary.org/b/isbn/9780330107372-L.jpg" alt="Cover of The Diary of a Young Girl" /></div>
           </div>
           <div class="info">
-            <div class="badges"><span class="badge">BEST SELLER</span><span class="badge soft">Romance</span></div>
-            <h1>Beach Read</h1>
-            <p class="author">by <strong>Emily Henry</strong></p>
+            <div class="badges"><span class="badge soft">Historical</span></div>
+            <h1>The Diary of a Young Girl</h1>
+            <p class="author">by <strong>Anne Frank</strong></p>
             <div class="rating-line">
-              <span class="stars"><span class="fill" style="width:90%">★★★★★</span>★★★★★</span>
-              <b>4.5</b> · 40 reviews
+              <span class="stars"><span class="fill pct-96">★★★★★</span>★★★★★</span>
+              <b>4.8</b> · 51 reviews
             </div>
-            <p class="hook">Two writers, one summer, and a bet to swap genres.</p>
-            <p class="stock">Available at our Caudan Waterfront shop</p>
+            <p class="hook">The diary of a Jewish girl hiding from the Nazis in Amsterdam.</p>
+            <p class="stock">In stock at our Caudan Waterfront shop</p>
           </div>
         </div>
         <div class="about">
           <div class="synopsis">
             <h2>Synopsis</h2>
-            <p>January Andrews writes happy-ever-after romance novels, but after a hard year she no longer believes in them. With a deadline coming and no ideas, she moves into her late father's lake house for the summer.</p>
-            <p>Her neighbour turns out to be Gus Everett, a serious literary writer and her old college rival. Both are stuck, so they make a deal: she will write something dark and literary, and he will try a romance. What starts as a game slowly becomes something much more real.</p>
+            <p>For her thirteenth birthday, Anne Frank is given a diary. Soon after, her family goes into hiding in a secret annex above her father&#x27;s office in Amsterdam to escape the Nazis, sharing the small space with four other people for two years.</p>
+            <p>In her diary Anne writes honestly about fear, boredom, arguments, growing up and her hopes for the future. Funny, thoughtful and deeply moving, it is one of the most important books about the Second World War.</p>
           </div>
           <div class="details">
             <h2>Details</h2>
             <table>
-              <tr><td>Author</td><td>Emily Henry</td></tr>
-              <tr><td>Genre</td><td>Romance</td></tr>
-              <tr><td>ISBN-13</td><td>978-1-9848-0673-4</td></tr>
-              <tr><td>Publisher</td><td>Berkley</td></tr>
-              <tr><td>First published</td><td>2020</td></tr>
-              <tr><td>Language</td><td>English</td></tr>
+              <tr><td>Author</td><td>Anne Frank</td></tr>
+              <tr><td>Category</td><td>Non-Fiction</td></tr>
+              <tr><td>Genre</td><td>Historical</td></tr>
+              <tr><td>ISBN-13</td><td>9780330107372</td></tr>
+              <tr><td>Publisher</td><td>Pan Books</td></tr>
+              <tr><td>Published</td><td>1 January 1972</td></tr>
+              <tr><td>Availability</td><td>In Stock</td></tr>
+              <tr><td>Price in store</td><td>Rs 450</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.8</div>
+            <span class="stars"><span class="fill pct-96">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 51 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-86"></span></div><span>44</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-12"></span></div><span>6</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-2"></span></div><span>1</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">RG</div><div class="who">Rachel G.<small>November 4, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Everyone should read this</h3>
+              <p>Anne feels like a real teenager talking to you. Heartbreaking.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">YL</div><div class="who">Yan L.<small>September 27, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Powerful</h3>
+              <p>I read it at school and again now. It hits even harder as an adult.</p>
+            </div>
+          </div>
+        </div>
+        <section class="more">
+          <h2>More Historical books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9780312577223"><div class="cover">The Nightingale<img src="https://covers.openlibrary.org/b/isbn/9780312577223-M.jpg" alt="" /></div>The Nightingale</a>
+          <a class="mini" href="#isbn-9780743226721"><div class="cover">1776<img src="https://covers.openlibrary.org/b/isbn/9780743226721-M.jpg" alt="" /></div>1776</a>
+          <a class="mini" href="#isbn-9780679721031"><div class="cover">Hiroshima<img src="https://covers.openlibrary.org/b/isbn/9780679721031-M.jpg" alt="" /></div>Hiroshima</a>
+          <a class="mini" href="#isbn-9780060935467"><div class="cover">To Kill a Mockingbird<img src="https://covers.openlibrary.org/b/isbn/9780060935467-M.jpg" alt="" /></div>To Kill a Mockingbird</a>
+          </div>
+        </section>
+      </article>
+      <!-- ===================== 1776 (book 18 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9780743226721">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>1776</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">1776<img src="https://covers.openlibrary.org/b/isbn/9780743226721-L.jpg" alt="Cover of 1776" /></div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge soft">Historical</span></div>
+            <h1>1776</h1>
+            <p class="author">by <strong>David McCullough</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill pct-92">★★★★★</span>★★★★★</span>
+              <b>4.6</b> · 25 reviews
+            </div>
+            <p class="hook">The year that decided the fate of a new nation.</p>
+            <p class="stock out">Out of stock at the moment. Ask us and we can order a copy in.</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>Historian David McCullough tells the story of 1776, the year the American colonies declared independence from Britain. He follows George Washington and his inexperienced army, as well as the British side under General William Howe.</p>
+            <p>From the siege of Boston to defeat in New York and the surprise crossing of the Delaware, the book shows how close the war came to being lost in its very first year.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>David McCullough</td></tr>
+              <tr><td>Category</td><td>Non-Fiction</td></tr>
+              <tr><td>Genre</td><td>Historical</td></tr>
+              <tr><td>ISBN-13</td><td>9780743226721</td></tr>
+              <tr><td>Publisher</td><td>Simon Schuster</td></tr>
+              <tr><td>Published</td><td>27 June 2006</td></tr>
+              <tr><td>Availability</td><td>Out of Stock</td></tr>
+              <tr><td>Price in store</td><td>Rs 500</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.6</div>
+            <span class="stars"><span class="fill pct-92">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 25 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-64"></span></div><span>16</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-28"></span></div><span>7</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-8"></span></div><span>2</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">RC</div><div class="who">Robert C.<small>October 24, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Reads like a novel</h3>
+              <p>History has never been this easy to follow.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">AV</div><div class="who">Anika V.<small>September 12, 2026</small></div><span class="stars"><span class="fill pct-80">★★★★★</span>★★★★★</span></div>
+              <h3>Very detailed</h3>
+              <p>A lot of names to keep track of, but well worth it.</p>
+            </div>
+          </div>
+        </div>
+        <section class="more">
+          <h2>More Historical books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9780312577223"><div class="cover">The Nightingale<img src="https://covers.openlibrary.org/b/isbn/9780312577223-M.jpg" alt="" /></div>The Nightingale</a>
+          <a class="mini" href="#isbn-9780330107372"><div class="cover">The Diary of a Young Girl<img src="https://covers.openlibrary.org/b/isbn/9780330107372-M.jpg" alt="" /></div>The Diary of a Young Girl</a>
+          <a class="mini" href="#isbn-9780679721031"><div class="cover">Hiroshima<img src="https://covers.openlibrary.org/b/isbn/9780679721031-M.jpg" alt="" /></div>Hiroshima</a>
+          <a class="mini" href="#isbn-9780060935467"><div class="cover">To Kill a Mockingbird<img src="https://covers.openlibrary.org/b/isbn/9780060935467-M.jpg" alt="" /></div>To Kill a Mockingbird</a>
+          </div>
+        </section>
+      </article>
+      <!-- ===================== HIROSHIMA (book 19 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9780679721031">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>Hiroshima</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">Hiroshima<img src="https://covers.openlibrary.org/b/isbn/9780679721031-L.jpg" alt="Cover of Hiroshima" /></div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge soft">Historical</span></div>
+            <h1>Hiroshima</h1>
+            <p class="author">by <strong>John Hersey</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill pct-94">★★★★★</span>★★★★★</span>
+              <b>4.7</b> · 26 reviews
+            </div>
+            <p class="hook">Six people, one morning, and the bomb that changed the world.</p>
+            <p class="stock">In stock at our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>On 6 August 1945, an atomic bomb was dropped on the Japanese city of Hiroshima. John Hersey tells the story of that day through the eyes of six survivors, including a doctor, a priest, a factory worker and a young mother.</p>
+            <p>First published in 1946, it was one of the first accounts to show the human cost of the bomb. This edition includes a later chapter that returns to the survivors forty years on.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>John Hersey</td></tr>
+              <tr><td>Category</td><td>Non-Fiction</td></tr>
+              <tr><td>Genre</td><td>Historical</td></tr>
+              <tr><td>ISBN-13</td><td>9780679721031</td></tr>
+              <tr><td>Publisher</td><td>Vintage</td></tr>
+              <tr><td>Published</td><td>4 March 1989</td></tr>
+              <tr><td>Availability</td><td>In Stock</td></tr>
               <tr><td>Price in store</td><td>Rs 550</td></tr>
             </table>
           </div>
@@ -584,50 +1752,131 @@
         <div class="reviews">
           <div class="summary">
             <h2>Reader reviews</h2>
-            <div class="big-score">4.5</div>
-            <span class="stars"><span class="fill" style="width:90%">★★★★★</span>★★★★★</span>
-            <p class="based">Based on 40 reviews</p>
-            <div class="bar-row"><span>5 star</span><div class="bar"><span style="width:63%"></span></div><span>25</span></div>
-            <div class="bar-row"><span>4 star</span><div class="bar"><span style="width:25%"></span></div><span>10</span></div>
-            <div class="bar-row"><span>3 star</span><div class="bar"><span style="width:10%"></span></div><span>4</span></div>
-            <div class="bar-row"><span>2 star</span><div class="bar"><span style="width:3%"></span></div><span>1</span></div>
-            <div class="bar-row"><span>1 star</span><div class="bar"><span style="width:0%"></span></div><span>0</span></div>
+            <div class="big-score">4.7</div>
+            <span class="stars"><span class="fill pct-94">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 26 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-77"></span></div><span>20</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-19"></span></div><span>5</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-4"></span></div><span>1</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
             <p class="demo-note">Example reviews for this coursework site.</p>
           </div>
           <div class="review-list">
             <div class="review">
-              <div class="review-top"><div class="avatar">EC</div><div class="who">Elena C.<small>November 8, 2026</small></div><span class="stars"><span class="fill" style="width:100%">★★★★★</span>★★★★★</span></div>
-              <h3>Funny and surprisingly deep</h3>
-              <p>I expected a light romance and got a story about grief too. Loved it.</p>
+              <div class="review-top"><div class="avatar">KT</div><div class="who">Kenji T.<small>November 11, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Short but unforgettable</h3>
+              <p>Simple writing that makes it even more powerful.</p>
             </div>
             <div class="review">
-              <div class="review-top"><div class="avatar">TR</div><div class="who">Tina R.<small>September 21, 2026</small></div><span class="stars"><span class="fill" style="width:80%">★★★★★</span>★★★★★</span></div>
-              <h3>Great banter</h3>
-              <p>The arguments between January and Gus are the best part of the book.</p>
+              <div class="review-top"><div class="avatar">LB</div><div class="who">Laura B.<small>October 5, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Important reading</h3>
+              <p>I could not stop thinking about it for days.</p>
             </div>
           </div>
         </div>
+        <section class="more">
+          <h2>More Historical books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9780312577223"><div class="cover">The Nightingale<img src="https://covers.openlibrary.org/b/isbn/9780312577223-M.jpg" alt="" /></div>The Nightingale</a>
+          <a class="mini" href="#isbn-9780330107372"><div class="cover">The Diary of a Young Girl<img src="https://covers.openlibrary.org/b/isbn/9780330107372-M.jpg" alt="" /></div>The Diary of a Young Girl</a>
+          <a class="mini" href="#isbn-9780743226721"><div class="cover">1776<img src="https://covers.openlibrary.org/b/isbn/9780743226721-M.jpg" alt="" /></div>1776</a>
+          <a class="mini" href="#isbn-9780060935467"><div class="cover">To Kill a Mockingbird<img src="https://covers.openlibrary.org/b/isbn/9780060935467-M.jpg" alt="" /></div>To Kill a Mockingbird</a>
+          </div>
+        </section>
       </article>
-
-      <!-- ===================== ATOMIC HABITS ===================== -->
-      <article class="book-page" id="atomic-habits">
-        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#Best">Best Sellers</a> / <span>Atomic Habits</span></nav>
+      <!-- ===================== TO KILL A MOCKINGBIRD (book 20 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9780060935467">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>To Kill a Mockingbird</span></nav>
         <div class="hero">
           <div class="cover-panel">
-            <div class="cover">Atomic Habits
-              <img src="https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg" alt="Cover of Atomic Habits" />
-            </div>
+            <div class="cover">To Kill a Mockingbird<img src="https://covers.openlibrary.org/b/isbn/9780060935467-L.jpg" alt="Cover of To Kill a Mockingbird" /></div>
           </div>
           <div class="info">
-            <div class="badges"><span class="badge">BEST SELLER</span><span class="badge soft">Self-Help</span></div>
+            <div class="badges"><span class="badge soft">Historical</span></div>
+            <h1>To Kill a Mockingbird</h1>
+            <p class="author">by <strong>Harper Lee</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill pct-96">★★★★★</span>★★★★★</span>
+              <b>4.8</b> · 56 reviews
+            </div>
+            <p class="hook">A small town, a trial, and a father who stands up for what is right.</p>
+            <p class="stock">In stock at our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>Scout Finch is growing up in the small town of Maycomb, Alabama, in the 1930s, with her brother Jem and their father Atticus, a lawyer. The children spend their summers playing and wondering about their mysterious neighbour, Boo Radley.</p>
+            <p>When Atticus agrees to defend Tom Robinson, a Black man falsely accused of a crime, the town turns against the family. Seen through Scout&#x27;s eyes, it is a story about injustice, courage and growing up.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Harper Lee</td></tr>
+              <tr><td>Category</td><td>Fiction</td></tr>
+              <tr><td>Genre</td><td>Historical</td></tr>
+              <tr><td>ISBN-13</td><td>9780060935467</td></tr>
+              <tr><td>Publisher</td><td>Harper Perennial Modern Classics</td></tr>
+              <tr><td>Published</td><td>23 May 2006</td></tr>
+              <tr><td>Availability</td><td>In Stock</td></tr>
+              <tr><td>Price in store</td><td>Rs 600</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.8</div>
+            <span class="stars"><span class="fill pct-96">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 56 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-82"></span></div><span>46</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-14"></span></div><span>8</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-4"></span></div><span>2</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">MF</div><div class="who">Megan F.<small>November 23, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Atticus is a hero</h3>
+              <p>I understand why this book is on every school list.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">SJ</div><div class="who">Sunil J.<small>October 13, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Funny and serious at once</h3>
+              <p>Scout&#x27;s voice is brilliant. The trial chapters are gripping.</p>
+            </div>
+          </div>
+        </div>
+        <section class="more">
+          <h2>More Historical books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9780312577223"><div class="cover">The Nightingale<img src="https://covers.openlibrary.org/b/isbn/9780312577223-M.jpg" alt="" /></div>The Nightingale</a>
+          <a class="mini" href="#isbn-9780330107372"><div class="cover">The Diary of a Young Girl<img src="https://covers.openlibrary.org/b/isbn/9780330107372-M.jpg" alt="" /></div>The Diary of a Young Girl</a>
+          <a class="mini" href="#isbn-9780743226721"><div class="cover">1776<img src="https://covers.openlibrary.org/b/isbn/9780743226721-M.jpg" alt="" /></div>1776</a>
+          <a class="mini" href="#isbn-9780679721031"><div class="cover">Hiroshima<img src="https://covers.openlibrary.org/b/isbn/9780679721031-M.jpg" alt="" /></div>Hiroshima</a>
+          </div>
+        </section>
+      </article>
+      <!-- ===================== ATOMIC HABITS (book 21 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9780735211292">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>Atomic Habits</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">Atomic Habits<img src="https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg" alt="Cover of Atomic Habits" /></div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge">BEST SELLER</span><span class="badge soft">Self Help</span></div>
             <h1>Atomic Habits</h1>
             <p class="author">by <strong>James Clear</strong></p>
             <div class="rating-line">
-              <span class="stars"><span class="fill" style="width:94%">★★★★★</span>★★★★★</span>
+              <span class="stars"><span class="fill pct-94">★★★★★</span>★★★★★</span>
               <b>4.7</b> · 66 reviews
             </div>
             <p class="hook">Tiny changes, repeated every day, add up to remarkable results.</p>
-            <p class="stock">Available at our Caudan Waterfront shop</p>
+            <p class="stock">In stock at our Caudan Waterfront shop</p>
           </div>
         </div>
         <div class="about">
@@ -640,11 +1889,12 @@
             <h2>Details</h2>
             <table>
               <tr><td>Author</td><td>James Clear</td></tr>
-              <tr><td>Genre</td><td>Self-Help</td></tr>
-              <tr><td>ISBN-13</td><td>978-0-7352-1129-2</td></tr>
+              <tr><td>Category</td><td>Non-Fiction</td></tr>
+              <tr><td>Genre</td><td>Self Help</td></tr>
+              <tr><td>ISBN-13</td><td>9780735211292</td></tr>
               <tr><td>Publisher</td><td>Avery</td></tr>
-              <tr><td>First published</td><td>2018</td></tr>
-              <tr><td>Language</td><td>English</td></tr>
+              <tr><td>Published</td><td>18 October 2018</td></tr>
+              <tr><td>Availability</td><td>In Stock</td></tr>
               <tr><td>Price in store</td><td>Rs 700</td></tr>
             </table>
           </div>
@@ -653,49 +1903,280 @@
           <div class="summary">
             <h2>Reader reviews</h2>
             <div class="big-score">4.7</div>
-            <span class="stars"><span class="fill" style="width:94%">★★★★★</span>★★★★★</span>
+            <span class="stars"><span class="fill pct-94">★★★★★</span>★★★★★</span>
             <p class="based">Based on 66 reviews</p>
-            <div class="bar-row"><span>5 star</span><div class="bar"><span style="width:76%"></span></div><span>50</span></div>
-            <div class="bar-row"><span>4 star</span><div class="bar"><span style="width:18%"></span></div><span>12</span></div>
-            <div class="bar-row"><span>3 star</span><div class="bar"><span style="width:5%"></span></div><span>3</span></div>
-            <div class="bar-row"><span>2 star</span><div class="bar"><span style="width:2%"></span></div><span>1</span></div>
-            <div class="bar-row"><span>1 star</span><div class="bar"><span style="width:0%"></span></div><span>0</span></div>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-76"></span></div><span>50</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-18"></span></div><span>12</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-5"></span></div><span>3</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-2"></span></div><span>1</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
             <p class="demo-note">Example reviews for this coursework site.</p>
           </div>
           <div class="review-list">
             <div class="review">
-              <div class="review-top"><div class="avatar">YH</div><div class="who">Yusuf H.<small>November 20, 2026</small></div><span class="stars"><span class="fill" style="width:100%">★★★★★</span>★★★★★</span></div>
+              <div class="review-top"><div class="avatar">YH</div><div class="who">Yusuf H.<small>November 20, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
               <h3>Actually practical</h3>
               <p>Every chapter ends with something you can try straight away.</p>
             </div>
             <div class="review">
-              <div class="review-top"><div class="avatar">LG</div><div class="who">Leah G.<small>October 7, 2026</small></div><span class="stars"><span class="fill" style="width:100%">★★★★★</span>★★★★★</span></div>
+              <div class="review-top"><div class="avatar">LG</div><div class="who">Leah G.<small>October 7, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
               <h3>Bought a second copy for my brother</h3>
               <p>Easy to read and I keep going back to the habit tracker idea.</p>
             </div>
           </div>
         </div>
+        <section class="more">
+          <h2>More Self Help books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9780751532715"><div class="cover">Rich Dad Poor Dad<img src="https://covers.openlibrary.org/b/isbn/9780751532715-M.jpg" alt="" /></div>Rich Dad Poor Dad</a>
+          <a class="mini" href="#isbn-9781401971373"><div class="cover">The Let Them Theory<img src="https://covers.openlibrary.org/b/isbn/9781401971373-M.jpg" alt="" /></div>The Let Them Theory</a>
+          <a class="mini" href="#isbn-9781471172397"><div class="cover">The Secret<img src="https://covers.openlibrary.org/b/isbn/9781471172397-M.jpg" alt="" /></div>The Secret</a>
+          <a class="mini" href="#isbn-9780857197689"><div class="cover">The Psychology of Money<img src="https://covers.openlibrary.org/b/isbn/9780857197689-M.jpg" alt="" /></div>The Psychology of Money</a>
+          </div>
+        </section>
       </article>
-
-      <!-- ===================== THE PSYCHOLOGY OF MONEY ===================== -->
-      <article class="book-page" id="psychology-money">
-        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#Best">Best Sellers</a> / <span>The Psychology of Money</span></nav>
+      <!-- ===================== RICH DAD POOR DAD (book 22 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9780751532715">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>Rich Dad Poor Dad</span></nav>
         <div class="hero">
           <div class="cover-panel">
-            <div class="cover">The Psychology of Money
-              <img src="https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg" alt="Cover of The Psychology of Money" />
-            </div>
+            <div class="cover">Rich Dad Poor Dad<img src="https://covers.openlibrary.org/b/isbn/9780751532715-L.jpg" alt="Cover of Rich Dad Poor Dad" /></div>
           </div>
           <div class="info">
-            <div class="badges"><span class="badge">BEST SELLER</span><span class="badge soft">Non-Fiction</span></div>
+            <div class="badges"><span class="badge soft">Self Help</span></div>
+            <h1>Rich Dad Poor Dad</h1>
+            <p class="author">by <strong>Robert T.Kiyosaki</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill pct-84">★★★★★</span>★★★★★</span>
+              <b>4.2</b> · 37 reviews
+            </div>
+            <p class="hook">What the rich teach their kids about money that others do not.</p>
+            <p class="stock out">Out of stock at the moment. Ask us and we can order a copy in.</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>Robert Kiyosaki compares the money lessons he learned from two father figures: his own highly educated father, who struggled financially, and his best friend&#x27;s father, who left school early but became wealthy.</p>
+            <p>Through their stories he explains the difference between assets and liabilities, why he thinks a salary alone is not enough, and why he believes financial education matters as much as school.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Robert T.Kiyosaki</td></tr>
+              <tr><td>Category</td><td>Non-Fiction</td></tr>
+              <tr><td>Genre</td><td>Self Help</td></tr>
+              <tr><td>ISBN-13</td><td>9780751532715</td></tr>
+              <tr><td>Publisher</td><td>Time Warner Books UK</td></tr>
+              <tr><td>Published</td><td>1 January 2002</td></tr>
+              <tr><td>Availability</td><td>Out of Stock</td></tr>
+              <tr><td>Price in store</td><td>Rs 500</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.2</div>
+            <span class="stars"><span class="fill pct-84">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 37 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-54"></span></div><span>20</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-24"></span></div><span>9</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-14"></span></div><span>5</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-5"></span></div><span>2</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-3"></span></div><span>1</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">JM</div><div class="who">Jordan M.<small>October 20, 2026</small></div><span class="stars"><span class="fill pct-80">★★★★★</span>★★★★★</span></div>
+              <h3>Changed how I think about money</h3>
+              <p>Simple ideas, explained through stories. Good first money book.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">PN</div><div class="who">Priya N.<small>September 8, 2026</small></div><span class="stars"><span class="fill pct-60">★★★★★</span>★★★★★</span></div>
+              <h3>Take it with a pinch of salt</h3>
+              <p>Some good points, but a lot of repetition and few details.</p>
+            </div>
+          </div>
+        </div>
+        <section class="more">
+          <h2>More Self Help books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9780735211292"><div class="cover">Atomic Habits<img src="https://covers.openlibrary.org/b/isbn/9780735211292-M.jpg" alt="" /></div>Atomic Habits</a>
+          <a class="mini" href="#isbn-9781401971373"><div class="cover">The Let Them Theory<img src="https://covers.openlibrary.org/b/isbn/9781401971373-M.jpg" alt="" /></div>The Let Them Theory</a>
+          <a class="mini" href="#isbn-9781471172397"><div class="cover">The Secret<img src="https://covers.openlibrary.org/b/isbn/9781471172397-M.jpg" alt="" /></div>The Secret</a>
+          <a class="mini" href="#isbn-9780857197689"><div class="cover">The Psychology of Money<img src="https://covers.openlibrary.org/b/isbn/9780857197689-M.jpg" alt="" /></div>The Psychology of Money</a>
+          </div>
+        </section>
+      </article>
+      <!-- ===================== THE LET THEM THEORY (book 23 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9781401971373">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>The Let Them Theory</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">The Let Them Theory<img src="https://covers.openlibrary.org/b/isbn/9781401971373-L.jpg" alt="Cover of The Let Them Theory" /></div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge">NEW</span><span class="badge soft">Self Help</span></div>
+            <h1>The Let Them Theory</h1>
+            <p class="author">by <strong>Mel Robbins</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill pct-90">★★★★★</span>★★★★★</span>
+              <b>4.5</b> · 35 reviews
+            </div>
+            <p class="hook">Two simple words for letting go of what other people think and do.</p>
+            <p class="stock">In stock at our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>Much of our stress comes from trying to control things we cannot control: other people&#x27;s opinions, choices and moods. Mel Robbins&#x27; idea is simple. Let them. Let people think, feel and act the way they want, and stop spending your energy trying to change them.</p>
+            <p>The second half of the idea is &quot;Let me&quot;: take that energy back and use it on your own goals, habits and relationships. The book uses real stories and research to show how the idea works with friends, family, work and dating.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Mel Robbins</td></tr>
+              <tr><td>Category</td><td>Non-Fiction</td></tr>
+              <tr><td>Genre</td><td>Self Help</td></tr>
+              <tr><td>ISBN-13</td><td>9781401971373</td></tr>
+              <tr><td>Publisher</td><td>Hay House LLC</td></tr>
+              <tr><td>Published</td><td>24 December 2024</td></tr>
+              <tr><td>Availability</td><td>In Stock</td></tr>
+              <tr><td>Price in store</td><td>Rs 550</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.5</div>
+            <span class="stars"><span class="fill pct-90">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 35 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-63"></span></div><span>22</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-26"></span></div><span>9</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-9"></span></div><span>3</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-3"></span></div><span>1</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">SB</div><div class="who">Sarah B.<small>November 10, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Changed how I deal with people</h3>
+              <p>Simple idea, but I catch myself using it every single day now.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">DT</div><div class="who">Dev T.<small>October 2, 2026</small></div><span class="stars"><span class="fill pct-60">★★★★★</span>★★★★★</span></div>
+              <h3>Good, but repetitive</h3>
+              <p>The main idea is great. The book could have been half as long.</p>
+            </div>
+          </div>
+        </div>
+        <section class="more">
+          <h2>More Self Help books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9780735211292"><div class="cover">Atomic Habits<img src="https://covers.openlibrary.org/b/isbn/9780735211292-M.jpg" alt="" /></div>Atomic Habits</a>
+          <a class="mini" href="#isbn-9780751532715"><div class="cover">Rich Dad Poor Dad<img src="https://covers.openlibrary.org/b/isbn/9780751532715-M.jpg" alt="" /></div>Rich Dad Poor Dad</a>
+          <a class="mini" href="#isbn-9781471172397"><div class="cover">The Secret<img src="https://covers.openlibrary.org/b/isbn/9781471172397-M.jpg" alt="" /></div>The Secret</a>
+          <a class="mini" href="#isbn-9780857197689"><div class="cover">The Psychology of Money<img src="https://covers.openlibrary.org/b/isbn/9780857197689-M.jpg" alt="" /></div>The Psychology of Money</a>
+          </div>
+        </section>
+      </article>
+      <!-- ===================== THE SECRET (book 24 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9781471172397">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>The Secret</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">The Secret<img src="https://covers.openlibrary.org/b/isbn/9781471172397-L.jpg" alt="Cover of The Secret" /></div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge soft">Self Help</span></div>
+            <h1>The Secret</h1>
+            <p class="author">by <strong>Rhonda Byrne</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill pct-78">★★★★★</span>★★★★★</span>
+              <b>3.9</b> · 35 reviews
+            </div>
+            <p class="hook">The idea that your thoughts can shape your life.</p>
+            <p class="stock">In stock at our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>Rhonda Byrne&#x27;s book is built around the &quot;law of attraction&quot;: the idea that what you think about and feel most strongly is what you draw into your life. It encourages readers to focus on positive thoughts, gratitude and picturing the life they want.</p>
+            <p>The book has millions of fans who say it changed their outlook. Critics argue that its main claims are not supported by science. Either way, it remains one of the most talked-about self-help books.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Rhonda Byrne</td></tr>
+              <tr><td>Category</td><td>Non-Fiction</td></tr>
+              <tr><td>Genre</td><td>Self Help</td></tr>
+              <tr><td>ISBN-13</td><td>9781471172397</td></tr>
+              <tr><td>Publisher</td><td>Simon and Schuster</td></tr>
+              <tr><td>Published</td><td>1 January 1994</td></tr>
+              <tr><td>Availability</td><td>In Stock</td></tr>
+              <tr><td>Price in store</td><td>Rs 600</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">3.9</div>
+            <span class="stars"><span class="fill pct-78">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 35 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-43"></span></div><span>15</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-26"></span></div><span>9</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-17"></span></div><span>6</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-9"></span></div><span>3</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-6"></span></div><span>2</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">MK</div><div class="who">Melissa K.<small>October 26, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Made me more positive</h3>
+              <p>I started a gratitude journal because of this book.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">IS</div><div class="who">Ibrahim S.<small>September 14, 2026</small></div><span class="stars"><span class="fill pct-60">★★★★★</span>★★★★★</span></div>
+              <h3>Not for me</h3>
+              <p>Nice message, but I prefer books with more practical advice.</p>
+            </div>
+          </div>
+        </div>
+        <section class="more">
+          <h2>More Self Help books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9780735211292"><div class="cover">Atomic Habits<img src="https://covers.openlibrary.org/b/isbn/9780735211292-M.jpg" alt="" /></div>Atomic Habits</a>
+          <a class="mini" href="#isbn-9780751532715"><div class="cover">Rich Dad Poor Dad<img src="https://covers.openlibrary.org/b/isbn/9780751532715-M.jpg" alt="" /></div>Rich Dad Poor Dad</a>
+          <a class="mini" href="#isbn-9781401971373"><div class="cover">The Let Them Theory<img src="https://covers.openlibrary.org/b/isbn/9781401971373-M.jpg" alt="" /></div>The Let Them Theory</a>
+          <a class="mini" href="#isbn-9780857197689"><div class="cover">The Psychology of Money<img src="https://covers.openlibrary.org/b/isbn/9780857197689-M.jpg" alt="" /></div>The Psychology of Money</a>
+          </div>
+        </section>
+      </article>
+      <!-- ===================== THE PSYCHOLOGY OF MONEY (book 25 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9780857197689">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>The Psychology of Money</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">The Psychology of Money<img src="https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg" alt="Cover of The Psychology of Money" /></div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge">BEST SELLER</span><span class="badge soft">Self Help</span></div>
             <h1>The Psychology of Money</h1>
             <p class="author">by <strong>Morgan Housel</strong></p>
             <div class="rating-line">
-              <span class="stars"><span class="fill" style="width:94%">★★★★★</span>★★★★★</span>
+              <span class="stars"><span class="fill pct-94">★★★★★</span>★★★★★</span>
               <b>4.7</b> · 44 reviews
             </div>
             <p class="hook">Doing well with money is less about what you know and more about how you behave.</p>
-            <p class="stock">Available at our Caudan Waterfront shop</p>
+            <p class="stock">In stock at our Caudan Waterfront shop</p>
           </div>
         </div>
         <div class="about">
@@ -708,11 +2189,12 @@
             <h2>Details</h2>
             <table>
               <tr><td>Author</td><td>Morgan Housel</td></tr>
-              <tr><td>Genre</td><td>Non-Fiction</td></tr>
-              <tr><td>ISBN-13</td><td>978-0-85719-768-9</td></tr>
+              <tr><td>Category</td><td>Non-Fiction</td></tr>
+              <tr><td>Genre</td><td>Self Help</td></tr>
+              <tr><td>ISBN-13</td><td>9780857197689</td></tr>
               <tr><td>Publisher</td><td>Harriman House</td></tr>
-              <tr><td>First published</td><td>2020</td></tr>
-              <tr><td>Language</td><td>English</td></tr>
+              <tr><td>Published</td><td>8 September 2020</td></tr>
+              <tr><td>Availability</td><td>In Stock</td></tr>
               <tr><td>Price in store</td><td>Rs 650</td></tr>
             </table>
           </div>
@@ -721,49 +2203,429 @@
           <div class="summary">
             <h2>Reader reviews</h2>
             <div class="big-score">4.7</div>
-            <span class="stars"><span class="fill" style="width:94%">★★★★★</span>★★★★★</span>
+            <span class="stars"><span class="fill pct-94">★★★★★</span>★★★★★</span>
             <p class="based">Based on 44 reviews</p>
-            <div class="bar-row"><span>5 star</span><div class="bar"><span style="width:77%"></span></div><span>34</span></div>
-            <div class="bar-row"><span>4 star</span><div class="bar"><span style="width:18%"></span></div><span>8</span></div>
-            <div class="bar-row"><span>3 star</span><div class="bar"><span style="width:5%"></span></div><span>2</span></div>
-            <div class="bar-row"><span>2 star</span><div class="bar"><span style="width:0%"></span></div><span>0</span></div>
-            <div class="bar-row"><span>1 star</span><div class="bar"><span style="width:0%"></span></div><span>0</span></div>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-77"></span></div><span>34</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-18"></span></div><span>8</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-5"></span></div><span>2</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
             <p class="demo-note">Example reviews for this coursework site.</p>
           </div>
           <div class="review-list">
             <div class="review">
-              <div class="review-top"><div class="avatar">PS</div><div class="who">Priya S.<small>November 18, 2026</small></div><span class="stars"><span class="fill" style="width:100%">★★★★★</span>★★★★★</span></div>
+              <div class="review-top"><div class="avatar">PS</div><div class="who">Priya S.<small>November 18, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
               <h3>The money book for non-money people</h3>
               <p>No jargon, just good stories. Every student should read this.</p>
             </div>
             <div class="review">
-              <div class="review-top"><div class="avatar">OM</div><div class="who">Omar M.<small>September 14, 2026</small></div><span class="stars"><span class="fill" style="width:80%">★★★★★</span>★★★★★</span></div>
+              <div class="review-top"><div class="avatar">OM</div><div class="who">Omar M.<small>September 14, 2026</small></div><span class="stars"><span class="fill pct-80">★★★★★</span>★★★★★</span></div>
               <h3>Short chapters, big ideas</h3>
               <p>Perfect for reading a chapter on the bus each morning.</p>
             </div>
           </div>
         </div>
+        <section class="more">
+          <h2>More Self Help books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9780735211292"><div class="cover">Atomic Habits<img src="https://covers.openlibrary.org/b/isbn/9780735211292-M.jpg" alt="" /></div>Atomic Habits</a>
+          <a class="mini" href="#isbn-9780751532715"><div class="cover">Rich Dad Poor Dad<img src="https://covers.openlibrary.org/b/isbn/9780751532715-M.jpg" alt="" /></div>Rich Dad Poor Dad</a>
+          <a class="mini" href="#isbn-9781401971373"><div class="cover">The Let Them Theory<img src="https://covers.openlibrary.org/b/isbn/9781401971373-M.jpg" alt="" /></div>The Let Them Theory</a>
+          <a class="mini" href="#isbn-9781471172397"><div class="cover">The Secret<img src="https://covers.openlibrary.org/b/isbn/9781471172397-M.jpg" alt="" /></div>The Secret</a>
+          </div>
+        </section>
+      </article>
+      <!-- ===================== BOOK LOVERS (book 26 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9780593334836">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>Book Lovers</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">Book Lovers<img src="https://covers.openlibrary.org/b/isbn/9780593334836-L.jpg" alt="Cover of Book Lovers" /></div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge soft">Romance</span></div>
+            <h1>Book Lovers</h1>
+            <p class="author">by <strong>Emily Henry</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill pct-92">★★★★★</span>★★★★★</span>
+              <b>4.6</b> · 39 reviews
+            </div>
+            <p class="hook">A city book agent, a small town, and the editor she cannot stand.</p>
+            <p class="stock soon">Coming soon to our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>Nora Stephens is a sharp, hard-working literary agent in New York who loves her job and her sister Libby above everything. When Libby begs her to spend a month in the small town of Sunshine Falls, Nora reluctantly agrees.</p>
+            <p>Instead of the relaxing holiday Libby planned, Nora keeps running into Charlie Lastra, a grumpy book editor from the city she has clashed with before. The more time they spend together, the harder it is to keep pretending they do not get each other.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Emily Henry</td></tr>
+              <tr><td>Category</td><td>Fiction</td></tr>
+              <tr><td>Genre</td><td>Romance</td></tr>
+              <tr><td>ISBN-13</td><td>9780593334836</td></tr>
+              <tr><td>Publisher</td><td>Berkley</td></tr>
+              <tr><td>Published</td><td>3 May 2022</td></tr>
+              <tr><td>Availability</td><td>Coming Soon</td></tr>
+              <tr><td>Price in store</td><td>Rs 550</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.6</div>
+            <span class="stars"><span class="fill pct-92">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 39 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-72"></span></div><span>28</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-21"></span></div><span>8</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-5"></span></div><span>2</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-3"></span></div><span>1</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">HW</div><div class="who">Hannah W.<small>November 26, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>My favourite Emily Henry</h3>
+              <p>Nora and Charlie&#x27;s conversations are so funny.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">AJ</div><div class="who">Amira J.<small>October 16, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Also a sister story</h3>
+              <p>The relationship between Nora and Libby made me cry.</p>
+            </div>
+          </div>
+        </div>
+        <section class="more">
+          <h2>More Romance books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9780553213102"><div class="cover">Pride and Prejudice<img src="https://covers.openlibrary.org/b/isbn/9780553213102-M.jpg" alt="" /></div>Pride and Prejudice</a>
+          <a class="mini" href="#isbn-9780743477116"><div class="cover">Romeo and Juliet<img src="https://covers.openlibrary.org/b/isbn/9780743477116-M.jpg" alt="" /></div>Romeo and Juliet</a>
+          <a class="mini" href="#isbn-9781984806734"><div class="cover">Beach Read<img src="https://covers.openlibrary.org/b/isbn/9781984806734-M.jpg" alt="" /></div>Beach Read</a>
+          <a class="mini" href="#isbn-9781534467637"><div class="cover">Better Than The Movies<img src="https://covers.openlibrary.org/b/isbn/9781534467637-M.jpg" alt="" /></div>Better Than The Movies</a>
+          <a class="mini" href="#isbn-9798396490833"><div class="cover">Picking Daisies on Sundays<img src="https://covers.openlibrary.org/b/isbn/9798396490833-M.jpg" alt="" /></div>Picking Daisies on Sundays</a>
+          <a class="mini" href="#isbn-9780593438534"><div class="cover">Every Summer After<img src="https://covers.openlibrary.org/b/isbn/9780593438534-M.jpg" alt="" /></div>Every Summer After</a>
+          </div>
+        </section>
+      </article>
+      <!-- ===================== EVERY SUMMER AFTER (book 27 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9780593438534">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>Every Summer After</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">Every Summer After<img src="https://covers.openlibrary.org/b/isbn/9780593438534-L.jpg" alt="Cover of Every Summer After" /></div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge soft">Romance</span></div>
+            <h1>Every Summer After</h1>
+            <p class="author">by <strong>Carley Fortune</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill pct-90">★★★★★</span>★★★★★</span>
+              <b>4.5</b> · 35 reviews
+            </div>
+            <p class="hook">Six summers to fall in love, and one moment to ruin it.</p>
+            <p class="stock soon">Coming soon to our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>Persephone Fraser spends her teenage summers at her family&#x27;s cottage on a lake, where she becomes best friends with Sam Florek, the boy next door. Over the years, friendship slowly turns into something more.</p>
+            <p>Then one mistake breaks everything apart. Six years later Percy returns to the lake for a funeral and has one week to face Sam and the past she ran away from.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Carley Fortune</td></tr>
+              <tr><td>Category</td><td>Fiction</td></tr>
+              <tr><td>Genre</td><td>Romance</td></tr>
+              <tr><td>ISBN-13</td><td>9780593438534</td></tr>
+              <tr><td>Publisher</td><td>Berkley</td></tr>
+              <tr><td>Published</td><td>10 May 2022</td></tr>
+              <tr><td>Availability</td><td>Coming Soon</td></tr>
+              <tr><td>Price in store</td><td>Rs 500</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.5</div>
+            <span class="stars"><span class="fill pct-90">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 35 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-63"></span></div><span>22</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-26"></span></div><span>9</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-9"></span></div><span>3</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-3"></span></div><span>1</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">JC</div><div class="who">Julia C.<small>November 1, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Made me want a lake holiday</h3>
+              <p>Nostalgic and romantic. The summer chapters are lovely.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">NB</div><div class="who">Nikhil B.<small>September 23, 2026</small></div><span class="stars"><span class="fill pct-80">★★★★★</span>★★★★★</span></div>
+              <h3>Emotional</h3>
+              <p>The back and forth between past and present works really well.</p>
+            </div>
+          </div>
+        </div>
+        <section class="more">
+          <h2>More Romance books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9780553213102"><div class="cover">Pride and Prejudice<img src="https://covers.openlibrary.org/b/isbn/9780553213102-M.jpg" alt="" /></div>Pride and Prejudice</a>
+          <a class="mini" href="#isbn-9780743477116"><div class="cover">Romeo and Juliet<img src="https://covers.openlibrary.org/b/isbn/9780743477116-M.jpg" alt="" /></div>Romeo and Juliet</a>
+          <a class="mini" href="#isbn-9781984806734"><div class="cover">Beach Read<img src="https://covers.openlibrary.org/b/isbn/9781984806734-M.jpg" alt="" /></div>Beach Read</a>
+          <a class="mini" href="#isbn-9781534467637"><div class="cover">Better Than The Movies<img src="https://covers.openlibrary.org/b/isbn/9781534467637-M.jpg" alt="" /></div>Better Than The Movies</a>
+          <a class="mini" href="#isbn-9798396490833"><div class="cover">Picking Daisies on Sundays<img src="https://covers.openlibrary.org/b/isbn/9798396490833-M.jpg" alt="" /></div>Picking Daisies on Sundays</a>
+          <a class="mini" href="#isbn-9780593334836"><div class="cover">Book Lovers<img src="https://covers.openlibrary.org/b/isbn/9780593334836-M.jpg" alt="" /></div>Book Lovers</a>
+          </div>
+        </section>
+      </article>
+      <!-- ===================== A GOOD GIRL&#X27;S GUIDE TO MURDER (book 28 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9781984896391">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>A Good Girl&#x27;s Guide to Murder</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">A Good Girl&#x27;s Guide to Murder<img src="https://covers.openlibrary.org/b/isbn/9781984896391-L.jpg" alt="Cover of A Good Girl&#x27;s Guide to Murder" /></div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge soft">Mystery</span></div>
+            <h1>A Good Girl&#x27;s Guide to Murder</h1>
+            <p class="author">by <strong>Holly Jackson</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill pct-94">★★★★★</span>★★★★★</span>
+              <b>4.7</b> · 50 reviews
+            </div>
+            <p class="hook">A school project. A closed murder case. A girl who will not let it go.</p>
+            <p class="stock soon">Coming soon to our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>Five years ago, schoolgirl Andie Bell was murdered in the quiet town of Little Kilton. Everyone believes her boyfriend, Sal Singh, killed her and then himself. Everyone except Pippa Fitz-Amobi.</p>
+            <p>For her final-year school project, Pip decides to investigate the case. As she interviews people and follows clues, she uncovers secrets that someone in town will do anything to keep hidden.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Holly Jackson</td></tr>
+              <tr><td>Category</td><td>Fiction</td></tr>
+              <tr><td>Genre</td><td>Mystery</td></tr>
+              <tr><td>ISBN-13</td><td>9781984896391</td></tr>
+              <tr><td>Publisher</td><td>Ember</td></tr>
+              <tr><td>Published</td><td>5 January 2021</td></tr>
+              <tr><td>Availability</td><td>Coming Soon</td></tr>
+              <tr><td>Price in store</td><td>Rs 550</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.7</div>
+            <span class="stars"><span class="fill pct-94">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 50 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-76"></span></div><span>38</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-18"></span></div><span>9</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-4"></span></div><span>2</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-2"></span></div><span>1</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">ET</div><div class="who">Emily T.<small>November 13, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Could not put it down</h3>
+              <p>The interview transcripts and notes make you feel like you are solving it too.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">RG</div><div class="who">Rohan G.<small>October 8, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Best YA mystery</h3>
+              <p>Pip is clever and brave. I went straight on to book two.</p>
+            </div>
+          </div>
+        </div>
+        <section class="more">
+          <h2>More Mystery books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9781538742570"><div class="cover">The Housemaid<img src="https://covers.openlibrary.org/b/isbn/9781538742570-M.jpg" alt="" /></div>The Housemaid</a>
+          <a class="mini" href="#isbn-9780593374238"><div class="cover">The Reappearance of Rachel Price<img src="https://covers.openlibrary.org/b/isbn/9780593374238-M.jpg" alt="" /></div>The Reappearance of Rachel Price</a>
+          <a class="mini" href="#isbn-9780743477154"><div class="cover">Postmortem<img src="https://covers.openlibrary.org/b/isbn/9780743477154-M.jpg" alt="" /></div>Postmortem</a>
+          <a class="mini" href="#isbn-9780007119318"><div class="cover">Murder on the Orient Express<img src="https://covers.openlibrary.org/b/isbn/9780007119318-M.jpg" alt="" /></div>Murder on the Orient Express</a>
+          <a class="mini" href="#isbn-9781420925531"><div class="cover">A Study in Scarlet<img src="https://covers.openlibrary.org/b/isbn/9781420925531-M.jpg" alt="" /></div>A Study in Scarlet</a>
+          <a class="mini" href="#isbn-9780349132617"><div class="cover">The Housemaid&#x27;s Secret<img src="https://covers.openlibrary.org/b/isbn/9780349132617-M.jpg" alt="" /></div>The Housemaid&#x27;s Secret</a>
+          </div>
+        </section>
+      </article>
+      <!-- ===================== THE HOUSEMAID&#X27;S SECRET (book 29 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9780349132617">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>The Housemaid&#x27;s Secret</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">The Housemaid&#x27;s Secret<img src="https://covers.openlibrary.org/b/isbn/9780349132617-L.jpg" alt="Cover of The Housemaid&#x27;s Secret" /></div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge">NEW</span><span class="badge soft">Mystery</span></div>
+            <h1>The Housemaid&#x27;s Secret</h1>
+            <p class="author">by <strong>Freida McFadden</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill pct-90">★★★★★</span>★★★★★</span>
+              <b>4.5</b> · 45 reviews
+            </div>
+            <p class="hook">A new job in a Manhattan penthouse, and a locked guest room nobody talks about.</p>
+            <p class="stock soon">Coming soon to our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>Millie is trying to keep her past behind her, so a cleaning job with the wealthy Garrick family looks like a lucky break. The only rule is to leave Mrs Garrick alone. Her husband says she is unwell and must not be disturbed in the guest room.</p>
+            <p>But Millie hears crying behind the door, and the small things she notices around the apartment do not add up. The more she learns, the more she is pulled into a secret that could put her own life at risk. This is the second book in the Housemaid series.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Freida McFadden</td></tr>
+              <tr><td>Category</td><td>Fiction</td></tr>
+              <tr><td>Genre</td><td>Mystery</td></tr>
+              <tr><td>ISBN-13</td><td>9780349132617</td></tr>
+              <tr><td>Publisher</td><td>Bookouture</td></tr>
+              <tr><td>Published</td><td>11 July 2023</td></tr>
+              <tr><td>Availability</td><td>Coming Soon</td></tr>
+              <tr><td>Price in store</td><td>Rs 650</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.5</div>
+            <span class="stars"><span class="fill pct-90">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 45 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-67"></span></div><span>30</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-22"></span></div><span>10</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-7"></span></div><span>3</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-2"></span></div><span>1</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-2"></span></div><span>1</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">NP</div><div class="who">Nadia P.<small>November 3, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Could not put it down</h3>
+              <p>Short chapters, big twists. I stayed up far too late finishing it.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">JM</div><div class="who">Jason M.<small>October 19, 2026</small></div><span class="stars"><span class="fill pct-80">★★★★★</span>★★★★★</span></div>
+              <h3>Read the first book before this one</h3>
+              <p>Fun on its own, but it is much better if you already know Millie&#x27;s story.</p>
+            </div>
+          </div>
+        </div>
+        <section class="more">
+          <h2>More Mystery books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9781538742570"><div class="cover">The Housemaid<img src="https://covers.openlibrary.org/b/isbn/9781538742570-M.jpg" alt="" /></div>The Housemaid</a>
+          <a class="mini" href="#isbn-9780593374238"><div class="cover">The Reappearance of Rachel Price<img src="https://covers.openlibrary.org/b/isbn/9780593374238-M.jpg" alt="" /></div>The Reappearance of Rachel Price</a>
+          <a class="mini" href="#isbn-9780743477154"><div class="cover">Postmortem<img src="https://covers.openlibrary.org/b/isbn/9780743477154-M.jpg" alt="" /></div>Postmortem</a>
+          <a class="mini" href="#isbn-9780007119318"><div class="cover">Murder on the Orient Express<img src="https://covers.openlibrary.org/b/isbn/9780007119318-M.jpg" alt="" /></div>Murder on the Orient Express</a>
+          <a class="mini" href="#isbn-9781420925531"><div class="cover">A Study in Scarlet<img src="https://covers.openlibrary.org/b/isbn/9781420925531-M.jpg" alt="" /></div>A Study in Scarlet</a>
+          <a class="mini" href="#isbn-9781984896391"><div class="cover">A Good Girl&#x27;s Guide to Murder<img src="https://covers.openlibrary.org/b/isbn/9781984896391-M.jpg" alt="" /></div>A Good Girl&#x27;s Guide to Murder</a>
+          </div>
+        </section>
+      </article>
+      <!-- ===================== CARRIE (book 30 in books.xml) ===================== -->
+      <article class="book-page" id="isbn-9781416524304">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#results">Our Books</a> / <span>Carrie</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">Carrie<img src="https://covers.openlibrary.org/b/isbn/9781416524304-L.jpg" alt="Cover of Carrie" /></div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge soft">Horror</span></div>
+            <h1>Carrie</h1>
+            <p class="author">by <strong>Stephen King</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill pct-90">★★★★★</span>★★★★★</span>
+              <b>4.5</b> · 38 reviews
+            </div>
+            <p class="hook">A shy girl, a cruel prank, and powers nobody knew she had.</p>
+            <p class="stock soon">Coming soon to our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>Carrie White is a shy teenager who is bullied at school and controlled by her strict, religious mother. After a humiliating incident in the school showers, she discovers that she can move things with her mind.</p>
+            <p>When a cruel prank is planned for the night of the school prom, Carrie is pushed too far, with terrifying results. It was the first novel Stephen King ever published.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Stephen King</td></tr>
+              <tr><td>Category</td><td>Fiction</td></tr>
+              <tr><td>Genre</td><td>Horror</td></tr>
+              <tr><td>ISBN-13</td><td>9781416524304</td></tr>
+              <tr><td>Publisher</td><td>Pocket Books</td></tr>
+              <tr><td>Published</td><td>1 January 1999</td></tr>
+              <tr><td>Availability</td><td>Coming Soon</td></tr>
+              <tr><td>Price in store</td><td>Rs 550</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.5</div>
+            <span class="stars"><span class="fill pct-90">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 38 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span class="pct-66"></span></div><span>25</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span class="pct-24"></span></div><span>9</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span class="pct-8"></span></div><span>3</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span class="pct-3"></span></div><span>1</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span class="pct-0"></span></div><span>0</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">CB</div><div class="who">Chantal B.<small>November 27, 2026</small></div><span class="stars"><span class="fill pct-100">★★★★★</span>★★★★★</span></div>
+              <h3>Short and shocking</h3>
+              <p>You feel so sorry for Carrie the whole way through.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">MR</div><div class="who">Matthew R.<small>October 21, 2026</small></div><span class="stars"><span class="fill pct-80">★★★★★</span>★★★★★</span></div>
+              <h3>A great first novel</h3>
+              <p>The news reports and interviews between chapters are a clever touch.</p>
+            </div>
+          </div>
+        </div>
+        <section class="more">
+          <h2>More Horror books</h2>
+          <div class="more-row">
+          <a class="mini" href="#isbn-9780450040184"><div class="cover">The Shining<img src="https://covers.openlibrary.org/b/isbn/9780450040184-M.jpg" alt="" /></div>The Shining</a>
+          <a class="mini" href="#isbn-9780393970128"><div class="cover">Dracula<img src="https://covers.openlibrary.org/b/isbn/9780393970128-M.jpg" alt="" /></div>Dracula</a>
+          <a class="mini" href="#isbn-9780143131847"><div class="cover">Frankenstein<img src="https://covers.openlibrary.org/b/isbn/9780143131847-M.jpg" alt="" /></div>Frankenstein</a>
+          <a class="mini" href="#isbn-9780143039983"><div class="cover">The Haunting of Hill House<img src="https://covers.openlibrary.org/b/isbn/9780143039983-M.jpg" alt="" /></div>The Haunting of Hill House</a>
+          <a class="mini" href="#isbn-9780525620785"><div class="cover">Mexican Gothic<img src="https://covers.openlibrary.org/b/isbn/9780525620785-M.jpg" alt="" /></div>Mexican Gothic</a>
+          </div>
+        </section>
       </article>
 
-      <!-- ===================== MORE BOOKS (always visible) ===================== -->
-      <section class="more">
-        <h2>More from our shelves</h2>
-        <div class="more-row">
-          <a class="mini" href="#daisies"><div class="cover">Picking Daisies on Sundays<img src="https://covers.openlibrary.org/b/isbn/9798396490833-M.jpg" alt="" /></div>Picking Daisies on Sundays</a>
-          <a class="mini" href="#housemaid"><div class="cover">The Housemaid's Secret<img src="https://covers.openlibrary.org/b/isbn/9780349132617-M.jpg" alt="" /></div>The Housemaid's Secret</a>
-          <a class="mini" href="#let-them"><div class="cover">The Let Them Theory<img src="https://covers.openlibrary.org/b/isbn/9781401971373-M.jpg" alt="" /></div>The Let Them Theory</a>
-          <a class="mini" href="#nightingale"><div class="cover">The Nightingale<img src="https://covers.openlibrary.org/b/isbn/9780312577223-M.jpg" alt="" /></div>The Nightingale</a>
-          <a class="mini" href="#beach-read"><div class="cover">Beach Read<img src="https://covers.openlibrary.org/b/isbn/9781984806734-M.jpg" alt="" /></div>Beach Read</a>
-          <a class="mini" href="#atomic-habits"><div class="cover">Atomic Habits<img src="https://covers.openlibrary.org/b/isbn/9780735211292-M.jpg" alt="" /></div>Atomic Habits</a>
-          <a class="mini" href="#psychology-money"><div class="cover">The Psychology of Money<img src="https://covers.openlibrary.org/b/isbn/9780857197689-M.jpg" alt="" /></div>The Psychology of Money</a>
-        </div>
-        <p style="text-align:center"><a class="back" href="main.html#new">&larr; Back to the shop</a></p>
-      </section>
+      <p class="center-text"><a class="back" href="main.html#results">&larr; Back to all books</a></p>
     </main>
 
-    <footer id="contact" style="background-color:#eae0d5;color:#3d312c;padding:35px 25px;margin-top:40px;border-top:3px solid #c2a690;font-family:Georgia,serif;text-align:center">
-      <p style="margin:4px 0">&#128205; Caudan WaterFront, Port Louis, Mauritius &nbsp;·&nbsp; &#128222; <a href="tel:+2304541502" style="color:#630d43;text-decoration:none">+230 454 1502</a></p>
-      <p style="margin:10px 0 0;font-size:13px;color:#6e5d55">&copy; 2026 Bookshop Corner. All rights reserved.</p>
+    <footer id="contact">
+      <p>&#128205; Caudan WaterFront, Port Louis, Mauritius &nbsp;·&nbsp; &#128222; <a href="tel:+2304541502">+230 454 1502</a></p>
+      <p class="copyright">&copy; 2026 Bookshop Corner. All rights reserved.</p>
     </footer>
   </body>
 </html>

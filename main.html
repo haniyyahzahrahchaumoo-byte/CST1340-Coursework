@@ -449,7 +449,7 @@
         </h2>
         <div class="book-row shelf">
           <!-- Book card: Picking Daisies on Sundays (ISBN 9798396490833) -->
-          <a class="book-card" href="book.html#daisies">
+          <a class="book-card" href="book.html#isbn-9798396490833">
             <span class="badge"
               >NEW</span
             >
@@ -470,7 +470,7 @@
             <p class="price">Rs 450</p>
           </a>
           <!-- Book card: The Housemaid's Secret (ISBN 9780349132617) -->
-          <a class="book-card" href="book.html#housemaid">
+          <a class="book-card" href="book.html#isbn-9780349132617">
             <span class="badge"
               >NEW</span
             >
@@ -491,7 +491,7 @@
             <p class="price">Rs 650</p>
           </a>
           <!-- Book card: The Let Them Theory (ISBN 9781401971373) -->
-          <a class="book-card" href="book.html#let-them">
+          <a class="book-card" href="book.html#isbn-9781401971373">
             <span class="badge"
               >NEW</span
             >
@@ -512,7 +512,7 @@
             <p class="price">Rs 550</p>
           </a>
           <!-- Book card: The Let Them Theory (ISBN 9781401971373) -->
-          <a class="book-card" href="book.html#nightingale">
+          <a class="book-card" href="book.html#isbn-9780312577223">
             <span class="badge"
               >NEW</span
             >
@@ -541,7 +541,7 @@
         </h2>
         <div class="book-row shelf">
           <!-- Book card: The Midnight Library (ISBN 9780525559474) -->
-          <a class="book-card" href="book.html#beach-read">
+          <a class="book-card" href="book.html#isbn-9781984806734">
             <span class="badge"
               >BEST SELLER</span
             >
@@ -561,7 +561,7 @@
             </p>
             <p class="price">Rs 550</p>
           </a>
-          <a class="book-card" href="book.html#atomic-habits">
+          <a class="book-card" href="book.html#isbn-9780735211292">
             <span class="badge"
               >BEST SELLER</span
             >
@@ -582,7 +582,7 @@
             <p class="price">Rs 700</p>
           </a>
 
-          <a class="book-card" href="book.html#psychology-money">
+          <a class="book-card" href="book.html#isbn-9780857197689">
             <span class="badge"
               >BEST SELLER</span
             >
@@ -856,25 +856,13 @@
       }
 
       // One result card, same look as your book cards
-            // Books that have their own page in book.html (title -> id in book.html)
-      var BOOK_PAGES = {
-        pickingdaisiesonsundays: "daisies",
-        "thehousemaid'ssecret": "housemaid",
-        theletthemtheory: "let-them",
-        thenightingale: "nightingale",
-        beachread: "beach-read",
-        atomichabits: "atomic-habits",
-        thepsychologyofmoney: "psychology-money",
-      };
-
-      // One result card, same look as your book cards
       function resultCard(b) {
-        var page = BOOK_PAGES[norm(b.title)]; // undefined if the book has no page
+        // every card is a link to that book's page in book.html (id = "isbn-" + ISBN)
         var c = el(
-          page ? "a" : "div", // a link if it has a page, a plain box if not
+          "a",
           "width:195px;background:#fffdf7;border:1px solid #e3d8c8;border-radius:12px;padding:12px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.06)",
         );
-        if (page) c.href = "book.html#" + page;
+        c.href = "book.html#isbn-" + b.isbn;
         var cover = el(
           "div",
           "position:relative;width:130px;height:195px;margin:0 auto;background:#e8d5c4;border-radius:4px;display:flex;align-items:center;justify-content:center;padding:10px;box-sizing:border-box;font-size:13px;color:#640049",
@@ -960,6 +948,13 @@
           document.getElementById("search-genre").value = "all";
           runSearch();
         });
+
+      // Coming from another page with main.html#results: show all books straight away
+      if (location.hash === "#results") {
+        document.getElementById("search-input").value = "";
+        document.getElementById("search-genre").value = "all";
+        runSearch();
+      }
 
       // ---------- 2. OPEN NOW / CLOSED NOW (Mauritius time) ----------
       // Opening hours by weekday (0 = Sunday), 24-hour clock
