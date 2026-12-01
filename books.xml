@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="books.xsl"?>
+<!DOCTYPE books SYSTEM "books.dtd">
+
+<books>
+    <book id="1">
+        <isbn>9780553213102</isbn>
+        <title>Pride and Prejudice</title>
+        <author>Jane Austen</author>
+        <publisher>Bantam Classic</publisher>
+        <datePublished>2003-03-01</datePublished>
+        <category>Fiction</category>
+        <genre>Romance</genre>
+        <price>600</price>
+        <quantity>10</quantity>
+        <availability>In Stock</availability>
+    </book>
+    <book id="2">
+        <isbn>9780743477116</isbn>
+        <title>Romeo and Juliet</title>
+        <author>William Shakespeare</author>
+        <publisher>Washington Square Press</publisher>
+        <datePublished>2002-01-01</datePublished>
+        <category>Fiction</category>
+        <genre>Romance</genre>
+        <price>500</price>
+        <quantity>0</quantity>
+        <availability>Out of Stock</availability>
+    </book>
+    <book id="3">
+        <isbn>9781984806734</isbn>
+        <title>Beach Read</title>
+        <author>Emily Henry</author>
+        <publisher>Berkley</publisher>
+        <datePublished>2020-05-19</datePublished>
+        <category>Fiction</category>
+        <genre>Romance</genre>
+        <price>550</price>
+        <quantity>8</quantity>
+        <availability>In Stock</availability>
+    </book>
+    <book id="4">
+        <isbn>9781534467637</isbn>
+        <title>Better Than The Movies</title>
+        <author>Lynn Painter</author>
+        <publisher>Simon and Schuster</publisher>
+        <datePublished>2022-07-26</datePublished>
+        <category>Fiction</category>
+        <genre>Romance</genre>
+        <price>500</price>
+        <quantity>12</quantity>
+        <availability>In Stock</availability>
+    </book>
+    <book id="5">
+        <isbn>9798396490833</isbn>
+        <title>Picking Daisies on Sundays</title>
+        <author>Liana Cincotti</author>
+        <publisher>Forever</publisher>
+        <datePublished>2026-02-17</datePublished>
+        <category>Fiction</category>
+        <genre>Romance</genre>
+        <price>450</price>
+        <quantity>10</quantity>
+        <availability>In Stock</availability>
+    </book>
+    <book id="6">
+        <isbn>9781538742570</isbn>
+        <title>The Housemaid</title>
+        <author>Freida McFadden</author>
+        <publisher>Grand Central Publishing</publisher>
+        <datePublished>2022-08-23</datePublished>
+        <category>Fiction</category>
+        <genre>Mystery</genre>
+        <price>600</price>
+        <quantity>12</quantity>
+        <availability>In Stock</availability>
+    </book>
+    <book id="7">
+        <isbn>9780593374238</isbn>
+        <title>The Reappearance of Rachel Price</title>
+        <author>Holly Jackson</author>
+        <publisher>Delacorte Press</publisher>
+        <datePublished>2025-11-04</datePublished>
+        <category>Fiction</category>
+        <genre>Mystery</genre>
+        <price>550</price>
+        <quantity>9</quantity>
+        <availability>In Stock</availability>
+    </book>
+    <book id="8">
+        <isbn>9780743477154</isbn>
+        <title>Postmortem</title>
+        <author>Patricia Cornwell</author>
+        <publisher>Pocket Books</publisher>
+        <datePublished>2003-12-30</datePublished>
+        <category>Fiction</category>
+        <genre>Mystery</genre>
+        <price>600</price>
+        <quantity>7</quantity>
+        <availability>In Stock</availability>
+    </book>
+    <book id="9">
+        <isbn>9780007119318</isbn>
+        <title>Murder on the Orient Express</title>
+        <author>Agatha Christie</author>
+        <publisher>HarperCollins</publisher>
+        <datePublished>2007-06-04</datePublished>
+        <category>Fiction</category>
+        <genre>Mystery</genre>
+        <price>400</price>
+        <quantity>5</quantity>
+        <availability>In Stock</availability>
+    </book>
+    <book id="10">
+        <isbn>9781420925531</isbn>
+        <title>A Study in Scarlet</title>
+        <author>Arthur Conan Doyle</author>
+        <publisher>Digireads.com</publisher>
+        <datePublished>2005-01-01</datePublished>
+        <category>Fiction</category>
+        <genre>Mystery</genre>
+        <price>450</price>
+        <quantity>5</quantity>
+        <availability>In Stock</availability>
+    </book>
+    <book id="11">
+        <isbn>9780450040184</isbn>
+        <title>The Shining</title>
+        <author>Stephen King</author>
+        <publisher>New English Library</publisher>
+        <datePublished>1980-07-01</datePublished>
+        <category>Fiction</category>
+        <genre>Horror</genre>
+        <price>600</price>
+        <quantity>11</quantity>
+        <availability>In Stock</availability>        
+    </book>
+    <book id="12">
+        <isbn>9780393970128</isbn>
+        <title>Dracula</title>
+        <author>Bram Stoker</author>
+        <publisher>Norton</publisher>
+        <datePublished>1986-05-12</datePublished>
+        <category>Fiction</category>
+        <genre>Horror</genre>
+        <price>600</price>
+        <quantity>5</quantity>
+        <availability>In Stock</availability>
+    </book>
+    <book id="13">
+        <isbn>9780143131847</isbn>
+        <title>Frankenstein</title>
+        <author>Mary Shelley</author>
+        <publisher>Penguin Classics</publisher>
+        <datePublished>1818-01-01</datePublished>
+        <category>Fiction</category>
+        <genre>Horror</genre>
+        <price>550</price>
+        <quantity>8</quantity>
+        <availability>In Stock</availability>
+    </book>
+    <book id="14">
+        <isbn>9780143039983</isbn>
+        <title>The Haunting of Hill House</title>
+        <author>Shirley Jackson</author>
+        <publisher>Penguin Classics</publisher>
+        <datePublished>2006-11-28</datePublished>
+        <category>Fiction</category>
+        <genre>Horror</genre>
+        <price>500</price>
+        <quantity>6</quantity>
+        <availability>In Stock</availability>
+    </book>
+    <book id="15">
+        <isbn>9780525620785</isbn>
+        <title>Mexican Gothic</title>
+        <author>Silvia Moreno-Garcia</author>
+        <publisher>Del Rey</publisher>
+        <datePublished>2020-06-30</datePublished>
+        <category>Fiction</category>
+        <genre>Horror</genre>
+        <price>500</price>
+        <quantity>7</quantity>
+        <availability>In Stock</availability>
+    </book>
+    <book id="16">
+        <isbn>9780312577223</isbn>
+        <title>The Nightingale</title>
+        <author>Kristin Hannah</author>
+        <publisher>St Martin's Press</publisher>
+        <datePublished>2015-02-03</datePublished>
+        <category>Fiction</category>
+        <genre>Historical</genre>
+        <price>450</price>
+        <quantity>5</quantity>
+        <availability>In Stock</availability>
+    </book>
+    <book id="17">
+        <isbn>9780330107372</isbn>
+        <title>The Diary of a Young Girl</title>
+        <author>Anne Frank</author>
+        <publisher>Pan Books</publisher>
+        <datePublished>1972-01-01</datePublished>
+        <category>Non-Fiction</category>
+        <genre>Historical</genre>
+        <price>450</price>
+        <quantity>9</quantity>
+        <availability>In Stock</availability>
+    </book>
+    <book id="18">
+        <isbn>9780743226721</isbn>
+        <title>1776</title>
+        <author>David McCullough</author>
+        <publisher>Simon Schuster</publisher>
+        <datePublished>2006-06-27</datePublished>
+        <category>Non-Fiction</category>
+        <genre>Historical</genre>
+        <price>500</price>
+        <quantity>0</quantity>
+        <availability>Out of Stock</availability>
+    </book>
+    <book id="19">
+        <isbn>9780679721031</isbn>
+        <title>Hiroshima</title>
+        <author>John Hersey</author>
+        <publisher>Vintage</publisher>
+        <datePublished>1989-03-04</datePublished>
+        <category>Non-Fiction</category>
+        <genre>Historical</genre>
+        <price>550</price>
+        <quantity>8</quantity>
+        <availability>In Stock</availability>
+    </book>
+    <book id="20">
+        <isbn>9780060935467</isbn>
+        <title>To Kill a Mockingbird</title>
+        <author>Harper Lee</author>
+        <publisher>Harper Perennial Modern Classics</publisher>
+        <datePublished>2006-05-23</datePublished>
+        <category>Fiction</category>
+        <genre>Historical</genre>
+        <price>600</price>
+        <quantity>10</quantity>
+        <availability>In Stock</availability>
+    </book>
+    <book id="21">
+        <isbn>9780735211292</isbn>
+        <title>Atomic Habits</title>
+        <author>James Clear</author>
+        <publisher>Avery</publisher>
+        <datePublished>2018-10-18</datePublished>
+        <category>Non-Fiction</category>
+        <genre>Self Help</genre>
+        <price>700</price>
+        <quantity>15</quantity>
+        <availability>In Stock</availability>
+    </book>
+    <book id="22">
+        <isbn>9780751532715</isbn>
+        <title>Rich Dad Poor Dad</title>
+        <author>Robert T.Kiyosaki</author>
+        <publisher>Time Warner Books UK</publisher>
+        <datePublished>2002-01-01</datePublished>
+        <category>Non-Fiction</category>
+        <genre>Self Help</genre>
+        <price>500</price>
+        <quantity>0</quantity>
+        <availability>Out of Stock</availability>
+    </book>
+    <book id="23">
+        <isbn>9781401971373</isbn>
+        <title>The Let Them Theory</title>
+        <author>Mel Robbins</author>
+        <publisher>Hay House LLC</publisher>
+        <datePublished>2024-12-24</datePublished>
+        <category>Non-Fiction</category>
+        <genre>Self Help</genre>
+        <price>550</price>
+        <quantity>8</quantity>
+        <availability>In Stock</availability>
+    </book>
+    <book id="24">
+        <isbn>9781471172397</isbn>
+        <title>The Secret</title>
+        <author>Rhonda Byrne</author>
+        <publisher>Simon and Schuster</publisher>
+        <datePublished>1994-01-01</datePublished>
+        <category>Non-Fiction</category>
+        <genre>Self Help</genre>
+        <price>600</price>
+        <quantity>12</quantity>
+        <availability>In Stock</availability>
+    </book>
+    <book id="25">
+        <isbn>9780857197689</isbn>
+        <title>The Psychology of Money</title>
+        <author>Morgan Housel</author>
+        <publisher>Harriman House</publisher>
+        <datePublished>2020-09-08</datePublished>
+        <category>Non-Fiction</category>
+        <genre>Self Help</genre>
+        <price>650</price>
+        <quantity>10</quantity>
+        <availability>In Stock</availability>
+    </book>
+    <book id="26">
+        <isbn>9780593334836</isbn>
+        <title>Book Lovers</title>
+        <author>Emily Henry</author>
+        <publisher>Berkley</publisher>
+        <datePublished>2022-05-03</datePublished>
+        <category>Fiction</category>
+        <genre>Romance</genre>
+        <price>550</price>
+        <quantity>0</quantity>
+        <availability>Coming Soon</availability>
+    </book>
+    <book id="27">
+        <isbn>9780593438534</isbn>
+        <title>Every Summer After</title>
+        <author>Carley Fortune</author>
+        <publisher>Berkley</publisher>
+        <datePublished>2022-05-10</datePublished>
+        <category>Fiction</category>
+        <genre>Romance</genre>
+        <price>500</price>
+        <quantity>0</quantity>
+        <availability>Coming Soon</availability>
+    </book>
+    <book id="28">
+        <isbn>9781405293181</isbn>
+        <title>A Good Girl's Guide to Murder</title>
+        <author>Holly Jackson</author>
+        <publisher>Electric Monkey</publisher>
+        <datePublished>2019-05-02</datePublished>
+        <category>Fiction</category>
+        <genre>Mystery</genre>
+        <price>550</price>
+        <quantity>0</quantity>
+        <availability>Coming Soon</availability>
+    </book>
+    <book id="29">
+        <isbn>9780349132617</isbn>
+        <title>The Housemaid's Secret</title>
+        <author>Freida McFadden</author>
+        <publisher>Bookouture</publisher>
+        <datePublished>2023-07-11</datePublished>
+        <category>Fiction</category>
+        <genre>Mystery</genre>
+        <price>650</price>
+        <quantity>0</quantity>
+        <availability>Coming Soon</availability>
+    </book>
+    <book id="30">
+        <isbn>9781416524304</isbn>
+        <title>Carrie</title>
+        <author>Stephen King</author>
+        <publisher>Pocket Books</publisher>
+        <datePublished>1999-01-01</datePublished>
+        <category>Fiction</category>
+        <genre>Horror</genre>
+        <price>550</price>
+        <quantity>0</quantity>
+        <availability>Coming Soon</availability>
+    </book>
+</books>
