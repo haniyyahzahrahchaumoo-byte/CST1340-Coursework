@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- External style sheet (shared with the Home page) -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <title>Book Details | Bookshop Corner</title>
+
+    <!-- Embedded style sheet: styles used only on this page -->
+    <style>
+      /* ---------- How the page works ----------
+         Every book is an <article> with an id (e.g. id="nightingale").
+         The Home page links to book.html#nightingale.
+         :target matches the article whose id is in the URL, so only
+         that book is shown. All other books stay hidden. */
+      .book-page { display: none; scroll-margin-top: 400px; }
+      .book-page:target { display: block; }
+
+      /* message shown when no book is chosen (book.html with no #id) */
+      .no-book { text-align: center; padding: 40px 10px 0; color: #6b625c; }
+      main:has(.book-page:target) .no-book { display: none; }
+
+      main {
+        max-width: 1100px;
+        margin: 0 auto;
+        font-family: "Instrument Sans", Arial, sans-serif;
+        color: #2b2420;
+      }
+      main h1, main h2, main h3 { font-family: "Playfair Display", Georgia, serif; }
+
+      /* ---------- breadcrumb ---------- */
+      .crumbs { font-size: 14px; color: #6b625c; margin: 26px 0 30px; }
+      .crumbs a { color: #640049; text-decoration: none; }
+      .crumbs a:hover { text-decoration: underline; }
+
+      /* ---------- top part: cover + title ---------- */
+      .hero {
+        display: grid;
+        grid-template-columns: 420px 1fr;
+        gap: 44px;
+        align-items: start;
+      }
+      .cover-panel {
+        background: #ede1d0;
+        border-radius: 18px;
+        padding: 46px 0;
+        display: flex;
+        justify-content: center;
+      }
+      /* the title shows behind the image, so if no cover loads you still see the title */
+      .cover {
+        position: relative;
+        width: 250px;
+        height: 375px;
+        background: #e8d5c4;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
+        box-sizing: border-box;
+        font: 600 24px "Playfair Display", Georgia, serif;
+        color: #640049;
+        box-shadow: 6px 6px 0 #fffdf7, 8px 8px 0 #e3d8c8, 0 22px 30px -12px rgba(40, 22, 12, .45);
+      }
+      .cover img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 4px;
+      }
+
+      .badges { display: flex; gap: 8px; margin-bottom: 12px; }
+      .badge {
+        background: #640049;
+        color: #fff;
+        font: bold 11px Arial, sans-serif;
+        letter-spacing: .5px;
+        padding: 4px 10px;
+        border-radius: 10px;
+      }
+      .badge.soft { background: #e3e9d6; color: #556b2f; }
+
+      .info h1 { font-size: 46px; line-height: 1.1; color: #1f1a17; margin: 0 0 8px; }
+      .author { font-size: 17px; margin: 0 0 12px; color: #6b625c; }
+      .author strong { color: #1f1a17; }
+
+      .rating-line { display: flex; align-items: center; gap: 8px; font-size: 15px; color: #6b625c; }
+      .rating-line b { color: #1f1a17; }
+
+      .hook {
+        font: italic 21px/1.5 "Playfair Display", Georgia, serif;
+        color: #3d312c;
+        margin: 22px 0;
+      }
+      .stock {
+        font-size: 15px;
+        color: #556b2f;
+        font-weight: 600;
+        padding: 16px 0;
+        border-top: 1px solid #e3d8c8;
+        border-bottom: 1px solid #e3d8c8;
+        margin: 0;
+      }
+      .stock::before { content: "\25CF  "; }
+
+      /* ---------- stars (grey stars with gold stars on top, cut to a width) ---------- */
+      .stars {
+        position: relative;
+        display: inline-block;
+        color: #e3d8c8;
+        letter-spacing: 2px;
+        line-height: 1;
+      }
+      .stars .fill {
+        position: absolute;
+        top: 0;
+        left: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        color: #c8902e;
+      }
+
+      /* ---------- synopsis + details ---------- */
+      .about {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 44px;
+        margin-top: 60px;
+        padding-top: 50px;
+        border-top: 1px solid #e3d8c8;
+      }
+      .about h2 { font-size: 32px; margin: 0 0 18px; color: #1f1a17; }
+      .synopsis p { font-size: 16px; line-height: 1.8; margin: 0 0 14px; }
+      /* big first letter, like a printed book */
+      .synopsis p:first-of-type::first-letter {
+        float: left;
+        font: 700 64px/0.85 "Playfair Display", Georgia, serif;
+        color: #640049;
+        margin: 6px 10px 0 0;
+      }
+
+      .details {
+        background: #fffdf7;
+        border: 1px solid #e3d8c8;
+        border-radius: 16px;
+        padding: 28px 30px;
+      }
+      .details table { width: 100%; border-collapse: collapse; }
+      .details tr { border-bottom: 1px dashed #d8cbb6; }
+      .details td { padding: 12px 0; font-size: 15px; }
+      .details td:first-child { color: #6b625c; width: 40%; }
+
+      /* ---------- reviews ---------- */
+      .reviews {
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        gap: 44px;
+        margin-top: 60px;
+        padding-top: 50px;
+        border-top: 1px solid #e3d8c8;
+        align-items: start;
+      }
+      .summary {
+        background: #fffdf7;
+        border: 1px solid #e3d8c8;
+        border-radius: 16px;
+        padding: 28px 30px;
+      }
+      .summary h2 { font-size: 30px; margin: 0 0 14px; color: #1f1a17; }
+      .big-score { font: 700 56px/1 "Playfair Display", Georgia, serif; color: #1f1a17; }
+      .summary .stars { font-size: 20px; margin: 6px 0; }
+      .based { color: #6b625c; font-size: 14px; margin: 4px 0 20px; }
+
+      .bar-row {
+        display: grid;
+        grid-template-columns: 50px 1fr 30px;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        color: #6b625c;
+        margin: 8px 0;
+      }
+      .bar-row span:last-child { text-align: right; }
+      .bar { height: 6px; background: #ede1d0; border-radius: 6px; overflow: hidden; }
+      .bar span { display: block; height: 100%; background: #c8902e; border-radius: 6px; }
+
+      .review { padding: 0 0 24px; margin-bottom: 24px; border-bottom: 1px solid #e3d8c8; }
+      .review-top { display: flex; align-items: center; gap: 12px; }
+      .avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #e3e9d6;
+        color: #556b2f;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font: 700 13px "Playfair Display", Georgia, serif;
+      }
+      .who { flex: 1; font-size: 15px; font-weight: 600; }
+      .who small { display: block; font-weight: 400; color: #6b625c; font-size: 13px; }
+      .review h3 { font-size: 18px; margin: 14px 0 6px; color: #1f1a17; }
+      .review p { margin: 0; font-size: 15px; line-height: 1.6; color: #4a403a; }
+      .demo-note { font-size: 12px; color: #8a7d74; margin: 14px 0 0; }
+
+      /* ---------- more books (works as navigation between books) ---------- */
+      .more { margin-top: 60px; padding-top: 40px; border-top: 1px solid #e3d8c8; }
+      .more h2 { font-size: 30px; margin: 0 0 24px; color: #1f1a17; text-align: center; }
+      .more-row { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; }
+      .mini { width: 120px; text-decoration: none; color: #640049; font-size: 13px; text-align: center; }
+      .mini .cover {
+        width: 120px;
+        height: 180px;
+        font-size: 13px;
+        padding: 8px;
+        box-shadow: 0 8px 14px -6px rgba(40, 22, 12, .4);
+        margin-bottom: 8px;
+        transition: transform .3s ease;
+      }
+      .mini:hover .cover { transform: translateY(-6px) rotate(-2deg); }
+
+      .back {
+        display: inline-block;
+        margin-top: 40px;
+        background: #c2a690;
+        color: #fff;
+        padding: 12px 24px;
+        border-radius: 25px;
+        font: bold 15px Arial, sans-serif;
+        text-decoration: none;
+      }
+      .back:hover { background: #640049; }
+
+      /* ---------- smaller screens ---------- */
+      @media (max-width: 850px) {
+        .hero, .about, .reviews { grid-template-columns: 1fr; }
+        .info h1 { font-size: 36px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .mini .cover { transition: none; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <section id="top">
+      <div class="header-box">
+        <h1 class="main-title">Bookshop Corner</h1>
+        <p class="tagline">A little corner of endless stories, where books come alive</p>
+      </div>
+      <nav class="navbar">
+        <a href="main.html#top">Home</a>
+        <a href="main.html#newsletter">Newsletter</a>
+        <a href="main.html#contact">Contact Us</a>
+        <a href="main.html#visit">Address</a>
+        <a href="books.xml">Our Books</a>
+      </nav>
+    </section>
+
+    <main>
+      <p class="no-book">Choose a book below to see its details.</p>
+
+      <!-- ===================== PICKING DAISIES ON SUNDAYS ===================== -->
+      <!-- Placeholder book: replace the synopsis and details with the real ones -->
+      <article class="book-page" id="daisies">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#new">New Arrivals</a> / <span>Picking Daisies on Sundays</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">Picking Daisies on Sundays
+              <img src="https://covers.openlibrary.org/b/isbn/9798396490833-L.jpg" alt="Cover of Picking Daisies on Sundays" />
+            </div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge">NEW</span><span class="badge soft">Fiction</span></div>
+            <h1>Picking Daisies on Sundays</h1>
+            <p class="author">by <strong>Liana Cincotti</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill" style="width:92%">★★★★★</span>★★★★★</span>
+              <b>4.6</b> · 26 reviews
+            </div>
+            <p class="hook">A quiet, hopeful story about slowing down and noticing the small things.</p>
+            <p class="stock">Available at our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>Write the book's synopsis here. Two or three short paragraphs work best: who the story is about, what changes in their life, and what kind of feeling the book leaves you with.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Liana Cincotti</td></tr>
+              <tr><td>Genre</td><td>Fiction</td></tr>
+              <tr><td>ISBN-13</td><td>979-8-39-649083-3</td></tr>
+              <tr><td>Publisher</td><td>Add publisher</td></tr>
+              <tr><td>First published</td><td>Add year</td></tr>
+              <tr><td>Language</td><td>English</td></tr>
+              <tr><td>Price in store</td><td>Rs 450</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.6</div>
+            <span class="stars"><span class="fill" style="width:92%">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 26 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span style="width:69%"></span></div><span>18</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span style="width:23%"></span></div><span>6</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span style="width:8%"></span></div><span>2</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span style="width:0%"></span></div><span>0</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span style="width:0%"></span></div><span>0</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">AL</div><div class="who">Aisha L.<small>October 12, 2026</small></div><span class="stars"><span class="fill" style="width:100%">★★★★★</span>★★★★★</span></div>
+              <h3>A perfect Sunday read</h3>
+              <p>Gentle and warm. I read it in one afternoon with a cup of tea.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">RK</div><div class="who">Ravi K.<small>September 28, 2026</small></div><span class="stars"><span class="fill" style="width:80%">★★★★★</span>★★★★★</span></div>
+              <h3>Lovely, if a little slow</h3>
+              <p>The middle drags a bit, but the ending made it worth it.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================== THE HOUSEMAID'S SECRET ===================== -->
+      <article class="book-page" id="housemaid">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#new">New Arrivals</a> / <span>The Housemaid's Secret</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">The Housemaid's Secret
+              <img src="https://covers.openlibrary.org/b/isbn/9780349132617-L.jpg" alt="Cover of The Housemaid's Secret" />
+            </div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge">NEW</span><span class="badge soft">Mystery</span></div>
+            <h1>The Housemaid's Secret</h1>
+            <p class="author">by <strong>Freida McFadden</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill" style="width:90%">★★★★★</span>★★★★★</span>
+              <b>4.5</b> · 45 reviews
+            </div>
+            <p class="hook">A new job in a Manhattan penthouse, and a locked guest room nobody talks about.</p>
+            <p class="stock">Available at our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>Millie is trying to keep her past behind her, so a cleaning job with the wealthy Garrick family looks like a lucky break. The only rule is to leave Mrs Garrick alone. Her husband says she is unwell and must not be disturbed in the guest room.</p>
+            <p>But Millie hears crying behind the door, and the small things she notices around the apartment do not add up. The more she learns, the more she is pulled into a secret that could put her own life at risk. This is the second book in the Housemaid series.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Freida McFadden</td></tr>
+              <tr><td>Genre</td><td>Mystery / Thriller</td></tr>
+              <tr><td>Series</td><td>The Housemaid, book 2</td></tr>
+              <tr><td>ISBN-13</td><td>978-0-349-13261-7</td></tr>
+              <tr><td>Publisher</td><td>Sphere</td></tr>
+              <tr><td>First published</td><td>2023</td></tr>
+              <tr><td>Language</td><td>English</td></tr>
+              <tr><td>Price in store</td><td>Rs 650</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.5</div>
+            <span class="stars"><span class="fill" style="width:90%">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 45 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span style="width:67%"></span></div><span>30</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span style="width:22%"></span></div><span>10</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span style="width:7%"></span></div><span>3</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span style="width:2%"></span></div><span>1</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span style="width:2%"></span></div><span>1</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">NP</div><div class="who">Nadia P.<small>November 3, 2026</small></div><span class="stars"><span class="fill" style="width:100%">★★★★★</span>★★★★★</span></div>
+              <h3>Could not put it down</h3>
+              <p>Short chapters, big twists. I stayed up far too late finishing it.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">JM</div><div class="who">Jason M.<small>October 19, 2026</small></div><span class="stars"><span class="fill" style="width:80%">★★★★★</span>★★★★★</span></div>
+              <h3>Read the first book before this one</h3>
+              <p>Fun on its own, but it is much better if you already know Millie's story.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================== THE LET THEM THEORY ===================== -->
+      <article class="book-page" id="let-them">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#new">New Arrivals</a> / <span>The Let Them Theory</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">The Let Them Theory
+              <img src="https://covers.openlibrary.org/b/isbn/9781401971373-L.jpg" alt="Cover of The Let Them Theory" />
+            </div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge">NEW</span><span class="badge soft">Self-Help</span></div>
+            <h1>The Let Them Theory</h1>
+            <p class="author">by <strong>Mel Robbins</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill" style="width:90%">★★★★★</span>★★★★★</span>
+              <b>4.5</b> · 35 reviews
+            </div>
+            <p class="hook">Two simple words for letting go of what other people think and do.</p>
+            <p class="stock">Available at our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>Much of our stress comes from trying to control things we cannot control: other people's opinions, choices and moods. Mel Robbins' idea is simple. Let them. Let people think, feel and act the way they want, and stop spending your energy trying to change them.</p>
+            <p>The second half of the idea is "Let me": take that energy back and use it on your own goals, habits and relationships. The book uses real stories and research to show how the idea works with friends, family, work and dating.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Mel Robbins</td></tr>
+              <tr><td>Genre</td><td>Self-Help</td></tr>
+              <tr><td>ISBN-13</td><td>978-1-4019-7137-3</td></tr>
+              <tr><td>Publisher</td><td>Hay House</td></tr>
+              <tr><td>First published</td><td>2024</td></tr>
+              <tr><td>Language</td><td>English</td></tr>
+              <tr><td>Price in store</td><td>Rs 550</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.5</div>
+            <span class="stars"><span class="fill" style="width:90%">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 35 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span style="width:63%"></span></div><span>22</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span style="width:26%"></span></div><span>9</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span style="width:9%"></span></div><span>3</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span style="width:3%"></span></div><span>1</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span style="width:0%"></span></div><span>0</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">SB</div><div class="who">Sarah B.<small>November 10, 2026</small></div><span class="stars"><span class="fill" style="width:100%">★★★★★</span>★★★★★</span></div>
+              <h3>Changed how I deal with people</h3>
+              <p>Simple idea, but I catch myself using it every single day now.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">DT</div><div class="who">Dev T.<small>October 2, 2026</small></div><span class="stars"><span class="fill" style="width:60%">★★★★★</span>★★★★★</span></div>
+              <h3>Good, but repetitive</h3>
+              <p>The main idea is great. The book could have been half as long.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================== THE NIGHTINGALE ===================== -->
+      <article class="book-page" id="nightingale">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#new">New Arrivals</a> / <span>The Nightingale</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">The Nightingale
+              <img src="https://covers.openlibrary.org/b/isbn/9780312577223-L.jpg" alt="Cover of The Nightingale" />
+            </div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge">NEW</span><span class="badge soft">Historical</span></div>
+            <h1>The Nightingale</h1>
+            <p class="author">by <strong>Kristin Hannah</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill" style="width:96%">★★★★★</span>★★★★★</span>
+              <b>4.8</b> · 48 reviews
+            </div>
+            <p class="hook">Two sisters in occupied France, each finding her own way to resist.</p>
+            <p class="stock">Available at our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>When the Second World War reaches France, sisters Vianne and Isabelle react in very different ways. Vianne stays in her village to protect her daughter while her husband is away at the front, even when a German officer is ordered to live in her home.</p>
+            <p>Isabelle, younger and rebellious, joins the Resistance and risks everything to help others escape. The novel follows both women through years of fear, loss and courage, and asks what ordinary people will do to survive and to protect the people they love.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Kristin Hannah</td></tr>
+              <tr><td>Genre</td><td>Historical Fiction</td></tr>
+              <tr><td>ISBN-13</td><td>978-0-312-57722-3</td></tr>
+              <tr><td>Publisher</td><td>St. Martin's Press</td></tr>
+              <tr><td>First published</td><td>2015</td></tr>
+              <tr><td>Language</td><td>English</td></tr>
+              <tr><td>Price in store</td><td>Rs 450</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.8</div>
+            <span class="stars"><span class="fill" style="width:96%">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 48 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span style="width:83%"></span></div><span>40</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span style="width:15%"></span></div><span>7</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span style="width:2%"></span></div><span>1</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span style="width:0%"></span></div><span>0</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span style="width:0%"></span></div><span>0</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">ML</div><div class="who">Marie L.<small>November 15, 2026</small></div><span class="stars"><span class="fill" style="width:100%">★★★★★</span>★★★★★</span></div>
+              <h3>Keep tissues nearby</h3>
+              <p>Beautiful and heartbreaking. The two sisters will stay with me for a long time.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">KA</div><div class="who">Kevin A.<small>October 30, 2026</small></div><span class="stars"><span class="fill" style="width:100%">★★★★★</span>★★★★★</span></div>
+              <h3>Our book club's favourite this year</h3>
+              <p>Everyone had a different sister they related to. Great for discussion.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================== BEACH READ ===================== -->
+      <article class="book-page" id="beach-read">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#Best">Best Sellers</a> / <span>Beach Read</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">Beach Read
+              <img src="https://covers.openlibrary.org/b/isbn/9781984806734-L.jpg" alt="Cover of Beach Read" />
+            </div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge">BEST SELLER</span><span class="badge soft">Romance</span></div>
+            <h1>Beach Read</h1>
+            <p class="author">by <strong>Emily Henry</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill" style="width:90%">★★★★★</span>★★★★★</span>
+              <b>4.5</b> · 40 reviews
+            </div>
+            <p class="hook">Two writers, one summer, and a bet to swap genres.</p>
+            <p class="stock">Available at our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>January Andrews writes happy-ever-after romance novels, but after a hard year she no longer believes in them. With a deadline coming and no ideas, she moves into her late father's lake house for the summer.</p>
+            <p>Her neighbour turns out to be Gus Everett, a serious literary writer and her old college rival. Both are stuck, so they make a deal: she will write something dark and literary, and he will try a romance. What starts as a game slowly becomes something much more real.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Emily Henry</td></tr>
+              <tr><td>Genre</td><td>Romance</td></tr>
+              <tr><td>ISBN-13</td><td>978-1-9848-0673-4</td></tr>
+              <tr><td>Publisher</td><td>Berkley</td></tr>
+              <tr><td>First published</td><td>2020</td></tr>
+              <tr><td>Language</td><td>English</td></tr>
+              <tr><td>Price in store</td><td>Rs 550</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.5</div>
+            <span class="stars"><span class="fill" style="width:90%">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 40 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span style="width:63%"></span></div><span>25</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span style="width:25%"></span></div><span>10</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span style="width:10%"></span></div><span>4</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span style="width:3%"></span></div><span>1</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span style="width:0%"></span></div><span>0</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">EC</div><div class="who">Elena C.<small>November 8, 2026</small></div><span class="stars"><span class="fill" style="width:100%">★★★★★</span>★★★★★</span></div>
+              <h3>Funny and surprisingly deep</h3>
+              <p>I expected a light romance and got a story about grief too. Loved it.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">TR</div><div class="who">Tina R.<small>September 21, 2026</small></div><span class="stars"><span class="fill" style="width:80%">★★★★★</span>★★★★★</span></div>
+              <h3>Great banter</h3>
+              <p>The arguments between January and Gus are the best part of the book.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================== ATOMIC HABITS ===================== -->
+      <article class="book-page" id="atomic-habits">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#Best">Best Sellers</a> / <span>Atomic Habits</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">Atomic Habits
+              <img src="https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg" alt="Cover of Atomic Habits" />
+            </div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge">BEST SELLER</span><span class="badge soft">Self-Help</span></div>
+            <h1>Atomic Habits</h1>
+            <p class="author">by <strong>James Clear</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill" style="width:94%">★★★★★</span>★★★★★</span>
+              <b>4.7</b> · 66 reviews
+            </div>
+            <p class="hook">Tiny changes, repeated every day, add up to remarkable results.</p>
+            <p class="stock">Available at our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>James Clear argues that big goals are reached through small habits. Getting just one percent better each day may not feel like much, but over months and years those small gains grow into a huge difference.</p>
+            <p>The book gives four simple rules for building good habits: make them obvious, attractive, easy and satisfying. Turn the rules around and they help you break bad habits too. Clear also explains why focusing on the kind of person you want to become works better than focusing only on results.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>James Clear</td></tr>
+              <tr><td>Genre</td><td>Self-Help</td></tr>
+              <tr><td>ISBN-13</td><td>978-0-7352-1129-2</td></tr>
+              <tr><td>Publisher</td><td>Avery</td></tr>
+              <tr><td>First published</td><td>2018</td></tr>
+              <tr><td>Language</td><td>English</td></tr>
+              <tr><td>Price in store</td><td>Rs 700</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.7</div>
+            <span class="stars"><span class="fill" style="width:94%">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 66 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span style="width:76%"></span></div><span>50</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span style="width:18%"></span></div><span>12</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span style="width:5%"></span></div><span>3</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span style="width:2%"></span></div><span>1</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span style="width:0%"></span></div><span>0</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">YH</div><div class="who">Yusuf H.<small>November 20, 2026</small></div><span class="stars"><span class="fill" style="width:100%">★★★★★</span>★★★★★</span></div>
+              <h3>Actually practical</h3>
+              <p>Every chapter ends with something you can try straight away.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">LG</div><div class="who">Leah G.<small>October 7, 2026</small></div><span class="stars"><span class="fill" style="width:100%">★★★★★</span>★★★★★</span></div>
+              <h3>Bought a second copy for my brother</h3>
+              <p>Easy to read and I keep going back to the habit tracker idea.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================== THE PSYCHOLOGY OF MONEY ===================== -->
+      <article class="book-page" id="psychology-money">
+        <nav class="crumbs"><a href="main.html">Home</a> / <a href="main.html#Best">Best Sellers</a> / <span>The Psychology of Money</span></nav>
+        <div class="hero">
+          <div class="cover-panel">
+            <div class="cover">The Psychology of Money
+              <img src="https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg" alt="Cover of The Psychology of Money" />
+            </div>
+          </div>
+          <div class="info">
+            <div class="badges"><span class="badge">BEST SELLER</span><span class="badge soft">Non-Fiction</span></div>
+            <h1>The Psychology of Money</h1>
+            <p class="author">by <strong>Morgan Housel</strong></p>
+            <div class="rating-line">
+              <span class="stars"><span class="fill" style="width:94%">★★★★★</span>★★★★★</span>
+              <b>4.7</b> · 44 reviews
+            </div>
+            <p class="hook">Doing well with money is less about what you know and more about how you behave.</p>
+            <p class="stock">Available at our Caudan Waterfront shop</p>
+          </div>
+        </div>
+        <div class="about">
+          <div class="synopsis">
+            <h2>Synopsis</h2>
+            <p>Morgan Housel shows that money decisions are rarely made on a spreadsheet. They are shaped by our upbringing, our fears, our pride and the times we grew up in. That is why clever people can make poor money choices and ordinary people can build real wealth.</p>
+            <p>In a series of short, story-led chapters, he looks at ideas like the power of compounding, knowing when you have enough, and leaving room for error. No maths or finance background is needed.</p>
+          </div>
+          <div class="details">
+            <h2>Details</h2>
+            <table>
+              <tr><td>Author</td><td>Morgan Housel</td></tr>
+              <tr><td>Genre</td><td>Non-Fiction</td></tr>
+              <tr><td>ISBN-13</td><td>978-0-85719-768-9</td></tr>
+              <tr><td>Publisher</td><td>Harriman House</td></tr>
+              <tr><td>First published</td><td>2020</td></tr>
+              <tr><td>Language</td><td>English</td></tr>
+              <tr><td>Price in store</td><td>Rs 650</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="reviews">
+          <div class="summary">
+            <h2>Reader reviews</h2>
+            <div class="big-score">4.7</div>
+            <span class="stars"><span class="fill" style="width:94%">★★★★★</span>★★★★★</span>
+            <p class="based">Based on 44 reviews</p>
+            <div class="bar-row"><span>5 star</span><div class="bar"><span style="width:77%"></span></div><span>34</span></div>
+            <div class="bar-row"><span>4 star</span><div class="bar"><span style="width:18%"></span></div><span>8</span></div>
+            <div class="bar-row"><span>3 star</span><div class="bar"><span style="width:5%"></span></div><span>2</span></div>
+            <div class="bar-row"><span>2 star</span><div class="bar"><span style="width:0%"></span></div><span>0</span></div>
+            <div class="bar-row"><span>1 star</span><div class="bar"><span style="width:0%"></span></div><span>0</span></div>
+            <p class="demo-note">Example reviews for this coursework site.</p>
+          </div>
+          <div class="review-list">
+            <div class="review">
+              <div class="review-top"><div class="avatar">PS</div><div class="who">Priya S.<small>November 18, 2026</small></div><span class="stars"><span class="fill" style="width:100%">★★★★★</span>★★★★★</span></div>
+              <h3>The money book for non-money people</h3>
+              <p>No jargon, just good stories. Every student should read this.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><div class="avatar">OM</div><div class="who">Omar M.<small>September 14, 2026</small></div><span class="stars"><span class="fill" style="width:80%">★★★★★</span>★★★★★</span></div>
+              <h3>Short chapters, big ideas</h3>
+              <p>Perfect for reading a chapter on the bus each morning.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================== MORE BOOKS (always visible) ===================== -->
+      <section class="more">
+        <h2>More from our shelves</h2>
+        <div class="more-row">
+          <a class="mini" href="#daisies"><div class="cover">Picking Daisies on Sundays<img src="https://covers.openlibrary.org/b/isbn/9798396490833-M.jpg" alt="" /></div>Picking Daisies on Sundays</a>
+          <a class="mini" href="#housemaid"><div class="cover">The Housemaid's Secret<img src="https://covers.openlibrary.org/b/isbn/9780349132617-M.jpg" alt="" /></div>The Housemaid's Secret</a>
+          <a class="mini" href="#let-them"><div class="cover">The Let Them Theory<img src="https://covers.openlibrary.org/b/isbn/9781401971373-M.jpg" alt="" /></div>The Let Them Theory</a>
+          <a class="mini" href="#nightingale"><div class="cover">The Nightingale<img src="https://covers.openlibrary.org/b/isbn/9780312577223-M.jpg" alt="" /></div>The Nightingale</a>
+          <a class="mini" href="#beach-read"><div class="cover">Beach Read<img src="https://covers.openlibrary.org/b/isbn/9781984806734-M.jpg" alt="" /></div>Beach Read</a>
+          <a class="mini" href="#atomic-habits"><div class="cover">Atomic Habits<img src="https://covers.openlibrary.org/b/isbn/9780735211292-M.jpg" alt="" /></div>Atomic Habits</a>
+          <a class="mini" href="#psychology-money"><div class="cover">The Psychology of Money<img src="https://covers.openlibrary.org/b/isbn/9780857197689-M.jpg" alt="" /></div>The Psychology of Money</a>
+        </div>
+        <p style="text-align:center"><a class="back" href="main.html#new">&larr; Back to the shop</a></p>
+      </section>
+    </main>
+
+    <footer id="contact" style="background-color:#eae0d5;color:#3d312c;padding:35px 25px;margin-top:40px;border-top:3px solid #c2a690;font-family:Georgia,serif;text-align:center">
+      <p style="margin:4px 0">&#128205; Caudan WaterFront, Port Louis, Mauritius &nbsp;·&nbsp; &#128222; <a href="tel:+2304541502" style="color:#630d43;text-decoration:none">+230 454 1502</a></p>
+      <p style="margin:10px 0 0;font-size:13px;color:#6e5d55">&copy; 2026 Bookshop Corner. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

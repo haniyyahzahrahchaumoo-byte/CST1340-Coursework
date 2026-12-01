@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
     <style>
       body {
         background-color: rgb(245, 244, 220, 0.867);
@@ -118,90 +119,46 @@
   </head>
 
   <body>
-    <section id="top" style="scroll-margin-top: 60px">
-      <div
-        style="background: #fffdf7; text-align: center; padding: 18px 10px 12px"
-      >
-        <h1 style="color: #640049; margin: 0 0 4px; font-size: 34px">
+    <section id="top">
+      <div class="header-box">
+        <h1 class="main-title">
           Bookshop Corner
         </h1>
-        <p style="color: olive; font-style: italic; margin: 0">
+        <p class="tagline">
           A little corner of endless stories, where books come alive
         </p>
       </div>
 
-      <nav
-        style="
-          display: flex;
-          flex-wrap: wrap;
-          justify-content: space-around;
-          gap: 8px 10px;
-          padding: 14px 20px;
-          background: #ede1d0;
-          border-top: 1px solid #c2a690;
-          border-bottom: 1px solid #c2a690;
-          font:
-            15px Arial,
-            sans-serif;
-        "
-      >
+      <nav class="navbar">
         <a
           href="main.html"
-          style="color: #640049; text-decoration: none; font-weight: bold"
           >Home</a
         >
         <a
           href="#newsletter"
-          style="color: #640049; text-decoration: none; font-weight: bold"
           >Newsletter</a
         >
         <a
           href="#contact"
-          style="color: #640049; text-decoration: none; font-weight: bold"
           >Contact Us</a
         >
         <a
           href="#visit"
-          style="color: #640049; text-decoration: none; font-weight: bold"
           >Address</a
         >
         <a
           href="#results"
           id="all-books"
-          style="color: #640049; text-decoration: none; font-weight: bold"
           >Our Books</a
         >
       </nav>
       <!-- Search band: reads books.xml (script at the bottom) -->
-      <div style="background: #640049; padding: 28px 20px">
+      <div class="search-band">
         <form
-          id="search-form"
-          style="
-            max-width: 560px;
-            margin: 0 auto;
-            flex-wrap: nowrap;
-            gap: 0;
-            align-items: center;
-            background: #fff;
-            border-radius: 30px;
-            padding: 4px 6px 4px 18px;
-          "
-        >
+          id="search-form">
           <select
             id="search-genre"
-            aria-label="Category"
-            style="
-              border: none;
-              background: transparent;
-              color: #640049;
-              font:
-                16px Arial,
-                sans-serif;
-              padding: 8px 4px;
-              border-right: 1px solid #e3d8c8;
-              margin-right: 10px;
-            "
-          >
+            aria-label="Category">
             <option value="all">All</option>
             <option>Mystery</option>
             <option>Romance</option>
@@ -216,32 +173,10 @@
             type="search"
             placeholder="Search in titles, authors &amp; ISBN."
             aria-label="Search"
-            style="
-              flex: 1;
-              min-width: 0;
-              border: none;
-              outline: none;
-              font:
-                14px Arial,
-                sans-serif;
-              padding: 10px;
-            "
           />
-          <button
+          <button class="search-btn"
             type="submit"
-            aria-label="Search"
-            style="
-              border: none;
-              background: #c2a690;
-              border-radius: 50%;
-              width: 40px;
-              height: 40px;
-              cursor: pointer;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-            "
-          >
+            aria-label="Search">
             <svg
               width="20"
               height="20"
@@ -250,8 +185,7 @@
               stroke="#fff"
               stroke-width="2.4"
               stroke-linecap="round"
-              aria-hidden="true"
-            >
+              aria-hidden="true">
               <circle cx="10.5" cy="10.5" r="6.5" />
               <path d="M15.5 15.5L21 21" />
             </svg>
@@ -261,47 +195,25 @@
     </section>
 
     <!-- ================= SEARCH RESULTS (hidden until someone searches) ================= -->
-    <section id="results" style="display: none; scroll-margin-top: 20px">
-      <h2
-        style="
-          text-align: center;
-          color: #640049;
-          margin: 40px 0 10px;
-          font-size: 28px;
-        "
-      >
+    <section id="results">
+      <h2 class="section-title">
         Search Results
       </h2>
-      <p id="results-msg" style="text-align: center; margin: 0 0 20px"></p>
-      <div
+      <p id="results-msg"></p>
+      <div class="book-row"
         id="results-list"
-        style="
-          display: flex;
-          flex-wrap: wrap;
-          gap: 22px;
-          justify-content: center;
-        "
       ></div>
-      <p style="text-align: center; margin-top: 20px">
-        <a href="books.xml" style="color: #640049; font-weight: bold"
+      <p class="center-text">
+        <a class="xml-link" href="books.xml"
           >View the XML book catalogue</a
         >
       </p>
     </section>
     <br />
     <div id="homepage-content">
-      <img
+      <img class="hero-img"
         src="https://images.unsplash.com/photo-1512820790803-83ca734da794"
         alt="Bookshop"
-        style="
-          width: 100%;
-          max-width: 600px;
-          height: auto;
-          text-align: center;
-          display: block;
-          margin: 0 auto;
-          border-radius: 15px;
-        "
       />
       <p>
         Welcome to Bookshop Corner! Discover a variety of genres at our place.
@@ -309,22 +221,14 @@
         adventure read awaits!
       </p>
 
-      <section id="info" style="margin-top: 30px">
+      <section id="info">
         <div class="tabs-wrap">
           <details name="tabs">
             <summary>About Us</summary>
             <!-- Panel: a direct child of <details>, so the CSS can drop it onto its own row -->
             <div
-              class="tab-panel"
-              style="
-                background: #ede1d0;
-                color: #000;
-                border-radius: 20px;
-                padding: 32px 36px;
-                box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-              "
-            >
-              <p style="margin: 0 0 14px">
+              class="tab-panel about-panel">
+              <p>
                 Bookshop Corner is a small existing book heaven since 2006
                 curated especially for book lovers, offering a variety of
                 selection of genres to cater to every reader's taste. Our
@@ -334,7 +238,7 @@
                 talent as well as providing several international bestsellers.
               </p>
 
-              <p style="margin: 0 0 14px">
+              <p>
                 Whether you're a fan of mystery, romance, fiction, non-fiction,
                 horror, historical, or self-help, we have something for
                 everyone. Our knowledgeable staff is always ready to assist you
@@ -351,15 +255,7 @@
 
             <!-- Panel: a direct child of <details>, so the CSS can drop it onto its own row -->
             <div
-              class="tab-panel"
-              style="
-                background: #fffdf7;
-                border: 1px solid #e3d8c8;
-                border-radius: 20px;
-                padding: 20px;
-                box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-              "
-            >
+              class="tab-panel genre-panel">
               <!-- Dropdown Card containing your exact 7 genres -->
               <ul class="genre-list">
                 <li>Mystery</li>
@@ -376,43 +272,15 @@
           <details name="tabs">
             <summary>Click here to find our opening hours &#128338;</summary>
             <div
-              class="tab-panel"
-              style="
-                background: rgb(245, 244, 220, 0.867);
-                border: 1px solid #e3d8c8;
-                border-radius: 20px;
-                padding: 10px;
-                box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-              "
-            >
-              <table
-                style="
-                  width: 50%;
-                  margin: 0 auto;
-                  border-collapse: collapse;
-                  border-radius: 12px;
-                  overflow: hidden;
-                "
-              >
+              class="tab-panel hours-panel">
+              <table class="hours-table">
                 <thead>
                   <tr>
                     <th
-                      style="
-                        background-color: #eae0d5;
-                        color: #643c38;
-                        padding: 10px 14px;
-                        font-size: 15px;
-                      "
                     >
                       Days
                     </th>
                     <th
-                      style="
-                        background-color: #eae0d5;
-                        color: #643c38;
-                        padding: 10px 14px;
-                        font-size: 15px;
-                      "
                     >
                       Opening Hours
                     </th>
@@ -423,13 +291,7 @@
                   <tr>
                     <td
                       id="open-status"
-                      colspan="2"
-                      style="
-                        text-align: center;
-                        font-weight: bold;
-                        color: #640049;
-                      "
-                    >
+                      colspan="2">
                       Time
                     </td>
                   </tr>
@@ -463,16 +325,8 @@
                     <td class="hours">10:00 AM - 3:00 PM</td>
                   </tr>
                   <tr>
-                    <td
-                      style="
-                        font-size: 15px;
-                        background-color: #eae0d5;
-                        color: #643c38;
-                        font-weight: bold;
-                      "
-                      colspan="2"
-                      align="center"
-                    >
+                    <td class="holiday"
+                      colspan="2">
                       Public Holidays Closed
                     </td>
                   </tr>
@@ -485,31 +339,9 @@
             <!-- Clickable Pill Button (Matches your screenshot's taupe/nude color) -->
             <summary>Services</summary>
             <div
-              class="tab-panel"
-              style="
-                background: #ede1d0;
-                border: 1px solid #e3d8c8;
-                border-radius: 20px;
-                overflow: hidden;
-                box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-              "
-            >
-              <div
-                style="
-                  display: grid;
-                  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-                "
-              >
-                <div
-                  style="
-                    display: flex;
-                    align-items: center;
-                    gap: 16px;
-                    padding: 24px 28px;
-                    border-right: 1px dashed #cdbfa8;
-                    border-bottom: 1px dashed #cdbfa8;
-                  "
-                >
+              class="tab-panel services-panel">
+              <div class="services-grid">
+                <div class="service">
                   <svg
                     width="34"
                     height="34"
@@ -519,45 +351,22 @@
                     stroke-width="1.8"
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
+                    aria-hidden="true">
                     <path d="M1 6h13v10H1z" />
                     <path d="M14 9h4l4 4v3h-8z" />
                     <circle cx="6" cy="18" r="2" />
                     <circle cx="18" cy="18" r="2" />
                   </svg>
                   <div>
-                    <div
-                      style="
-                        font:
-                          bold 17px Arial,
-                          sans-serif;
-                        color: #1f1a17;
-                      "
-                    >
+                    <div class="service-title">
                       Free delivery
                     </div>
-                    <div
-                      style="
-                        font:
-                          15px Arial,
-                          sans-serif;
-                        color: #6b625c;
-                      "
-                    >
+                    <div class="service-text">
                       On orders over MUR 1,000
                     </div>
                   </div>
                 </div>
-                <div
-                  style="
-                    display: flex;
-                    align-items: center;
-                    gap: 16px;
-                    padding: 24px 28px;
-                    border-bottom: 1px dashed #cdbfa8;
-                  "
-                >
+                <div class="service">
                   <svg
                     width="34"
                     height="34"
@@ -567,43 +376,20 @@
                     stroke-width="1.8"
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
+                    aria-hidden="true">
                     <circle cx="12" cy="12" r="10" />
                     <path d="M12 6v6l4 2" />
                   </svg>
                   <div>
-                    <div
-                      style="
-                        font:
-                          bold 17px Arial,
-                          sans-serif;
-                        color: #1f1a17;
-                      "
-                    >
+                    <div class="service-title">
                       Special orders
                     </div>
-                    <div
-                      style="
-                        font:
-                          15px Arial,
-                          sans-serif;
-                        color: #6b625c;
-                      "
-                    >
+                    <div class="service-text">
                       We can order in any book
                     </div>
                   </div>
                 </div>
-                <div
-                  style="
-                    display: flex;
-                    align-items: center;
-                    gap: 16px;
-                    padding: 24px 28px;
-                    border-right: 1px dashed #cdbfa8;
-                  "
-                >
+                <div class="service">
                   <svg
                     width="34"
                     height="34"
@@ -613,44 +399,22 @@
                     stroke-width="1.8"
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
+                    aria-hidden="true">
                     <rect x="3" y="8" width="18" height="13" rx="1" />
                     <path
                       d="M12 8v13M3 12h18M12 8C10 3 6 4 7 7c.5 1.5 3 1 5 1zm0 0c2-5 6-4 5-1-.5 1.5-3 1-5 1z"
                     />
                   </svg>
                   <div>
-                    <div
-                      style="
-                        font:
-                          bold 17px Arial,
-                          sans-serif;
-                        color: #1f1a17;
-                      "
-                    >
+                    <div class="service-title">
                       Gift wrapping
                     </div>
-                    <div
-                      style="
-                        font:
-                          15px Arial,
-                          sans-serif;
-                        color: #6b625c;
-                      "
-                    >
+                    <div class="service-text">
                       Ask us when you order
                     </div>
                   </div>
                 </div>
-                <div
-                  style="
-                    display: flex;
-                    align-items: center;
-                    gap: 16px;
-                    padding: 24px 28px;
-                  "
-                >
+                <div class="service">
                   <svg
                     width="34"
                     height="34"
@@ -660,30 +424,15 @@
                     stroke-width="1.8"
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
+                    aria-hidden="true">
                     <rect x="2" y="5" width="20" height="14" rx="2" />
                     <path d="M2 7l10 7 10-7" />
                   </svg>
                   <div>
-                    <div
-                      style="
-                        font:
-                          bold 17px Arial,
-                          sans-serif;
-                        color: #1f1a17;
-                      "
-                    >
+                    <div class="service-title">
                       Newsletter
                     </div>
-                    <div
-                      style="
-                        font:
-                          15px Arial,
-                          sans-serif;
-                        color: #6b625c;
-                      "
-                    >
+                    <div class="service-text">
                       New arrivals by email
                     </div>
                   </div>
@@ -694,646 +443,220 @@
         </div>
       </section>
 
-      <section id="new" style="scroll-margin-top: 20px">
-        <h2
-          style="
-            text-align: center;
-            color: #640049;
-            margin: 50px 0 15px;
-            font-size: 28px;
-          "
-        >
+      <section id="new">
+        <h2 class="section-title">
           New Arrivals
         </h2>
-        <div
-          style="
-            display: flex;
-            flex-wrap: wrap;
-            gap: 22px;
-            justify-content: center;
-          "
-        >
+        <div class="book-row shelf">
           <!-- Book card: Picking Daisies on Sundays (ISBN 9798396490833) -->
-          <div
-            style="
-              width: 195px;
-              background: #fffdf7;
-              border: 1px solid #e3d8c8;
-              border-radius: 12px;
-              padding: 12px;
-              text-align: center;
-              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-              position: relative;
-            "
-          >
-            <span
-              style="
-                position: absolute;
-                top: 8px;
-                left: 8px;
-                z-index: 2;
-                background: #640049;
-                color: #fff;
-                font:
-                  bold 11px Arial,
-                  sans-serif;
-                padding: 3px 9px;
-                border-radius: 10px;
-              "
+          <a class="book-card" href="book.html#daisies">
+            <span class="badge"
               >NEW</span
             >
             <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
-            <div
-              style="
-                position: relative;
-                width: 130px;
-                height: 195px;
-                margin: 0 auto;
-                background: #e8d5c4;
-                border-radius: 4px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                padding: 10px;
-                box-sizing: border-box;
-                font-size: 13px;
-                color: #640049;
-              "
-            >
+            <div class="cover">
               Picking Daisies on Sundays
               <img
                 src="https://covers.openlibrary.org/b/isbn/9798396490833-M.jpg"
                 alt="Cover of Picking Daisies on Sundays"
-                style="
-                  position: absolute;
-                  top: 0;
-                  left: 0;
-                  width: 100%;
-                  height: 100%;
-                  object-fit: cover;
-                  border-radius: 4px;
-                "
               />
             </div>
-            <h3 style="font-size: 15px; margin: 10px 0 2px; color: #640049">
+            <h3>
               Picking Daisies on Sundays
             </h3>
-            <p style="margin: 0 0 10px; font-size: 13px; color: #6b625c">
+            <p class="author">
               By Liana Cincotti
             </p>
-            <p style="margin: 0 0 8px; font-weight: bold">Rs 450</p>
-          </div>
+            <p class="price">Rs 450</p>
+          </a>
           <!-- Book card: The Housemaid's Secret (ISBN 9780349132617) -->
-          <div
-            style="
-              width: 195px;
-              background: #fffdf7;
-              border: 1px solid #e3d8c8;
-              border-radius: 12px;
-              padding: 12px;
-              text-align: center;
-              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-              position: relative;
-            "
-          >
-            <span
-              style="
-                position: absolute;
-                top: 8px;
-                left: 8px;
-                z-index: 2;
-                background: #640049;
-                color: #fff;
-                font:
-                  bold 11px Arial,
-                  sans-serif;
-                padding: 3px 9px;
-                border-radius: 10px;
-              "
+          <a class="book-card" href="book.html#housemaid">
+            <span class="badge"
               >NEW</span
             >
             <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
-            <div
-              style="
-                position: relative;
-                width: 130px;
-                height: 195px;
-                margin: 0 auto;
-                background: #e8d5c4;
-                border-radius: 4px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                padding: 10px;
-                box-sizing: border-box;
-                font-size: 17px;
-                color: #640049;
-              "
-            >
+            <div class="cover">
               The Housemaid's Secret
               <img
                 src="https://covers.openlibrary.org/b/isbn/9780349132617-M.jpg"
                 alt="Cover of The Housemaid's Secret"
-                style="
-                  position: absolute;
-                  top: 0;
-                  left: 0;
-                  width: 100%;
-                  height: 100%;
-                  object-fit: cover;
-                  border-radius: 4px;
-                "
               />
             </div>
-            <h3 style="font-size: 15px; margin: 10px 0 2px; color: #640049">
+            <h3>
               The Housemaid's Secret
             </h3>
-            <p style="margin: 0 0 4px; font-size: 13px; color: #666">
+            <p class="author">
               By Freida McFadden
             </p>
-            <p style="margin: 0 0 8px; font-weight: bold">Rs 650</p>
-          </div>
+            <p class="price">Rs 650</p>
+          </a>
           <!-- Book card: The Let Them Theory (ISBN 9781401971373) -->
-          <div
-            style="
-              width: 195px;
-              background: #fffdf7;
-              border: 1px solid #e3d8c8;
-              border-radius: 12px;
-              padding: 12px;
-              text-align: center;
-              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-              position: relative;
-            "
-          >
-            <span
-              style="
-                position: absolute;
-                top: 8px;
-                left: 8px;
-                z-index: 2;
-                background: #640049;
-                color: #fff;
-                font:
-                  bold 11px Arial,
-                  sans-serif;
-                padding: 3px 9px;
-                border-radius: 10px;
-              "
+          <a class="book-card" href="book.html#let-them">
+            <span class="badge"
               >NEW</span
             >
             <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
-            <div
-              style="
-                position: relative;
-                width: 130px;
-                height: 195px;
-                margin: 0 auto;
-                background: #e8d5c4;
-                border-radius: 4px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                padding: 10px;
-                box-sizing: border-box;
-                font-size: 17px;
-                color: #640049;
-              "
-            >
+            <div class="cover">
               The Let Them Theory
               <img
                 src="https://covers.openlibrary.org/b/isbn/9781401971373-M.jpg"
                 alt="Cover of The Let Them Theory"
-                style="
-                  position: absolute;
-                  top: 0;
-                  left: 0;
-                  width: 100%;
-                  height: 100%;
-                  object-fit: cover;
-                  border-radius: 4px;
-                "
               />
             </div>
-            <h3 style="font-size: 15px; margin: 10px 0 2px; color: #640049">
+            <h3>
               The Let Them Theory
             </h3>
-            <p style="margin: 0 0 4px; font-size: 13px; color: #666">
+            <p class="author">
               By Mel Robbins
             </p>
-            <p style="margin: 0 0 8px; font-weight: bold">Rs 550</p>
-          </div>
+            <p class="price">Rs 550</p>
+          </a>
           <!-- Book card: The Let Them Theory (ISBN 9781401971373) -->
-          <div
-            style="
-              width: 195px;
-              background: #fffdf7;
-              border: 1px solid #e3d8c8;
-              border-radius: 12px;
-              padding: 12px;
-              text-align: center;
-              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-              position: relative;
-            "
-          >
-            <span
-              style="
-                position: absolute;
-                top: 8px;
-                left: 8px;
-                z-index: 2;
-                background: #640049;
-                color: #fff;
-                font:
-                  bold 11px Arial,
-                  sans-serif;
-                padding: 3px 9px;
-                border-radius: 10px;
-              "
+          <a class="book-card" href="book.html#nightingale">
+            <span class="badge"
               >NEW</span
             >
             <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
-            <div
-              style="
-                position: relative;
-                width: 130px;
-                height: 195px;
-                margin: 0 auto;
-                background: #e8d5c4;
-                border-radius: 4px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                padding: 10px;
-                box-sizing: border-box;
-                font-size: 13px;
-                color: #640049;
-              "
-            >
+            <div class="cover">
               The Nightingale
               <img
                 src="https://covers.openlibrary.org/b/isbn/9780312577223-M.jpg"
                 alt="Cover of The Nightingale"
-                style="
-                  position: absolute;
-                  top: 0;
-                  left: 0;
-                  width: 100%;
-                  height: 100%;
-                  object-fit: cover;
-                  border-radius: 4px;
-                "
               />
             </div>
-            <h3 style="font-size: 15px; margin: 10px 0 2px; color: #640049">
+            <h3>
               The Nightingale
             </h3>
-            <p style="margin: 0 0 4px; font-size: 13px; color: #666">
+            <p class="author">
               By Kristin Hannah
             </p>
-            <p style="margin: 0 0 8px; font-weight: bold">Rs 450</p>
-          </div>
+            <p class="price">Rs 450</p>
+          </a>
         </div>
       </section>
 
-      <section id="Best" style="scroll-margin-top: 20px">
-        <h2
-          style="
-            text-align: center;
-            color: #640049;
-            margin: 50px 0 15px;
-            font-size: 28px;
-          "
-        >
+      <section id="Best">
+        <h2 class="section-title">
           Best Sellers
         </h2>
-        <div
-          style="
-            display: flex;
-            flex-wrap: wrap;
-            gap: 22px;
-            justify-content: center;
-          "
-        >
+        <div class="book-row shelf">
           <!-- Book card: The Midnight Library (ISBN 9780525559474) -->
-          <div
-            style="
-              width: 195px;
-              background: #fffdf7;
-              border: 1px solid #e3d8c8;
-              border-radius: 12px;
-              padding: 12px;
-              text-align: center;
-              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-              position: relative;
-            "
-          >
-            <span
-              style="
-                position: absolute;
-                top: 8px;
-                left: 8px;
-                z-index: 2;
-                background: #640049;
-                color: #fff;
-                font:
-                  bold 11px Arial,
-                  sans-serif;
-                padding: 3px 9px;
-                border-radius: 10px;
-              "
+          <a class="book-card" href="book.html#beach-read">
+            <span class="badge"
               >BEST SELLER</span
             >
             <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
-            <div
-              style="
-                position: relative;
-                width: 130px;
-                height: 195px;
-                margin: 0 auto;
-                background: #e8d5c4;
-                border-radius: 4px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                padding: 10px;
-                box-sizing: border-box;
-                font-size: 13px;
-                color: #640049;
-              "
-            >
+            <div class="cover">
               Beach Read
               <img
                 src="https://covers.openlibrary.org/b/isbn/9781984806734-M.jpg"
                 alt="Cover of Beach Read"
-                style="
-                  position: absolute;
-                  top: 0;
-                  left: 0;
-                  width: 100%;
-                  height: 100%;
-                  object-fit: cover;
-                  border-radius: 4px;
-                "
               />
             </div>
-            <h3 style="font-size: 15px; margin: 10px 0 2px; color: #640049">
+            <h3>
               Beach Read
             </h3>
-            <p style="margin: 0 0 4px; font-size: 13px; color: #666">
+            <p class="author">
               By Emily Henry
             </p>
-            <p style="margin: 0 0 8px; font-weight: bold">Rs 550</p>
-          </div>
-          <div
-            style="
-              width: 195px;
-              background: #fffdf7;
-              border: 1px solid #e3d8c8;
-              border-radius: 12px;
-              padding: 12px;
-              text-align: center;
-              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-              position: relative;
-            "
-          >
-            <span
-              style="
-                position: absolute;
-                top: 8px;
-                left: 8px;
-                z-index: 2;
-                background: #640049;
-                color: #fff;
-                font:
-                  bold 11px Arial,
-                  sans-serif;
-                padding: 3px 9px;
-                border-radius: 10px;
-              "
+            <p class="price">Rs 550</p>
+          </a>
+          <a class="book-card" href="book.html#atomic-habits">
+            <span class="badge"
               >BEST SELLER</span
             >
             <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
-            <div
-              style="
-                position: relative;
-                width: 130px;
-                height: 195px;
-                margin: 0 auto;
-                background: #e8d5c4;
-                border-radius: 4px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                padding: 10px;
-                box-sizing: border-box;
-                font-size: 13px;
-                color: #640049;
-              "
-            >
+            <div class="cover">
               Atomic Habits
               <img
                 src="https://covers.openlibrary.org/b/isbn/9780735211292-M.jpg"
                 alt="Cover of Atomic Habits"
-                style="
-                  position: absolute;
-                  top: 0;
-                  left: 0;
-                  width: 100%;
-                  height: 100%;
-                  object-fit: cover;
-                  border-radius: 4px;
-                "
               />
             </div>
-            <h3 style="font-size: 15px; margin: 10px 0 2px; color: #640049">
+            <h3>
               Atomic Habits
             </h3>
-            <p style="margin: 0 0 4px; font-size: 13px; color: #666">
+            <p class="author">
               By James Clear
             </p>
-            <p style="margin: 0 0 8px; font-weight: bold">Rs 700</p>
-          </div>
+            <p class="price">Rs 700</p>
+          </a>
 
-          <div
-            style="
-              width: 195px;
-              background: #fffdf7;
-              border: 1px solid #e3d8c8;
-              border-radius: 12px;
-              padding: 12px;
-              text-align: center;
-              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-              position: relative;
-            "
-          >
-            <span
-              style="
-                position: absolute;
-                top: 8px;
-                left: 8px;
-                z-index: 2;
-                background: #640049;
-                color: #fff;
-                font:
-                  bold 11px Arial,
-                  sans-serif;
-                padding: 3px 9px;
-                border-radius: 10px;
-              "
+          <a class="book-card" href="book.html#psychology-money">
+            <span class="badge"
               >BEST SELLER</span
             >
             <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
-            <div
-              style="
-                position: relative;
-                width: 130px;
-                height: 195px;
-                margin: 0 auto;
-                background: #e8d5c4;
-                border-radius: 4px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                padding: 10px;
-                box-sizing: border-box;
-                font-size: 13px;
-                color: #640049;
-              "
-            >
+            <div class="cover">
               The Psychology of Money
               <img
                 src="https://covers.openlibrary.org/b/isbn/9780857197689-M.jpg"
                 alt="Cover of The Psychology of Money"
-                style="
-                  position: absolute;
-                  top: 0;
-                  left: 0;
-                  width: 100%;
-                  height: 100%;
-                  object-fit: cover;
-                  border-radius: 4px;
-                "
               />
             </div>
-            <h3 style="font-size: 15px; margin: 10px 0 2px; color: #640049">
+            <h3>
               The Psychology Of Money
             </h3>
-            <p style="margin: 0 0 4px; font-size: 13px; color: #666">
+            <p class="author">
               By Morgan Housel
             </p>
-            <p style="margin: 0 0 8px; font-weight: bold">Rs 650</p>
-          </div>
+            <p class="price">Rs 650</p>
+          </a>
         </div>
       </section>
 
       <!-- ======== Customer Reviews ========= -->
-      <section id="reviews" style="scroll-margin-top: 20px">
-        <h2
-          style="
-            text-align: center;
-            color: #640049;
-            margin: 50px 0 15px;
-            font-size: 28px;
-          "
-        >
+      <section id="reviews">
+        <h2 class="section-title">
           Customer Reviews
         </h2>
-        <div
-          style="
-            display: flex;
-            flex-wrap: wrap;
-            gap: 22px;
-            justify-content: center;
-          "
-        >
+        <div class="book-row">
           <!-- Review card -->
-          <div
-            style="
-              width: 300px;
-              background: #fffdf7;
-              border: 1px solid #e3d8c8;
-              border-radius: 12px;
-              padding: 20px;
-              text-align: left;
-              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-              position: relative;
-            "
-          >
-            <p style="font-style: italic; color: #6b625c">
+          <div class="review-card">
+            <p class="review-text">
               "I love this bookshop! The staff is friendly and knowledgeable,
               and they always have the latest bestsellers. I found a rare
               edition of my favorite novel here!"
             </p>
-            <p style="font-weight: bold; margin-top: 10px; color: #640049">
+            <p class="review-name">
               - Sarah M.
             </p>
           </div>
           <!-- Review card -->
-          <div
-            style="
-              width: 300px;
-              background: #fffdf7;
-              border: 1px solid #e3d8c8;
-              border-radius: 12px;
-              padding: 20px;
-              text-align: left;
-              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-              position: relative;
-            "
-          >
-            <p style="font-style: italic; color: #6b625c">
+          <div class="review-card">
+            <p class="review-text">
               "A hidden gem in the city! The ambiance is cozy, and the selection
               of books is impressive. I always leave with a new favorite read."
             </p>
-            <p style="font-weight: bold; margin-top: 10px; color: #640049">
+            <p class="review-name">
               - James L.
             </p>
           </div>
           <!-- Review card -->
-          <div
-            style="
-              width: 300px;
-              background: #fffdf7;
-              border: 1px solid #e3d8c8;
-              border-radius: 12px;
-              padding: 20px;
-              text-align: left;
-              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-              position: relative;
-            "
-          >
-            <p style="font-style: italic; color: #6b625c">
+          <div class="review-card">
+            <p class="review-text">
               "The best place to find unique gifts for book lovers. I bought a
               beautiful journal and a set of bookmarks for my friend, and she
               loved them!"
             </p>
-            <p style="font-weight: bold; margin-top: 10px; color: #640049">
+            <p class="review-name">
               - Emily R.
             </p>
           </div>
         </div>
       </section>
 
-      <section id="newsletter" style="text-align: center; margin-top: 50px">
-        <h2
-          style="
-            text-align: center;
-            color: #640049;
-            margin: 50px 0 15px;
-            font-size: 28px;
-          "
-        >
+      <section id="newsletter">
+        <h2 class="section-title">
           Join Our Newsletter
         </h2>
-        <p style="text-align: center">
+        <p>
           New arrivals and events, straight to your inbox.
         </p>
         <!-- Hidden iframe prevents the page from reloading or jumping to the top -->
         <iframe
           name="hidden_iframe"
           id="hidden_iframe"
-          style="display: none"
         ></iframe>
         <form
           onsubmit="
@@ -1344,100 +667,42 @@
           "
           action="https://docs.google.com/forms/d/e/1FAIpQLSd4-N2ahkz_iGCIaexLikbZ8bW-E49wzghSRTpveirHXJZ3-Q/formResponse"
           method="POST"
-          target="hidden_iframe"
-        >
-          <input
+          target="hidden_iframe">
+          <input class="email-input"
             type="email"
             name="entry.2123817323"
             placeholder="your@email.com"
             required
             aria-label="Email address"
-            style="
-              width: 260px;
-              max-width: 90%;
-              padding: 10px 16px;
-              border: 1px solid #e3d8c8;
-              border-radius: 25px;
-              font:
-                15px Georgia,
-                serif;
-            "
           />
-          <button
-            type="submit"
-            style="
-              display: inline-block;
-              background: #c2a690;
-              color: #fff;
-              padding: 12px 24px;
-              border-radius: 25px;
-              font:
-                bold 15px Arial,
-                sans-serif;
-              text-decoration: none;
-              box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
-              border: none;
-              cursor: pointer;
-            "
-          >
+          <button class="btn"
+            type="submit">
             Subscribe
           </button>
         </form>
       </section>
 
-      <section id="visit" style="scroll-margin-top: 60px">
-        <h2
-          style="
-            text-align: center;
-            color: #640049;
-            margin: 50px 0 15px;
-            font-size: 25px;
-          "
-        >
+      <section id="visit">
+        <h2 class="section-title">
           &#x1F4CD; Find Our Shop
         </h2>
 
-        <iframe
+        <iframe class="map"
           title="Map of Caudan Waterfront, Port Louis"
           loading="lazy"
           src="https://www.google.com/maps?q=Caudan+Waterfront,+Port+Louis,+Mauritius&output=embed"
-          style="width: 100%; height: 350px; border: 0; border-radius: 12px"
         ></iframe>
-        <p style="text-align: center; margin-top: 14px">
-          <a
+        <p class="map-buttons">
+          <a class="btn"
             href="https://www.google.com/maps/search/?api=1&query=Caudan+Waterfront+Port+Louis+Mauritius"
             target="_blank"
             rel="noopener"
-            style="
-              display: inline-block;
-              background: #c2a690;
-              color: #fff;
-              padding: 12px 24px;
-              border-radius: 25px;
-              font:
-                bold 15px Arial,
-                sans-serif;
-              text-decoration: none;
-              box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
-            "
             >View in Google Maps</a
           >
-          <a
+          <a class="btn"
             href="https://www.google.com/maps/dir/?api=1&destination=Caudan+Waterfront+Port+Louis+Mauritius"
             target="_blank"
             rel="noopener"
-            style="
-              display: inline-block;
-              background: #c2a690;
-              color: #fff;
-              padding: 12px 24px;
-              border-radius: 25px;
-              font:
-                bold 15px Arial,
-                sans-serif;
-              text-decoration: none;
-              box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
-            "
             >Get directions</a
           >
         </p>
@@ -1446,95 +711,57 @@
 
     <!-- ================= FOOTER ================= -->
     <footer
-      id="contact"
-      style="
-        background-color: #eae0d5;
-        color: #3d312c;
-        padding: 35px 25px;
-        margin-top: 40px;
-        border-top: 3px solid #c2a690;
-        font-family: Georgia, serif;
-      "
-    >
+      id="contact">
       <!-- ===== Group 1: Visit Our Shop =====
        margin-bottom: 28px on the group = space BETWEEN the 3 groups -->
-      <div style="margin-bottom: 28px">
+      <div class="footer-group">
         <!-- Heading: small bottom margin keeps it close to its own information -->
         <h3
-          style="
-            color: #630d43;
-            text-align: left;
-            margin: 0 0 6px;
-            font-size: 20px;
-          "
         >
           Visit Our Shop
         </h3>
-        <p style="margin: 4px 0; font-size: 15px; line-height: 1.5">
+        <p>
           &#128205; <strong>Address:</strong> Caudan Waterfront, Port Louis,
           Mauritius
         </p>
       </div>
 
       <!-- ===== Group 2: Contact Us ===== -->
-      <div style="margin-bottom: 28px">
+      <div class="footer-group">
         <h3
-          style="
-            color: #630d43;
-            text-align: left;
-            margin: 0 0 6px;
-            font-size: 20px;
-          "
         >
           Contact Us
         </h3>
         <!-- tel: opens the phone app when tapped -->
-        <p style="margin: 4px 0; font-size: 15px; line-height: 1.5">
+        <p>
           &#128222; <strong>Phone:</strong>
           <a
             href="tel:+2304541502"
-            style="color: #630d43; text-decoration: none"
             >+230 454 1502</a
           >
         </p>
         <!-- mailto: opens the email app when tapped -->
-        <p style="margin: 4px 0; font-size: 15px; line-height: 1.5">
+        <p>
           &#9993; <strong>Email Us:</strong>
-          <a
+          <a class="email-link"
             href="mailto:Caudan@bookshopcorner.mu"
-            style="color: #630d43; font-weight: bold; text-decoration: none"
             >Caudan@bookshopcorner.mu</a
           >
         </p>
       </div>
 
       <!-- ===== Group 3: Follow Us ===== -->
-      <div style="margin-bottom: 28px">
+      <div class="footer-group">
         <h3
-          style="
-            color: #630d43;
-            text-align: left;
-            margin: 0 0 6px;
-            font-size: 20px;
-          "
         >
           Follow Us
         </h3>
-        <p style="margin: 4px 0; font-size: 15px">
+        <p>
           <!-- inline-flex puts the icon and the word side by side, vertically centred -->
-          <a
+          <a class="insta-link"
             href="https://www.instagram.com/bookshop_corner?lqvp=NnF5MGJhdDZ4ZG9j&utm_source=qr"
             target="_blank"
-            rel="noopener"
-            style="
-              display: inline-flex;
-              align-items: center;
-              gap: 8px;
-              color: #630d43;
-              font-weight: bold;
-              text-decoration: none;
-            "
-          >
+            rel="noopener">
             <!-- Coloured Instagram icon as an inline SVG (no image file, no JavaScript).
              Gradient: yellow, orange, pink, purple, blue like the official logo. -->
             <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
@@ -1576,14 +803,7 @@
       </div>
 
       <!-- ===== Copyright ===== -->
-      <p
-        style="
-          margin: 10px 0 0;
-          font-size: 13px;
-          color: #6e5d55;
-          text-align: center;
-        "
-      >
+      <p class="copyright">
         &copy; 2026 Bookshop Corner. All rights reserved.
       </p>
     </footer>
