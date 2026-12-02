@@ -73,10 +73,10 @@ details[open]>summary {
     font: 15px Arial, sans-serif;
 }
 
-.navbar a{
+.navbar a {
   color: #640049;
   text-decoration: none;
-  font-weight: bold;
+  font-weight: bold;;
 }
 
 .section-title {
