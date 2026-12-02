@@ -73,10 +73,10 @@ details[open]>summary {
     font: 15px Arial, sans-serif;
 }
 
-.navbar a {
-    color: #640049;
-    text-decoration: none;
-    font-weight: bold;
+.navbar a{
+  color: #640049;
+  text-decoration: none;
+  font-weight: bold;
 }
 
 .section-title {
@@ -657,14 +657,14 @@ a.book-card {
 .catalogue-table {
   border-collapse: collapse;
   width: 100%;
-  min-width: 1000px;
+  min-width: 800px;
 }
 
 .catalogue-table th {
   background-color: #640049;
   color: white;
   padding: 14px 10px;
-  text-align: left;
+  text-align: center;
   font-size: 14px;
   position: sticky;
   top: 0;
@@ -676,6 +676,7 @@ a.book-card {
   border-bottom: 1px solid #efe8dc;
   color: #333333;
   font-size: 14px;
+  text-align: left;
 }
 
 .catalogue-table tr:nth-child(even) {
