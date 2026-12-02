@@ -1,39 +1,132 @@
 body {
-        background-color: rgba(245, 244, 220, 0.867);
-        margin: 0;
-        padding: 20px;
-      }
-      tr {
-        border-bottom: 1px solid #efe8dc;
-        color: #333333;
-        font-size: 16px;
-        padding: 10px 18px;
-      }
-      td {
-        padding: 10px 14px;
-        font-size: 15px;
-      }
-      .hours {
-        color: grey;
-        text-align: right;
-      }
+  background-color: rgba(245, 244, 220, 0.867);
+  margin: 0;
+  padding: 20px;
+}
+tr {
+  border-bottom: 1px solid #efe8dc;
+  color: #333333;
+  font-size: 16px;
+  padding: 10px 18px;
+}
+td {
+  padding: 10px 14px;
+  font-size: 15px;
+}
+.hours {
+  color: grey;
+  text-align: right;
+}
 
-      li {
-        border-bottom: 1px solid #efe8dc;
-        display: block;
-        padding: 10px 18px;
-        color: #630d43;
-        text-decoration: none;
-        font-size: 16px;
-      }
-      form {
-        display:flex;flex-wrap:wrap;gap:10px;justify-content:center
-      }
-      details[open] > summary { background-color: #640049 !important; }
+li {
+  border-bottom: 1px solid #efe8dc;
+  display: block;
+  padding: 10px 18px;
+  color: #630d43;
+  text-decoration: none;
+  font-size: 16px;
+}
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+/* Main footer background */
+.main-footer {
+  background-color: #e9ded1;
+  border-top: 3px solid #a98262;
+  padding: 40px 30px 15px;
+  color: #332a25;
+}
 
+/* Arrange the three sections horizontally */
+.footer-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  max-width: 1100px;
+  margin: auto;
+  gap: 30px;
+}
 
+/* Individual footer sections */
+.footer-column {
+  flex: 1;
+  padding: 10px 25px;
+  min-width: 0;
+}
 
-.header-box{
+/* Vertical separators between sections */
+.footer-column:not(:last-child) {
+  border-right: 1px solid #c5a991;
+}
+
+/* Footer headings */
+.footer-column h3 {
+  color: #643c38;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+/* Footer information */
+.footer-column p {
+  color: #332a25;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+/* Links */
+.footer-column a {
+  color: #643c38;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s ease;
+  overflow-wrap: anywhere;
+}
+
+.footer-column a:hover {
+  color: #a98262;
+  text-decoration: underline;
+}
+
+/* Bottom copyright section */
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #c5a991;
+  margin-top: 25px;
+  padding-top: 15px;
+  color: #643c38;
+  font-size: 13px;
+}
+
+/* Responsive footer for mobile screens */
+@media (max-width: 650px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .footer-column {
+    padding: 15px 10px;
+  }
+
+  .footer-column:not(:last-child) {
+    border-right: none;
+    border-bottom: 1px solid #c5a991;
+  }
+
+  .footer-bottom {
+    margin-top: 20px;
+  }
+}
+details[open] > summary {
+  background-color: #640049 !important;
+}
+
+.header-box {
   background: #fffdf7;
   text-align: center;
   padding: 18px 10px 12px;
@@ -60,24 +153,26 @@ body {
   background: #ede1d0;
   border-top: 1px solid #c2a690;
   border-bottom: 1px solid #c2a690;
-  font: 15px Arial, sans-serif;
+  font:
+    15px Arial,
+    sans-serif;
 }
 
-.navbar a{
+.navbar a {
   color: #640049;
   text-decoration: none;
   font-weight: bold;
 }
 
 .section-title {
-    text-align: center;
-    color: #640049;
-    margin: 50px 0 15px;
-    font-size: 28px;
+  text-align: center;
+  color: #640049;
+  margin: 50px 0 15px;
+  font-size: 28px;
 }
 
-
-#top, #visit{
+#top,
+#visit {
   scroll-margin-top: 60px;
 }
 
@@ -87,18 +182,20 @@ body {
    Then add class="book-card" to each book card <div>. */
 
 .book-card {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, .06);
-  transition: transform .3s ease, box-shadow .3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .book-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 14px 24px rgba(100, 0, 73, .18);
+  box-shadow: 0 14px 24px rgba(100, 0, 73, 0.18);
 }
 
 /* the cover tilts slightly, like pulling a book off a shelf */
 .book-card img {
-  transition: transform .3s ease;
+  transition: transform 0.3s ease;
 }
 
 .book-card:hover img {
@@ -134,12 +231,12 @@ body {
 .shelf .book-card::after {
   content: "";
   position: absolute;
-  top: 207px;          /* 12px card padding + 195px cover height */
-  left: -11px;         /* half of the 22px gap between cards */
+  top: 207px; /* 12px card padding + 195px cover height */
+  left: -11px; /* half of the 22px gap between cards */
   right: -11px;
   height: 14px;
   background: linear-gradient(#8a6446, #6b4a33 55%, #553925);
-  box-shadow: 0 8px 12px -6px rgba(49, 30, 18, .5);
+  box-shadow: 0 8px 12px -6px rgba(49, 30, 18, 0.5);
 }
 
 /* move the title below the plank */
@@ -149,9 +246,10 @@ body {
 
 /* make the cover look like a standing book */
 .shelf .book-card > div {
-  box-shadow: 0 1px 1px rgba(40, 22, 12, .14),
-              0 8px 16px -6px rgba(40, 22, 12, .35);
-  transition: transform .3s ease;
+  box-shadow:
+    0 1px 1px rgba(40, 22, 12, 0.14),
+    0 8px 16px -6px rgba(40, 22, 12, 0.35);
+  transition: transform 0.3s ease;
   transform-origin: 50% 100%;
 }
 
@@ -168,7 +266,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shelf .book-card > div { transition: none; }
+  .shelf .book-card > div {
+    transition: none;
+  }
 }
 
 /* =====================================================
@@ -194,7 +294,9 @@ body {
   border: none;
   background: transparent;
   color: #640049;
-  font: 16px Arial, sans-serif;
+  font:
+    16px Arial,
+    sans-serif;
   padding: 8px 4px;
   border-right: 1px solid #e3d8c8;
   margin-right: 10px;
@@ -204,7 +306,9 @@ body {
   min-width: 0;
   border: none;
   outline: none;
-  font: 14px Arial, sans-serif;
+  font:
+    14px Arial,
+    sans-serif;
   padding: 10px;
 }
 .search-btn {
@@ -247,11 +351,12 @@ body {
 /* ---------- Shop photo ---------- */
 .hero-img {
   width: 100%;
-  max-width: 600px;
+  max-width: 750px;
   height: auto;
   display: block;
   margin: 0 auto;
   border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
 }
 
 /* ---------- Tab panels ---------- */
@@ -260,7 +365,7 @@ body {
 }
 .about-panel {
   background: #ede1d0;
-  color: #000;
+  color: #5e524c;
   border-radius: 20px;
   padding: 32px 36px;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
@@ -340,11 +445,15 @@ body {
   border-right: 1px dashed #cdbfa8;
 }
 .service-title {
-  font: bold 17px Arial, sans-serif;
+  font:
+    bold 17px Arial,
+    sans-serif;
   color: #1f1a17;
 }
 .service-text {
-  font: 15px Arial, sans-serif;
+  font:
+    15px Arial,
+    sans-serif;
   color: #6b625c;
 }
 
@@ -370,7 +479,9 @@ body {
   z-index: 2;
   background: #640049;
   color: #fff;
-  font: bold 11px Arial, sans-serif;
+  font:
+    bold 11px Arial,
+    sans-serif;
   padding: 3px 9px;
   border-radius: 10px;
 }
@@ -448,7 +559,9 @@ body {
   padding: 10px 16px;
   border: 1px solid #e3d8c8;
   border-radius: 25px;
-  font: 15px Georgia, serif;
+  font:
+    15px Georgia,
+    serif;
 }
 /* one button style for Subscribe, View in Google Maps and Get directions */
 .btn {
@@ -457,7 +570,9 @@ body {
   color: #fff;
   padding: 12px 24px;
   border-radius: 25px;
-  font: bold 15px Arial, sans-serif;
+  font:
+    bold 15px Arial,
+    sans-serif;
   text-decoration: none;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
   border: none;
@@ -531,19 +646,21 @@ a.book-card {
    "> *" means every element directly inside #results-list,
    so it works for both <div> cards and <a> (link) cards */
 #results-list > * {
-  transition: transform .3s ease, box-shadow .3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 #results-list > *:hover {
   transform: translateY(-8px);
   /* !important is needed because the JavaScript gives each card
      an inline box-shadow, and inline styles beat style.css */
-  box-shadow: 0 14px 24px rgba(100, 0, 73, .18) !important;
+  box-shadow: 0 14px 24px rgba(100, 0, 73, 0.18) !important;
 }
 
 /* the cover tilts slightly, like on the home page */
 #results-list img {
-  transition: transform .3s ease;
+  transition: transform 0.3s ease;
 }
 
 #results-list > *:hover img {
