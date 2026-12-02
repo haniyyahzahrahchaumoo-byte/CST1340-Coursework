@@ -32,10 +32,13 @@
                      <!-- Navigation: Home links back to main.html -->
                      <nav class="navbar">
                         <a href="main.html">Home</a>
+                        <a href="main.html#newsletter">Newsletter</a>
+                        <a href="wishlist.html">Wishlist</a>
                         <a href="main.html#visit">Address</a>
                         <a href="main.html#contact">Contact Us</a>
-                        <a href="books.xml" >Our Books</a>
+                        <a href="main.html#results" >Our Books</a>
                     </nav>
+
 
                     <main class="catalogue-main">
 

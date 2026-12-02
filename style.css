@@ -804,23 +804,3 @@ a.book-card {
   font: 13px Georgia, serif;
 }
 
-/* ---------- Footer layout for book catalogue page (three columns) ---------- */
-.footer-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-around;
-  gap: 30px;
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-.footer-column {
-  flex: 1 1 220px;
-}
-
-.footer-bottom {
-  border-top: 1px solid #c2a690;
-  margin-top: 25px;
-  padding-top: 12px;
-  text-align: center;
-}
