@@ -1,72 +1,82 @@
 body {
-        background-color: rgba(245, 244, 220, 0.867);
-        margin: 0;
-        padding: 20px;
-      }
-      tr {
-        border-bottom: 1px solid #efe8dc;
-        color: #333333;
-        font-size: 16px;
-        padding: 10px 18px;
-      }
-      td {
-        padding: 10px 14px;
-        font-size: 15px;
-      }
-      .hours {
-        color: grey;
-        text-align: right;
-      }
+    background-color: rgba(245, 244, 220, 0.867);
+    margin: 0;
+    padding: 20px;
+}
 
-      li {
-        border-bottom: 1px solid #efe8dc;
-        display: block;
-        padding: 10px 18px;
-        color: #630d43;
-        text-decoration: none;
-        font-size: 16px;
-      }
-      form {
-        display:flex;flex-wrap:wrap;gap:10px;justify-content:center
-      }
-      details[open] > summary { background-color: #640049 !important; }
+tr {
+    border-bottom: 1px solid #efe8dc;
+    color: #333333;
+    font-size: 16px;
+    padding: 10px 18px;
+}
+
+td {
+    padding: 10px 14px;
+    font-size: 15px;
+}
+
+.hours {
+    color: grey;
+    text-align: right;
+}
+
+li {
+    border-bottom: 1px solid #efe8dc;
+    display: block;
+    padding: 10px 18px;
+    color: #630d43;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center
+}
+
+details[open]>summary {
+    background-color: #640049 !important;
+}
 
 
 
-.header-box{
-  background: #fffdf7;
-  text-align: center;
-  padding: 18px 10px 12px;
+.header-box {
+    background: #fffdf7;
+    text-align: center;
+    padding: 18px 10px 12px;
 }
 
 .main-title {
-  color: #640049;
-  margin: 0 0 4px;
-  font-size: 34px;
+    color: #640049;
+    margin: 0 0 4px;
+    font-size: 34px;
 }
 
 .tagline {
-  color: olive;
-  font-style: italic;
-  margin: 0;
+    color: olive;
+    font-style: italic;
+    margin: 0;
 }
 
 .navbar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-around;
-  gap: 8px 10px;
-  padding: 14px 20px;
-  background: #ede1d0;
-  border-top: 1px solid #c2a690;
-  border-bottom: 1px solid #c2a690;
-  font: 15px Arial, sans-serif;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 8px 10px;
+    padding: 14px 20px;
+    background: #ede1d0;
+    border-top: 1px solid #c2a690;
+    border-bottom: 1px solid #c2a690;
+    font: 15px Arial, sans-serif;
 }
 
-.navbar a{
-  color: #640049;
-  text-decoration: none;
-  font-weight: bold;
+.navbar a {
+    color: #640049;
+    text-decoration: none;
+    font-weight: bold;
 }
 
 .section-title {
@@ -77,8 +87,9 @@ body {
 }
 
 
-#top, #visit{
-  scroll-margin-top: 60px;
+#top,
+#visit {
+    scroll-margin-top: 60px;
 }
 
 /* Hover effect for book cards (Bookshop Corner)
@@ -87,88 +98,95 @@ body {
    Then add class="book-card" to each book card <div>. */
 
 .book-card {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, .06);
-  transition: transform .3s ease, box-shadow .3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .06);
+    transition: transform .3s ease, box-shadow .3s ease;
 }
 
 .book-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 14px 24px rgba(100, 0, 73, .18);
+    transform: translateY(-8px);
+    box-shadow: 0 14px 24px rgba(100, 0, 73, .18);
 }
 
 /* the cover tilts slightly, like pulling a book off a shelf */
 .book-card img {
-  transition: transform .3s ease;
+    transition: transform .3s ease;
 }
 
 .book-card:hover img {
-  transform: rotate(-2deg) scale(1.04);
+    transform: rotate(-2deg) scale(1.04);
 }
 
 /* turn the animation off for people who prefer less motion */
 @media (prefers-reduced-motion: reduce) {
-  .book-card,
-  .book-card img {
-    transition: none;
-  }
+
+    .book-card,
+    .book-card img {
+        transition: none;
+    }
 }
 
 /* ===== BOOKSHELF ===== */
 /* (!important is needed because your cards use inline styles) */
 
 .shelf {
-  row-gap: 40px !important;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 10px 0 20px;
+    row-gap: 40px !important;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10px 0 20px;
 }
 
 /* the books stand on the wood, so the card box disappears */
 .shelf .book-card {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none;
 }
 
 /* the wooden plank: each card draws one piece and the pieces join up */
 .shelf .book-card::after {
-  content: "";
-  position: absolute;
-  top: 207px;          /* 12px card padding + 195px cover height */
-  left: -11px;         /* half of the 22px gap between cards */
-  right: -11px;
-  height: 14px;
-  background: linear-gradient(#8a6446, #6b4a33 55%, #553925);
-  box-shadow: 0 8px 12px -6px rgba(49, 30, 18, .5);
+    content: "";
+    position: absolute;
+    top: 207px;
+    /* 12px card padding + 195px cover height */
+    left: -11px;
+    /* half of the 22px gap between cards */
+    right: -11px;
+    height: 14px;
+    background: linear-gradient(#8a6446, #6b4a33 55%, #553925);
+    box-shadow: 0 8px 12px -6px rgba(49, 30, 18, .5);
 }
 
 /* move the title below the plank */
 .shelf .book-card h3 {
-  margin-top: 26px !important;
+    margin-top: 26px !important;
 }
 
 /* make the cover look like a standing book */
-.shelf .book-card > div {
-  box-shadow: 0 1px 1px rgba(40, 22, 12, .14),
-              0 8px 16px -6px rgba(40, 22, 12, .35);
-  transition: transform .3s ease;
-  transform-origin: 50% 100%;
+.shelf .book-card>div {
+    box-shadow: 0 1px 1px rgba(40, 22, 12, .14),
+        0 8px 16px -6px rgba(40, 22, 12, .35);
+    transition: transform .3s ease;
+    transform-origin: 50% 100%;
 }
 
 /* hover on the shelf: the card stays put and only the book tips up */
 .shelf .book-card:hover {
-  transform: none;
-  box-shadow: none;
+    transform: none;
+    box-shadow: none;
 }
-.shelf .book-card:hover > div {
-  transform: translateY(-8px) rotate(-2deg);
+
+.shelf .book-card:hover>div {
+    transform: translateY(-8px) rotate(-2deg);
 }
+
 .shelf .book-card:hover img {
-  transform: none;
+    transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shelf .book-card > div { transition: none; }
+    .shelf .book-card>div {
+        transition: none;
+    }
 }
 
 /* =====================================================
@@ -177,396 +195,440 @@ body {
 
 /* ---------- Search band ---------- */
 .search-band {
-  background: #640049;
-  padding: 28px 20px;
+    background: #640049;
+    padding: 28px 20px;
 }
+
 #search-form {
-  max-width: 560px;
-  margin: 0 auto;
-  flex-wrap: nowrap;
-  gap: 0;
-  align-items: center;
-  background: #fff;
-  border-radius: 30px;
-  padding: 4px 6px 4px 18px;
+    max-width: 560px;
+    margin: 0 auto;
+    flex-wrap: nowrap;
+    gap: 0;
+    align-items: center;
+    background: #fff;
+    border-radius: 30px;
+    padding: 4px 6px 4px 18px;
 }
+
 #search-genre {
-  border: none;
-  background: transparent;
-  color: #640049;
-  font: 16px Arial, sans-serif;
-  padding: 8px 4px;
-  border-right: 1px solid #e3d8c8;
-  margin-right: 10px;
+    border: none;
+    background: transparent;
+    color: #640049;
+    font: 16px Arial, sans-serif;
+    padding: 8px 4px;
+    border-right: 1px solid #e3d8c8;
+    margin-right: 10px;
 }
+
 #search-input {
-  flex: 1;
-  min-width: 0;
-  border: none;
-  outline: none;
-  font: 14px Arial, sans-serif;
-  padding: 10px;
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    font: 14px Arial, sans-serif;
+    padding: 10px;
 }
+
 .search-btn {
-  border: none;
-  background: #c2a690;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    border: none;
+    background: #c2a690;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 /* ---------- Search results ---------- */
 #results {
-  display: none;
-  scroll-margin-top: 20px;
+    display: none;
+    scroll-margin-top: 20px;
 }
+
 #results-msg {
-  text-align: center;
-  margin: 0 0 20px;
+    text-align: center;
+    margin: 0 0 20px;
 }
+
 /* a centred row of cards (used by search results and reviews) */
 .book-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 22px;
-  justify-content: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    justify-content: center;
 }
+
 .center-text {
-  text-align: center;
-  margin-top: 20px;
+    text-align: center;
+    margin-top: 20px;
 }
+
 .xml-link {
-  color: #640049;
-  font-weight: bold;
+    color: #640049;
+    font-weight: bold;
 }
 
 /* ---------- Shop photo ---------- */
 .hero-img {
-  width: 100%;
-  max-width: 600px;
-  height: auto;
-  display: block;
-  margin: 0 auto;
-  border-radius: 15px;
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 15px;
 }
 
 /* ---------- Tab panels ---------- */
 #info {
-  margin-top: 30px;
+    margin-top: 30px;
 }
+
 .about-panel {
-  background: #ede1d0;
-  color: #000;
-  border-radius: 20px;
-  padding: 32px 36px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    background: #ede1d0;
+    color: #000;
+    border-radius: 20px;
+    padding: 32px 36px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
+
 .about-panel p {
-  margin: 0 0 14px;
+    margin: 0 0 14px;
 }
+
 .genre-panel {
-  background: #fffdf7;
-  border: 1px solid #e3d8c8;
-  border-radius: 20px;
-  padding: 20px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    background: #fffdf7;
+    border: 1px solid #e3d8c8;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
+
 .hours-panel {
-  background: rgba(245, 244, 220, 0.867);
-  border: 1px solid #e3d8c8;
-  border-radius: 20px;
-  padding: 10px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    background: rgba(245, 244, 220, 0.867);
+    border: 1px solid #e3d8c8;
+    border-radius: 20px;
+    padding: 10px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
+
 .services-panel {
-  background: #ede1d0;
-  border: 1px solid #e3d8c8;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    background: #ede1d0;
+    border: 1px solid #e3d8c8;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 
 /* ---------- Opening hours table ---------- */
 .hours-table {
-  width: 50%;
-  margin: 0 auto;
-  border-collapse: collapse;
-  border-radius: 12px;
-  overflow: hidden;
+    width: 50%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
 }
+
 .hours-table th {
-  background-color: #eae0d5;
-  color: #643c38;
-  padding: 10px 14px;
-  font-size: 15px;
+    background-color: #eae0d5;
+    color: #643c38;
+    padding: 10px 14px;
+    font-size: 15px;
 }
+
 #open-status {
-  text-align: center;
-  font-weight: bold;
-  color: #640049;
+    text-align: center;
+    font-weight: bold;
+    color: #640049;
 }
+
 .holiday {
-  font-size: 15px;
-  background-color: #eae0d5;
-  color: #643c38;
-  font-weight: bold;
-  text-align: center;
+    font-size: 15px;
+    background-color: #eae0d5;
+    color: #643c38;
+    font-weight: bold;
+    text-align: center;
 }
 
 /* ---------- Services (2 x 2 grid) ---------- */
 .services-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 }
+
 .service {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 28px;
 }
+
 /* dashed lines between the 4 boxes:
    boxes 1 and 2 (top row) get a line underneath,
    boxes 1 and 3 (left column) get a line on the right */
 .service:nth-child(1),
 .service:nth-child(2) {
-  border-bottom: 1px dashed #cdbfa8;
+    border-bottom: 1px dashed #cdbfa8;
 }
+
 .service:nth-child(1),
 .service:nth-child(3) {
-  border-right: 1px dashed #cdbfa8;
+    border-right: 1px dashed #cdbfa8;
 }
+
 .service-title {
-  font: bold 17px Arial, sans-serif;
-  color: #1f1a17;
+    font: bold 17px Arial, sans-serif;
+    color: #1f1a17;
 }
+
 .service-text {
-  font: 15px Arial, sans-serif;
-  color: #6b625c;
+    font: 15px Arial, sans-serif;
+    color: #6b625c;
 }
 
 /* ---------- Book cards ---------- */
 #new,
 #Best,
 #reviews {
-  scroll-margin-top: 20px;
+    scroll-margin-top: 20px;
 }
+
 .book-card {
-  position: relative;
-  width: 195px;
-  background: #fffdf7;
-  border: 1px solid #e3d8c8;
-  border-radius: 12px;
-  padding: 12px;
-  text-align: center;
+    position: relative;
+    width: 195px;
+    background: #fffdf7;
+    border: 1px solid #e3d8c8;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
 }
+
 .badge {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  z-index: 2;
-  background: #640049;
-  color: #fff;
-  font: bold 11px Arial, sans-serif;
-  padding: 3px 9px;
-  border-radius: 10px;
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 2;
+    background: #640049;
+    color: #fff;
+    font: bold 11px Arial, sans-serif;
+    padding: 3px 9px;
+    border-radius: 10px;
 }
+
 /* the title shows behind the image, so if no cover exists you still see the title */
 .cover {
-  position: relative;
-  width: 130px;
-  height: 195px;
-  margin: 0 auto;
-  background: #e8d5c4;
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px;
-  box-sizing: border-box;
-  font-size: 13px;
-  color: #640049;
+    position: relative;
+    width: 130px;
+    height: 195px;
+    margin: 0 auto;
+    background: #e8d5c4;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    box-sizing: border-box;
+    font-size: 13px;
+    color: #640049;
 }
+
 .cover img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 4px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
 }
+
 .book-card h3 {
-  font-size: 15px;
-  margin: 10px 0 2px;
-  color: #640049;
+    font-size: 15px;
+    margin: 10px 0 2px;
+    color: #640049;
 }
+
 .author {
-  margin: 0 0 4px;
-  font-size: 13px;
-  color: #6b625c;
+    margin: 0 0 4px;
+    font-size: 13px;
+    color: #6b625c;
 }
+
 .price {
-  margin: 0 0 8px;
-  font-weight: bold;
+    margin: 0 0 8px;
+    font-weight: bold;
 }
 
 /* ---------- Customer reviews ---------- */
 .review-card {
-  width: 300px;
-  background: #fffdf7;
-  border: 1px solid #e3d8c8;
-  border-radius: 12px;
-  padding: 20px;
-  text-align: left;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    width: 300px;
+    background: #fffdf7;
+    border: 1px solid #e3d8c8;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
+
 .review-text {
-  font-style: italic;
-  color: #6b625c;
+    font-style: italic;
+    color: #6b625c;
 }
+
 .review-name {
-  font-weight: bold;
-  margin-top: 10px;
-  color: #640049;
+    font-weight: bold;
+    margin-top: 10px;
+    color: #640049;
 }
 
 /* ---------- Newsletter ---------- */
 #newsletter {
-  text-align: center;
-  margin-top: 50px;
+    text-align: center;
+    margin-top: 50px;
 }
+
 #hidden_iframe {
-  display: none;
+    display: none;
 }
+
 .email-input {
-  width: 260px;
-  max-width: 90%;
-  padding: 10px 16px;
-  border: 1px solid #e3d8c8;
-  border-radius: 25px;
-  font: 15px Georgia, serif;
+    width: 260px;
+    max-width: 90%;
+    padding: 10px 16px;
+    border: 1px solid #e3d8c8;
+    border-radius: 25px;
+    font: 15px Georgia, serif;
 }
+
 /* one button style for Subscribe, View in Google Maps and Get directions */
 .btn {
-  display: inline-block;
-  background: #c2a690;
-  color: #fff;
-  padding: 12px 24px;
-  border-radius: 25px;
-  font: bold 15px Arial, sans-serif;
-  text-decoration: none;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
-  border: none;
-  cursor: pointer;
+    display: inline-block;
+    background: #c2a690;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font: bold 15px Arial, sans-serif;
+    text-decoration: none;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    border: none;
+    cursor: pointer;
 }
 
 /* ---------- Map ---------- */
 .map {
-  width: 100%;
-  height: 350px;
-  border: 0;
-  border-radius: 12px;
+    width: 100%;
+    height: 350px;
+    border: 0;
+    border-radius: 12px;
 }
+
 .map-buttons {
-  text-align: center;
-  margin-top: 14px;
+    text-align: center;
+    margin-top: 14px;
 }
 
 /* ---------- Footer ---------- */
 #contact {
-  background-color: #eae0d5;
-  color: #3d312c;
-  padding: 35px 25px;
-  margin-top: 40px;
-  border-top: 3px solid #c2a690;
-  font-family: Georgia, serif;
+    background-color: #eae0d5;
+    color: #3d312c;
+    padding: 35px 25px;
+    margin-top: 40px;
+    border-top: 3px solid #c2a690;
+    font-family: Georgia, serif;
 }
+
 .footer-group {
-  margin-bottom: 28px;
+    margin-bottom: 28px;
 }
+
 #contact h3 {
-  color: #630d43;
-  text-align: left;
-  margin: 0 0 6px;
-  font-size: 20px;
+    color: #630d43;
+    text-align: left;
+    margin: 0 0 6px;
+    font-size: 20px;
 }
+
 #contact p {
-  margin: 4px 0;
-  font-size: 15px;
-  line-height: 1.5;
+    margin: 4px 0;
+    font-size: 15px;
+    line-height: 1.5;
 }
+
 #contact a {
-  color: #630d43;
-  text-decoration: none;
+    color: #630d43;
+    text-decoration: none;
 }
+
 .email-link {
-  font-weight: bold;
+    font-weight: bold;
 }
+
 .insta-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
 }
+
 #contact .copyright {
-  margin: 10px 0 0;
-  font-size: 13px;
-  color: #6e5d55;
-  text-align: center;
+    margin: 10px 0 0;
+    font-size: 13px;
+    color: #6e5d55;
+    text-align: center;
 }
 
 /* book cards are links to book.html: keep the normal text look */
 a.book-card {
-  display: block;
-  color: inherit;
-  text-decoration: none;
+    display: block;
+    color: inherit;
+    text-decoration: none;
 }
 
 /* ---------- Hover effect for search result cards ---------- */
 /* The cards are made by JavaScript inside #results-list.
    "> *" means every element directly inside #results-list,
    so it works for both <div> cards and <a> (link) cards */
-#results-list > * {
-  transition: transform .3s ease, box-shadow .3s ease;
+#results-list>* {
+    transition: transform .3s ease, box-shadow .3s ease;
 }
 
-#results-list > *:hover {
-  transform: translateY(-8px);
-  /* !important is needed because the JavaScript gives each card
+#results-list>*:hover {
+    transform: translateY(-8px);
+    /* !important is needed because the JavaScript gives each card
      an inline box-shadow, and inline styles beat style.css */
-  box-shadow: 0 14px 24px rgba(100, 0, 73, .18) !important;
+    box-shadow: 0 14px 24px rgba(100, 0, 73, .18) !important;
 }
 
 /* the cover tilts slightly, like on the home page */
 #results-list img {
-  transition: transform .3s ease;
+    transition: transform .3s ease;
 }
 
-#results-list > *:hover img {
-  transform: rotate(-2deg) scale(1.04);
+#results-list>*:hover img {
+    transform: rotate(-2deg) scale(1.04);
 }
 
 /* cards that link to book.html keep normal text colour, no underline */
-#results-list > a {
-  color: inherit;
-  text-decoration: none;
+#results-list>a {
+    color: inherit;
+    text-decoration: none;
 }
 
 /* no animation for people who prefer less motion */
 @media (prefers-reduced-motion: reduce) {
-  #results-list > *,
-  #results-list img {
-    transition: none;
-  }
+
+    #results-list>*,
+    #results-list img {
+        transition: none;
+    }
 }
+
 /* no animation for people who prefer less motion */
 @media (prefers-reduced-motion: reduce) {
-  #results-list > div,
-  #results-list img {
-    transition: none;
-  }
+
+    #results-list>div,
+    #results-list img {
+        transition: none;
+    }
 }
