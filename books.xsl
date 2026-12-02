@@ -11,178 +11,50 @@
         <xsl:template match="/">
 
             <html lang="en">
-                <head>
+            
 
+                <title>Bookshop Corner - Book Catalogue</title>
+
+                <head>
                     <meta charset="UTF-8"/>
                     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-
                     <title>Bookshop Corner - Book Catalogue</title>
-
-                        <style>
-                            body {
-                                background-color: rgba(245, 244, 220, 0.867);
-                                margin: 0;
-                                padding: 20px;
-                            }
-
-                            header {
-                                background-color: #fffdf7;
-                                text-align: center;
-                                padding: 18px 10px 12px;
-                            }
-
-                            header h1 {
-                                color: #640049;
-                                margin: 0 0 4px;
-                                font-size: 34px;
-                            }
-
-                            header p {
-                                color: olive;
-                                font-style: italic;
-                                margin: 0;
-                            }
-                            nav {
-                                display: flex;
-                                flex-wrap: wrap;
-                                justify-content: space-around;
-                                gap: 8px 10px;
-                                padding: 14px 20px;
-                                background-color: #ede1d0;
-                                border-top: 1px solid #c2a690;
-                                border-bottom: 1px solid #c2a690;
-                                font: 15px Arial, sans-serif;
-                            }
-
-                            nav a {
-                                color: #640049;
-                                text-decoration: none;
-                                font-weight: bold;
-                                
-                            }
-
-                            main{
-                                max-width: 1200px;
-                                margin: 40px auto;
-                            }
-
-                            h2 {
-                                text-align: center;
-                                color: #640049;
-                                margin-bottom: 15px;
-                                font-size: 28px;
-                            }
-
-                            .intro {
-                                text-align: center;
-                                margin-bottom: 25px;
-                            }
-
-                            .table-container {
-                                width: 100%;
-                                max-height: 70vh;
-                                overflow-x: auto;
-                                background-color: #fffdf7;
-                                border-radius: 12px;
-                                box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-                            }
-
-                            table {
-                                border-collapse: collapse;
-                                width: 100%;
-                                min-width: 1000px;
-                                
-                            }
-
-                            th {
-                                background-color: #640049;
-                                color: white;
-                                padding: 14px 10px;
-                                text-align: left;
-                                font-size: 14px;
-                                position: sticky;
-                                top: 0;
-                                z-index: 1;
-                            }
-
-                            td {
-                                padding: 12px 10px;
-                                border-bottom: 1px solid #efe8dc;
-                                color: #333333;
-                                font-size: 14px;
-                    
-                            }
-
-                            tr:nth-child(even) {
-                                background-color: #f8f1e8;
-                            }
-
-                            tr:hover {
-                                background-color: #ede1d0;
-                            }
-
-                            .in-stock {
-                                color: #2e7d32;
-                                font-weight: bold;
-                            }
-
-                            .out-of-stock {
-                                color: #c62828;
-                                font-weight: bold;
-                            }
-                
-
-                            footer {
-                                background-color: #eae0d5;
-                                color: #3d312c;
-                                padding: 25px;
-                                margin-top: 40px;
-                                border-top: 3px solid #c2a690;
-                                text-align: center;
-                                font-family: Georgia, serif;
-                            }
-
-                            footer p {
-                                margin: 5px 0;
-                                font-size: 13px;
-                                color: #6e5d55;
-                            }
-
-                        </style>
+                    <link rel="stylesheet" href="style.css"/>
                 </head>
+               
 
                 <body>
 
-                    <header>
-                        <h1>Bookshop Corner</h1>
-                        <p>A little corner of endless stories, where books come alive.</p>
+                    <header class="header-box">
+                        <h1 class="main-title">Bookshop Corner</h1>
+                        <p class="tagline">A little corner of endless stories, where books come alive.</p>
                     </header>
 
                      <!-- Navigation: Home links back to main.html -->
-                     <nav>
+                     <nav class="navbar">
                         <a href="main.html">Home</a>
                         <a href="main.html#visit">Address</a>
                         <a href="main.html#contact">Contact Us</a>
-                        <a href="books.xml">Our Books</a>
+                        <a href="books.xml" >Our Books</a>
                     </nav>
 
-                    <main>
+                    <main class="catalogue-main">
 
-                        <h2>Our Book Catalogue</h2>
+                        <h2 class="section-title">Our Book Catalogue</h2>
 
                         <p class="intro">
                         Explore our collection of books below.
                         Find your next favourite read at Bookshop Corner!
                         </p>
                         <p class="intro">
-                        Total titles: <xsl:value-of select="count(books/book)"/> |
+                        Total titles: <xsl:value-of select="count(books/book[availability != 'Coming Soon'])"/> |
                         In stock: <xsl:value-of select="count(books/book[availability='In Stock'])"/> |
                         Out of stock: <xsl:value-of select="count(books/book[availability='Out of Stock'])"/>
                         </p>
                         
                         <div class="table-container">
 
-                            <table>
+                            <table class="catalogue-table">
 
                                 <!-- Table headings-->
                                 <tr>
@@ -200,7 +72,7 @@
                                 </tr>
 
                                 <!--Loop through every book-->
-                                <xsl:for-each select="books/book">
+                                <xsl:for-each select="books/book[availability != 'Coming Soon']">
 
                                     <tr>
                                         <td>
@@ -225,7 +97,7 @@
                                                         <xsl:value-of select="publisher"/>
                                                     </xsl:when>
                                                     <xsl:otherwise>Unknown</xsl:otherwise>
-                                                </xsl:choose>
+                                            </xsl:choose>
                                         </td>
 
                                         <td>
@@ -268,10 +140,55 @@
 
                     </main>
 
-                    <footer>
-                        <p>&#169; 2026 Bookshop Corner. All rights reserved.</p>
-                    </footer>
+                    <footer id="contact">
+                        <div class="footer-group">
+                            <h3>Visit Our Shop</h3>
+                            <p>
+                                &#128205; <strong>Address:</strong> Caudan Waterfront, Port Louis, Mauritius
+                            </p>
+                        </div>
 
+                        <div class="footer-group">
+                            <h3>Contact Us</h3>
+                            <p>
+                                &#128222; <strong>Phone:</strong>
+                                <a href="tel:+2304541502">+230 454 1502</a>
+                            </p>
+                            <p>
+                                &#9993; <strong>Email Us:</strong>
+                                <a class="email-link" href="mailto:Caudan@bookshopcorner.mu">Caudan@bookshopcorner.mu</a>
+                            </p>
+                        </div>
+                        <div class="footer-group">
+                            <h3>Follow Us</h3>
+                            <p>
+                                <!-- inline-flex puts the icon and the word side by side, vertically centred -->
+                                <a class="insta-link"
+                                href="https://www.instagram.com/bookshop_corner?lqvp=NnF5MGJhdDZ4ZG9j&amp;utm_source=qr"
+                                target="_blank"
+                                rel="noopener">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                                        <defs>
+                                            <radialGradient id="ig-gradient" cx="30%" cy="107%" r="150%">
+                                                <stop offset="0" stop-color="#fdf497"/>
+                                                <stop offset="0.05" stop-color="#fdf497"/>
+                                                <stop offset="0.45" stop-color="#fd5949"/>
+                                                <stop offset="0.6" stop-color="#d6249f"/>
+                                                <stop offset="0.9" stop-color="#285aeb"/>
+                                            </radialGradient>
+                                        </defs>
+                                        <rect width="24" height="24" rx="6" fill="url(#ig-gradient)"/>
+                                        <rect x="5" y="5" width="14" height="14" rx="4"
+                                            fill="none" stroke="#fff" stroke-width="1.7"/>
+                                        <circle cx="12" cy="12" r="3.3"
+                                                fill="none" stroke="#fff" stroke-width="1.7"/>
+                                        <circle cx="16.4" cy="7.6" r="1" fill="#fff"/>
+                                    </svg>
+                                    Instagram
+                                </a>
+                            </p>
+                        </div>
+                    </footer>
                 </body>
             </html>
         
