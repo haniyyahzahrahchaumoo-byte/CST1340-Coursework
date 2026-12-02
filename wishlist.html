@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+
     <link rel="stylesheet" href="style.css" />
     <title>My Wishlist</title>
     <style>
@@ -32,19 +33,6 @@
             color: #6b625c;
             margin: 40px 0;
         }
-
-        .remove-btn {
-            background-color: #640049;
-            color: white;
-            border: none;
-            border-radius: 20px;
-            padding: 9px 16px;
-            cursor: pointer;
-        }
-
-        .remove-btn:hover {
-            background-color: #8a1768;
-        }
     </style>
 </head>
 <body>
@@ -65,7 +53,7 @@
         <a href="#newsletter">Newsletter</a>
         <a href="#contact">Contact Us</a>
         <a href="#visit">Address</a>
-        <a href="book.html">Our Books</a>
+        <a href="main.html#results">Our Books</a>
         <a href="wishlist.html" id="wishlist">Wishlist</a>
         </nav>
     </section>
@@ -80,16 +68,24 @@
         </div>
 
         <!--Book Grid-->
-        <section id="wishlist-container" class="wishlist-grid">
+        <section id="wishlist-container" class="book-row">
             <!-- Book items will be dynamically added here -->
         </section>
 
-        <div id="empty-message" class="empty-message">
-            <p>Your wishlist is currently empty.</p>
-            <p>You haven't added any books yet. Explore our collection and find your next favourite read.</p>
-            <a href="main.html#results" class="browse-btn">Explore Books</a>
+        <!-- Displayed when the wishlist is empty -->
+        <p id="empty-message" class="center-text">
+            Your wishlist is empty. Explore our books and save your favourites!
+        </p>
+
+        <div class="center-text">
+            <a href="main.html#results" class="btn">Explore Books</a>
         </div>
 
     </main>
+    <footer id="contact">
+      <p align="center">&#128205; Caudan WaterFront, Port Louis, Mauritius &nbsp;·&nbsp; &#128222; <a href="tel:+2304541502">+230 454 1502</a></p>
+      <p class="copyright">&copy; 2026 Bookshop Corner. All rights reserved.</p>
+    </footer>
+    <script src="js/wishlist.js"></script>
 </body>
 </html>

@@ -1,0 +1,163 @@
+// Load the books from books.xml
+async function loadBooks() {
+    try {
+        const response = await fetch("books.xml");
+
+        if (!response.ok) {
+            throw new Error("Could not load books.xml");
+        }
+
+        const xmlText = await response.text();
+
+        // Convert the XML text into a document
+        const parser = new DOMParser();
+        const xmlDoc = parser.parseFromString(xmlText, "application/xml");
+
+        // Check whether the XML contains parsing errors
+        if (xmlDoc.querySelector("parsererror")) {
+            throw new Error("There is an error in books.xml");
+        }
+
+        return xmlDoc;
+
+    } catch (error) {
+        console.error("Error loading books:", error);
+        return null;
+    }
+}
+
+
+function updateWishlistDisplay(bookCount) {
+    const wishlistContainer = document.getElementById("wishlist-container");
+    const emptyMessage = document.getElementById("empty-message");
+    const wishlistCount = document.getElementById("wishlist-count");
+
+    if (bookCount === 0) {
+        wishlistContainer.style.display = "none";
+        emptyMessage.style.display = "block";
+    } else {
+        wishlistContainer.style.display = "flex";
+        emptyMessage.style.display = "none";
+    }
+
+    wishlistCount.textContent =
+        `You have ${bookCount} books in your wishlist.`;
+}
+
+
+function getWishlist() {
+    const savedWishlist = localStorage.getItem("wishlist");
+
+    if (savedWishlist === null) {
+        return [];
+    }
+
+    return JSON.parse(savedWishlist);
+}
+
+
+function findWishlistBooks(xmlDoc) {
+    const wishlistIDs = getWishlist();
+    const allBooks = xmlDoc.querySelectorAll("book");
+
+    const wishlistBooks = [];
+
+    allBooks.forEach(book => {
+        const bookID = book.getAttribute("id");
+
+        if (wishlistIDs.includes(bookID)) {
+            wishlistBooks.push(book);
+        }
+    });
+
+    return wishlistBooks;
+}
+
+
+function createBookCard(book) {
+    const id = book.getAttribute("id");
+    const isbn = book.querySelector("isbn").textContent;
+    const title = book.querySelector("title").textContent;
+    const author = book.querySelector("author").textContent;
+    const price = book.querySelector("price").textContent;
+    const availability = book.querySelector("availability").textContent;
+
+    const card = document.createElement("div");
+    card.classList.add("book-card");
+
+    card.innerHTML = `
+        <div class="cover">
+            <img
+                src="https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg"
+                alt="Cover of ${title}"
+            >
+        </div>
+
+        <h3>${title}</h3>
+        <p class="author">${author}</p>
+        <p class="price">Rs ${price}</p>
+        <p class="availability">${availability}</p>
+
+        <button class="remove-btn" data-id="${id}">
+            Remove from Wishlist
+        </button>
+    `;
+
+    return card;
+}
+
+loadBooks().then(xmlDoc => {
+    if (xmlDoc) {
+        const savedBooks = findWishlistBooks(xmlDoc);
+        const container = document.getElementById("wishlist-container");
+
+        savedBooks.forEach(book => {
+            container.appendChild(createBookCard(book));
+        });
+    }
+});
+
+
+function removeFromWishlist(bookID) {
+    let wishlist = getWishlist();
+
+    wishlist = wishlist.filter(id => id !== bookID);
+
+    localStorage.setItem("wishlist", JSON.stringify(wishlist));
+}
+
+
+function displayWishlist(xmlDoc) {
+    const wishlistBooks = findWishlistBooks(xmlDoc);
+    const container = document.getElementById("wishlist-container");
+
+    container.innerHTML = "";
+
+    wishlistBooks.forEach(book => {
+        const card = createBookCard(book);
+        container.appendChild(card);
+    });
+
+    updateWishlistDisplay(wishlistBooks.length);
+}
+
+
+document.getElementById("wishlist-container").addEventListener("click", function(event) {
+    if (event.target.classList.contains("remove-btn")) {
+        const bookID = event.target.dataset.id;
+
+        removeFromWishlist(bookID);
+
+        loadBooks().then(xmlDoc => {
+            if (xmlDoc) {
+                displayWishlist(xmlDoc);
+            }
+        });
+    }
+});
+
+loadBooks().then(xmlDoc => {
+    if (xmlDoc) {
+        displayWishlist(xmlDoc);
+    }
+});
