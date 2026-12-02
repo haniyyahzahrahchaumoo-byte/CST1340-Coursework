@@ -121,44 +121,23 @@
   <body>
     <section id="top">
       <div class="header-box">
-        <h1 class="main-title">
-          Bookshop Corner
-        </h1>
+        <h1 class="main-title">Bookshop Corner</h1>
         <p class="tagline">
           A little corner of endless stories, where books come alive
         </p>
       </div>
 
       <nav class="navbar">
-        <a
-          href="main.html"
-          >Home</a
-        >
-        <a
-          href="#newsletter"
-          >Newsletter</a
-        >
-        <a
-          href="#contact"
-          >Contact Us</a
-        >
-        <a
-          href="#visit"
-          >Address</a
-        >
-        <a
-          href="#results"
-          id="all-books"
-          >Our Books</a
-        >
+        <a href="main.html">Home</a>
+        <a href="#newsletter">Newsletter</a>
+        <a href="#contact">Contact Us</a>
+        <a href="#visit">Address</a>
+        <a href="#results" id="all-books">Our Books</a>
       </nav>
       <!-- Search band: reads books.xml (script at the bottom) -->
       <div class="search-band">
-        <form
-          id="search-form">
-          <select
-            id="search-genre"
-            aria-label="Category">
+        <form id="search-form">
+          <select id="search-genre" aria-label="Category">
             <option value="all">All</option>
             <option>Mystery</option>
             <option>Romance</option>
@@ -174,9 +153,7 @@
             placeholder="Search in titles, authors &amp; ISBN."
             aria-label="Search"
           />
-          <button class="search-btn"
-            type="submit"
-            aria-label="Search">
+          <button class="search-btn" type="submit" aria-label="Search">
             <svg
               width="20"
               height="20"
@@ -185,7 +162,8 @@
               stroke="#fff"
               stroke-width="2.4"
               stroke-linecap="round"
-              aria-hidden="true">
+              aria-hidden="true"
+            >
               <circle cx="10.5" cy="10.5" r="6.5" />
               <path d="M15.5 15.5L21 21" />
             </svg>
@@ -196,22 +174,17 @@
 
     <!-- ================= SEARCH RESULTS (hidden until someone searches) ================= -->
     <section id="results">
-      <h2 class="section-title">
-        Search Results
-      </h2>
+      <h2 class="section-title">Our Books</h2>
       <p id="results-msg"></p>
-      <div class="book-row"
-        id="results-list"
-      ></div>
+      <div class="book-row" id="results-list"></div>
       <p class="center-text">
-        <a class="xml-link" href="books.xml"
-          >View the XML book catalogue</a
-        >
+        <a class="xml-link" href="books.xml">View the XML book catalogue</a>
       </p>
     </section>
     <br />
     <div id="homepage-content">
-      <img class="hero-img"
+      <img
+        class="hero-img"
         src="https://images.unsplash.com/photo-1512820790803-83ca734da794"
         alt="Bookshop"
       />
@@ -226,8 +199,7 @@
           <details name="tabs">
             <summary>About Us</summary>
             <!-- Panel: a direct child of <details>, so the CSS can drop it onto its own row -->
-            <div
-              class="tab-panel about-panel">
+            <div class="tab-panel about-panel">
               <p>
                 Bookshop Corner is a small existing book heaven since 2006
                 curated especially for book lovers, offering a variety of
@@ -254,8 +226,7 @@
             <summary>Explore Our Different Genres !</summary>
 
             <!-- Panel: a direct child of <details>, so the CSS can drop it onto its own row -->
-            <div
-              class="tab-panel genre-panel">
+            <div class="tab-panel genre-panel">
               <!-- Dropdown Card containing your exact 7 genres -->
               <ul class="genre-list">
                 <li>Mystery</li>
@@ -271,29 +242,18 @@
 
           <details name="tabs">
             <summary>Click here to find our opening hours &#128338;</summary>
-            <div
-              class="tab-panel hours-panel">
+            <div class="tab-panel hours-panel">
               <table class="hours-table">
                 <thead>
                   <tr>
-                    <th
-                    >
-                      Days
-                    </th>
-                    <th
-                    >
-                      Opening Hours
-                    </th>
+                    <th>Days</th>
+                    <th>Opening Hours</th>
                   </tr>
                 </thead>
 
                 <tbody>
                   <tr>
-                    <td
-                      id="open-status"
-                      colspan="2">
-                      Time
-                    </td>
+                    <td id="open-status" colspan="2">Time</td>
                   </tr>
                   <tr>
                     <td>Monday</td>
@@ -325,10 +285,7 @@
                     <td class="hours">10:00 AM - 3:00 PM</td>
                   </tr>
                   <tr>
-                    <td class="holiday"
-                      colspan="2">
-                      Public Holidays Closed
-                    </td>
+                    <td class="holiday" colspan="2">Public Holidays Closed</td>
                   </tr>
                 </tbody>
               </table>
@@ -338,8 +295,7 @@
           <details name="tabs">
             <!-- Clickable Pill Button (Matches your screenshot's taupe/nude color) -->
             <summary>Services</summary>
-            <div
-              class="tab-panel services-panel">
+            <div class="tab-panel services-panel">
               <div class="services-grid">
                 <div class="service">
                   <svg
@@ -351,19 +307,16 @@
                     stroke-width="1.8"
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                    aria-hidden="true">
+                    aria-hidden="true"
+                  >
                     <path d="M1 6h13v10H1z" />
                     <path d="M14 9h4l4 4v3h-8z" />
                     <circle cx="6" cy="18" r="2" />
                     <circle cx="18" cy="18" r="2" />
                   </svg>
                   <div>
-                    <div class="service-title">
-                      Free delivery
-                    </div>
-                    <div class="service-text">
-                      On orders over MUR 1,000
-                    </div>
+                    <div class="service-title">Free delivery</div>
+                    <div class="service-text">On orders over MUR 1,000</div>
                   </div>
                 </div>
                 <div class="service">
@@ -376,17 +329,14 @@
                     stroke-width="1.8"
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                    aria-hidden="true">
+                    aria-hidden="true"
+                  >
                     <circle cx="12" cy="12" r="10" />
                     <path d="M12 6v6l4 2" />
                   </svg>
                   <div>
-                    <div class="service-title">
-                      Special orders
-                    </div>
-                    <div class="service-text">
-                      We can order in any book
-                    </div>
+                    <div class="service-title">Special orders</div>
+                    <div class="service-text">We can order in any book</div>
                   </div>
                 </div>
                 <div class="service">
@@ -399,19 +349,16 @@
                     stroke-width="1.8"
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                    aria-hidden="true">
+                    aria-hidden="true"
+                  >
                     <rect x="3" y="8" width="18" height="13" rx="1" />
                     <path
                       d="M12 8v13M3 12h18M12 8C10 3 6 4 7 7c.5 1.5 3 1 5 1zm0 0c2-5 6-4 5-1-.5 1.5-3 1-5 1z"
                     />
                   </svg>
                   <div>
-                    <div class="service-title">
-                      Gift wrapping
-                    </div>
-                    <div class="service-text">
-                      Ask us when you order
-                    </div>
+                    <div class="service-title">Gift wrapping</div>
+                    <div class="service-text">Ask us when you order</div>
                   </div>
                 </div>
                 <div class="service">
@@ -424,17 +371,14 @@
                     stroke-width="1.8"
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                    aria-hidden="true">
+                    aria-hidden="true"
+                  >
                     <rect x="2" y="5" width="20" height="14" rx="2" />
                     <path d="M2 7l10 7 10-7" />
                   </svg>
                   <div>
-                    <div class="service-title">
-                      Newsletter
-                    </div>
-                    <div class="service-text">
-                      New arrivals by email
-                    </div>
+                    <div class="service-title">Newsletter</div>
+                    <div class="service-text">New arrivals by email</div>
                   </div>
                 </div>
               </div>
@@ -444,15 +388,11 @@
       </section>
 
       <section id="new">
-        <h2 class="section-title">
-          New Arrivals
-        </h2>
+        <h2 class="section-title">New Arrivals</h2>
         <div class="book-row shelf">
           <!-- Book card: Picking Daisies on Sundays (ISBN 9798396490833) -->
-          <a class="book-card" href="book.html#isbn-9798396490833">
-            <span class="badge"
-              >NEW</span
-            >
+          <a class="book-card" href="book.html#daisies">
+            <span class="badge">NEW</span>
             <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
             <div class="cover">
               Picking Daisies on Sundays
@@ -461,19 +401,13 @@
                 alt="Cover of Picking Daisies on Sundays"
               />
             </div>
-            <h3>
-              Picking Daisies on Sundays
-            </h3>
-            <p class="author">
-              By Liana Cincotti
-            </p>
+            <h3>Picking Daisies on Sundays</h3>
+            <p class="author">By Liana Cincotti</p>
             <p class="price">Rs 450</p>
           </a>
           <!-- Book card: The Housemaid's Secret (ISBN 9780349132617) -->
           <a class="book-card" href="book.html#isbn-9780349132617">
-            <span class="badge"
-              >NEW</span
-            >
+            <span class="badge">NEW</span>
             <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
             <div class="cover">
               The Housemaid's Secret
@@ -482,19 +416,13 @@
                 alt="Cover of The Housemaid's Secret"
               />
             </div>
-            <h3>
-              The Housemaid's Secret
-            </h3>
-            <p class="author">
-              By Freida McFadden
-            </p>
+            <h3>The Housemaid's Secret</h3>
+            <p class="author">By Freida McFadden</p>
             <p class="price">Rs 650</p>
           </a>
           <!-- Book card: The Let Them Theory (ISBN 9781401971373) -->
           <a class="book-card" href="book.html#isbn-9781401971373">
-            <span class="badge"
-              >NEW</span
-            >
+            <span class="badge">NEW</span>
             <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
             <div class="cover">
               The Let Them Theory
@@ -503,19 +431,13 @@
                 alt="Cover of The Let Them Theory"
               />
             </div>
-            <h3>
-              The Let Them Theory
-            </h3>
-            <p class="author">
-              By Mel Robbins
-            </p>
+            <h3>The Let Them Theory</h3>
+            <p class="author">By Mel Robbins</p>
             <p class="price">Rs 550</p>
           </a>
           <!-- Book card: The Let Them Theory (ISBN 9781401971373) -->
           <a class="book-card" href="book.html#isbn-9780312577223">
-            <span class="badge"
-              >NEW</span
-            >
+            <span class="badge">NEW</span>
             <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
             <div class="cover">
               The Nightingale
@@ -524,27 +446,19 @@
                 alt="Cover of The Nightingale"
               />
             </div>
-            <h3>
-              The Nightingale
-            </h3>
-            <p class="author">
-              By Kristin Hannah
-            </p>
+            <h3>The Nightingale</h3>
+            <p class="author">By Kristin Hannah</p>
             <p class="price">Rs 450</p>
           </a>
         </div>
       </section>
 
       <section id="Best">
-        <h2 class="section-title">
-          Best Sellers
-        </h2>
+        <h2 class="section-title">Best Sellers</h2>
         <div class="book-row shelf">
           <!-- Book card: The Midnight Library (ISBN 9780525559474) -->
           <a class="book-card" href="book.html#isbn-9781984806734">
-            <span class="badge"
-              >BEST SELLER</span
-            >
+            <span class="badge">BEST SELLER</span>
             <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
             <div class="cover">
               Beach Read
@@ -553,18 +467,12 @@
                 alt="Cover of Beach Read"
               />
             </div>
-            <h3>
-              Beach Read
-            </h3>
-            <p class="author">
-              By Emily Henry
-            </p>
+            <h3>Beach Read</h3>
+            <p class="author">By Emily Henry</p>
             <p class="price">Rs 550</p>
           </a>
           <a class="book-card" href="book.html#isbn-9780735211292">
-            <span class="badge"
-              >BEST SELLER</span
-            >
+            <span class="badge">BEST SELLER</span>
             <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
             <div class="cover">
               Atomic Habits
@@ -573,19 +481,13 @@
                 alt="Cover of Atomic Habits"
               />
             </div>
-            <h3>
-              Atomic Habits
-            </h3>
-            <p class="author">
-              By James Clear
-            </p>
+            <h3>Atomic Habits</h3>
+            <p class="author">By James Clear</p>
             <p class="price">Rs 700</p>
           </a>
 
           <a class="book-card" href="book.html#isbn-9780857197689">
-            <span class="badge"
-              >BEST SELLER</span
-            >
+            <span class="badge">BEST SELLER</span>
             <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
             <div class="cover">
               The Psychology of Money
@@ -594,12 +496,8 @@
                 alt="Cover of The Psychology of Money"
               />
             </div>
-            <h3>
-              The Psychology Of Money
-            </h3>
-            <p class="author">
-              By Morgan Housel
-            </p>
+            <h3>The Psychology Of Money</h3>
+            <p class="author">By Morgan Housel</p>
             <p class="price">Rs 650</p>
           </a>
         </div>
@@ -607,9 +505,7 @@
 
       <!-- ======== Customer Reviews ========= -->
       <section id="reviews">
-        <h2 class="section-title">
-          Customer Reviews
-        </h2>
+        <h2 class="section-title">Customer Reviews</h2>
         <div class="book-row">
           <!-- Review card -->
           <div class="review-card">
@@ -618,9 +514,7 @@
               and they always have the latest bestsellers. I found a rare
               edition of my favorite novel here!"
             </p>
-            <p class="review-name">
-              - Sarah M.
-            </p>
+            <p class="review-name">- Sarah M.</p>
           </div>
           <!-- Review card -->
           <div class="review-card">
@@ -628,9 +522,7 @@
               "A hidden gem in the city! The ambiance is cozy, and the selection
               of books is impressive. I always leave with a new favorite read."
             </p>
-            <p class="review-name">
-              - James L.
-            </p>
+            <p class="review-name">- James L.</p>
           </div>
           <!-- Review card -->
           <div class="review-card">
@@ -639,25 +531,16 @@
               beautiful journal and a set of bookmarks for my friend, and she
               loved them!"
             </p>
-            <p class="review-name">
-              - Emily R.
-            </p>
+            <p class="review-name">- Emily R.</p>
           </div>
         </div>
       </section>
 
       <section id="newsletter">
-        <h2 class="section-title">
-          Join Our Newsletter
-        </h2>
-        <p>
-          New arrivals and events, straight to your inbox.
-        </p>
+        <h2 class="section-title">Join Our Newsletter</h2>
+        <p>New arrivals and events, straight to your inbox.</p>
         <!-- Hidden iframe prevents the page from reloading or jumping to the top -->
-        <iframe
-          name="hidden_iframe"
-          id="hidden_iframe"
-        ></iframe>
+        <iframe name="hidden_iframe" id="hidden_iframe"></iframe>
         <form
           onsubmit="
             var f = this;
@@ -667,39 +550,39 @@
           "
           action="https://docs.google.com/forms/d/e/1FAIpQLSd4-N2ahkz_iGCIaexLikbZ8bW-E49wzghSRTpveirHXJZ3-Q/formResponse"
           method="POST"
-          target="hidden_iframe">
-          <input class="email-input"
+          target="hidden_iframe"
+        >
+          <input
+            class="email-input"
             type="email"
             name="entry.2123817323"
             placeholder="your@email.com"
             required
             aria-label="Email address"
           />
-          <button class="btn"
-            type="submit">
-            Subscribe
-          </button>
+          <button class="btn" type="submit">Subscribe</button>
         </form>
       </section>
 
       <section id="visit">
-        <h2 class="section-title">
-          &#x1F4CD; Find Our Shop
-        </h2>
+        <h2 class="section-title">&#x1F4CD; Find Our Shop</h2>
 
-        <iframe class="map"
+        <iframe
+          class="map"
           title="Map of Caudan Waterfront, Port Louis"
           loading="lazy"
           src="https://www.google.com/maps?q=Caudan+Waterfront,+Port+Louis,+Mauritius&output=embed"
         ></iframe>
         <p class="map-buttons">
-          <a class="btn"
+          <a
+            class="btn"
             href="https://www.google.com/maps/search/?api=1&query=Caudan+Waterfront+Port+Louis+Mauritius"
             target="_blank"
             rel="noopener"
             >View in Google Maps</a
           >
-          <a class="btn"
+          <a
+            class="btn"
             href="https://www.google.com/maps/dir/?api=1&destination=Caudan+Waterfront+Port+Louis+Mauritius"
             target="_blank"
             rel="noopener"
@@ -710,16 +593,12 @@
     </div>
 
     <!-- ================= FOOTER ================= -->
-    <footer
-      id="contact">
+    <footer id="contact">
       <!-- ===== Group 1: Visit Our Shop =====
        margin-bottom: 28px on the group = space BETWEEN the 3 groups -->
       <div class="footer-group">
         <!-- Heading: small bottom margin keeps it close to its own information -->
-        <h3
-        >
-          Visit Our Shop
-        </h3>
+        <h3>Visit Our Shop</h3>
         <p>
           &#128205; <strong>Address:</strong> Caudan Waterfront, Port Louis,
           Mauritius
@@ -728,23 +607,16 @@
 
       <!-- ===== Group 2: Contact Us ===== -->
       <div class="footer-group">
-        <h3
-        >
-          Contact Us
-        </h3>
+        <h3>Contact Us</h3>
         <!-- tel: opens the phone app when tapped -->
         <p>
           &#128222; <strong>Phone:</strong>
-          <a
-            href="tel:+2304541502"
-            >+230 454 1502</a
-          >
+          <a href="tel:+2304541502">+230 454 1502</a>
         </p>
         <!-- mailto: opens the email app when tapped -->
         <p>
           &#9993; <strong>Email Us:</strong>
-          <a class="email-link"
-            href="mailto:Caudan@bookshopcorner.mu"
+          <a class="email-link" href="mailto:Caudan@bookshopcorner.mu"
             >Caudan@bookshopcorner.mu</a
           >
         </p>
@@ -752,16 +624,15 @@
 
       <!-- ===== Group 3: Follow Us ===== -->
       <div class="footer-group">
-        <h3
-        >
-          Follow Us
-        </h3>
+        <h3>Follow Us</h3>
         <p>
           <!-- inline-flex puts the icon and the word side by side, vertically centred -->
-          <a class="insta-link"
+          <a
+            class="insta-link"
             href="https://www.instagram.com/bookshop_corner?lqvp=NnF5MGJhdDZ4ZG9j&utm_source=qr"
             target="_blank"
-            rel="noopener">
+            rel="noopener"
+          >
             <!-- Coloured Instagram icon as an inline SVG (no image file, no JavaScript).
              Gradient: yellow, orange, pink, purple, blue like the official logo. -->
             <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
@@ -803,9 +674,7 @@
       </div>
 
       <!-- ===== Copyright ===== -->
-      <p class="copyright">
-        &copy; 2026 Bookshop Corner. All rights reserved.
-      </p>
+      <p class="copyright">&copy; 2026 Bookshop Corner. All rights reserved.</p>
     </footer>
 
     <script>
