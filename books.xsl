@@ -20,7 +20,7 @@
                     <title>Bookshop Corner - Book Catalogue</title>
                     <link rel="stylesheet" href="style.css"/>
                 </head>
-               
+
 
                 <body>
                     <!-- Page header -->
@@ -52,7 +52,7 @@
                         In stock: <xsl:value-of select="count(books/book[availability='In Stock'])"/> |
                         Out of stock: <xsl:value-of select="count(books/book[availability='Out of Stock'])"/>
                         </p>
-                        
+
                         <div class="table-container">
 
                             <table class="catalogue-table">
@@ -136,7 +136,7 @@
                                                 </xsl:otherwise>
                                             </xsl:choose>
                                         </td>
-                                
+
                                     </tr>
                                 </xsl:for-each>
 
@@ -211,10 +211,7 @@
                     </footer>
                 </body>
             </html>
-        
+
         </xsl:template>
 
 </xsl:stylesheet>
-
-                                
-

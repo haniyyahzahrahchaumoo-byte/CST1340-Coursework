@@ -3,42 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!---Link to CSS file-->
     <link rel="stylesheet" href="style.css" />
-    <style>
-      body {
-        background-color: rgb(245, 244, 220, 0.867);
-        margin: 0;
-        padding: 20px;
-      }
-      tr {
-        border-bottom: 1px solid #efe8dc;
-        color: #333333;
-        font-size: 16px;
-        padding: 10px 18px;
-      }
-      td {
-        padding: 10px 14px;
-        font-size: 15px;
-      }
-      .hours {
-        color: grey;
-        text-align: right;
-      }
 
-      li {
-        border-bottom: 1px solid #efe8dc;
-        display: block;
-        padding: 10px 18px;
-        color: #630d43;
-        text-decoration: none;
-        font-size: 16px;
-      }
-      form {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        justify-content: center;
-      }
+    <!--Internal Styles-->
+    <style>
+      /* Genre list: 2 columns, no bullets, gap between items, padding removed, margin-top for spacing */
       .genre-list {
         list-style: none; /* Removes default bullet points */
         display: grid;
@@ -48,6 +18,7 @@
         margin-top: 25px;
       }
 
+      /* Each genre item: background color, text color, border, rounded corners, padding, font styling, centered text, and hover effect */
       .genre-list li {
         background-color: #fffcf5;
         color: #643c38;
@@ -59,12 +30,12 @@
         text-align: center;
         transition: 0.3s ease;
       }
-
       .genre-list li:hover {
         background-color: #ede2d2;
         transform: translateY(-4px);
         box-shadow: 0 4px 10px rgba(51, 42, 37, 0.12);
       }
+
       /* The row that holds every tab button and panel */
       .tabs-wrap {
         display: flex;
@@ -96,6 +67,7 @@
         list-style: none;
         box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
       }
+      /* Remove the default triangle marker that appears next to the summary text */
       .tabs-wrap > details > summary::-webkit-details-marker {
         display: none;
       }
@@ -110,7 +82,7 @@
         max-width: 820px;
         box-sizing: border-box;
       }
-
+      /* display:contents = "pretend the <div> is not there", so its children become direct items of the row above */
       .tabs-wrap > details[open]::details-content {
         display: contents;
       }
@@ -127,6 +99,7 @@
         </p>
       </div>
 
+      <!-- Navigation bar with links to different sections of the page -->
       <nav class="navbar">
         <a href="main.html">Home</a>
         <a href="#newsletter">Newsletter</a>
@@ -176,11 +149,11 @@
     <!-- ================= SEARCH RESULTS (hidden until someone searches) ================= -->
     <section id="results">
       <h2 class="section-title">Our Books</h2>
-      <p id="results-msg"></p>
-      <div class="book-row" id="results-list"></div>
       <p class="center-text">
         <a class="xml-link" href="books.xml">View the XML book catalogue</a>
       </p>
+      <p id="results-msg"></p>
+      <div class="book-row" id="results-list"></div>
     </section>
     <br />
     <div id="homepage-content">
@@ -189,10 +162,23 @@
         src="https://images.unsplash.com/photo-1512820790803-83ca734da794"
         alt="Bookshop"
       />
-      <p>
-        Welcome to Bookshop Corner! Discover a variety of genres at our place.
-        From mystery to romance, we have something for every reader. Your next
-        adventure read awaits!
+      <p
+        style="
+          color: #5e524c;
+          font-family: Georgia, serif;
+          font-size: 16px;
+          line-height: 1.5;
+          margin: 30 px;
+        "
+      >
+        Welcome to <strong style="color: #640049">Bookshop Corner</strong>!
+        Discover a variety of genres at our place. From mystery to romance, we
+        have something for every reader. Your next adventure read awaits! Check
+        out our new arrivals and best sellers, and don't forget to join our
+        newsletter for the latest updates and events. Click on our books to
+        learn more about them and make your purchase. For more information,
+        visit our shop at Caudan Waterfront, Port Louis, Mauritius. We look
+        forward to seeing you!
       </p>
 
       <section id="info">
@@ -392,7 +378,7 @@
         <h2 class="section-title">New Arrivals</h2>
         <div class="book-row shelf">
           <!-- Book card: Picking Daisies on Sundays (ISBN 9798396490833) -->
-          <a class="book-card" href="book.html#daisies">
+          <a class="book-card" href="book.html#isbn-9798396490833">
             <span class="badge">NEW</span>
             <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
             <div class="cover">
@@ -504,6 +490,86 @@
         </div>
       </section>
 
+      <section id="Coming Soon">
+        <h2 class="section-title">Coming Soon</h2>
+        <div class="book-row shelf">
+          <!-- Book card: The Midnight Library (ISBN 9780525559474) -->
+          <a class="book-card" href="book.html#isbn-9780593438534">
+            <span class="badge">COMING SOON</span>
+            <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
+            <div class="cover">
+              Every Summer After
+              <img
+                src="https://covers.openlibrary.org/b/isbn/9780593438534-M.jpg"
+                alt="Cover of Every Summer After"
+              />
+            </div>
+            <h3>Every Summer After</h3>
+            <p class="author">By Emily Henry</p>
+          </a>
+
+          <!-- Book card: The Midnight Library (ISBN 9780525559474) -->
+          <a class="book-card" href="book.html#isbn-97801984896391">
+            <span class="badge">COMING SOON</span>
+            <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
+            <div class="cover">
+              A Good Girl's Guide to Murder
+              <img
+                src="https://covers.openlibrary.org/b/isbn/9781984896391-M.jpg"
+                alt="Cover of A Good Girl's Guide to Murder"
+              />
+            </div>
+            <h3>A Good Girl's Guide to Murder</h3>
+            <p class="author">By Holly Jackson</p>
+          </a>
+
+          <!-- Book card: The Midnight Library (ISBN 9780525559474) -->
+          <a class="book-card" href="book.html#isbn-9781538742570">
+            <span class="badge">COMING SOON</span>
+            <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
+            <div class="cover">
+              The Housemaid
+              <img
+                src="https://covers.openlibrary.org/b/isbn/9781538742570-M.jpg"
+                alt="Cover of The Housemaid"
+              />
+            </div>
+            <h3>The Housemaid</h3>
+            <p class="author">By Freida McFadden</p>
+          </a>
+
+          <!-- Book card: The Midnight Library (ISBN 9780525559474) -->
+          <a class="book-card" href="book.html#isbn-9780593334836">
+            <span class="badge">COMING SOON</span>
+            <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
+            <div class="cover">
+              Book Lovers
+              <img
+                src="https://covers.openlibrary.org/b/isbn/9780593334836-M.jpg"
+                alt="Cover of Book Lovers"
+              />
+            </div>
+            <h3>Book Lovers</h3>
+            <p class="author">By Emily Henry</p>
+          </a>
+
+          <!-- Book card: The Midnight Library (ISBN 9780525559474) -->
+          <a class="book-card" href="book.html#isbn-9781416524304">
+            <span class="badge">COMING SOON</span>
+            <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
+            <div class="cover">
+              Carrie
+              <img
+                src="https://covers.openlibrary.org/b/isbn/9781416524304-M.jpg"
+                alt="Cover of Carrie"
+              />
+            </div>
+            <h3>Carrie</h3>
+            <p class="author">By Stephen King</p>
+          </a>
+        </div>
+      </section>
+
       <!-- ======== Customer Reviews ========= -->
       <section id="reviews">
         <h2 class="section-title">Customer Reviews</h2>
@@ -594,88 +660,94 @@
     </div>
 
     <!-- ================= FOOTER ================= -->
-    <footer id="contact">
-      <!-- ===== Group 1: Visit Our Shop =====
-       margin-bottom: 28px on the group = space BETWEEN the 3 groups -->
-      <div class="footer-group">
-        <!-- Heading: small bottom margin keeps it close to its own information -->
-        <h3>Visit Our Shop</h3>
-        <p>
-          &#128205; <strong>Address:</strong> Caudan Waterfront, Port Louis,
-          Mauritius
-        </p>
+    <footer id="contact" class="main-footer">
+      <div class="footer-container">
+        <!-- First column: Shop location -->
+        <div class="footer-column">
+          <h3>Visit Our Shop</h3>
+
+          <p>
+            📍 <strong>Address:</strong><br />
+            Caudan Waterfront,<br />
+            Port Louis, Mauritius
+          </p>
+        </div>
+
+        <!-- Second column: Contact information -->
+        <div class="footer-column">
+          <h3>Contact Us</h3>
+
+          <p>
+            ☎ <strong>Phone:</strong><br />
+            <a href="tel:+2304541502">+230 454 1502</a>
+          </p>
+
+          <p>
+            ✉ <strong>Email Us:</strong><br />
+            <a href="mailto:Caudan@bookshopcorner.mu"
+              >Caudan@bookshopcorner.mu</a
+            >
+          </p>
+        </div>
+
+        <!-- Third column: Social media -->
+        <div class="footer-column">
+          <h3>Follow Us</h3>
+          <p>
+            <a
+              class="insta-link"
+              href="https://www.instagram.com/bookshop_corner?lqvp=NnF5MGJhdDZ4ZG9j&utm_source=qr"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <defs>
+                  <radialGradient id="ig-gradient" cx="30%" cy="107%" r="150%">
+                    <stop offset="0" stop-color="#fdf497" />
+                    <stop offset="0.05" stop-color="#fdf497" />
+                    <stop offset="0.45" stop-color="#fd5949" />
+                    <stop offset="0.6" stop-color="#d6249f" />
+                    <stop offset="0.9" stop-color="#285aeb" />
+                  </radialGradient>
+                </defs>
+                <rect width="24" height="24" rx="6" fill="url(#ig-gradient)" />
+                <rect
+                  x="5"
+                  y="5"
+                  width="14"
+                  height="14"
+                  rx="4"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="1.7"
+                />
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="3.5"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="1.7"
+                />
+
+                <circle cx="17.5" cy="6.8" r="1" fill="#fff" />
+              </svg>
+              <span>Instagram</span>
+            </a>
+          </p>
+        </div>
       </div>
 
-      <!-- ===== Group 2: Contact Us ===== -->
-      <div class="footer-group">
-        <h3>Contact Us</h3>
-        <!-- tel: opens the phone app when tapped -->
-        <p>
-          &#128222; <strong>Phone:</strong>
-          <a href="tel:+2304541502">+230 454 1502</a>
-        </p>
-        <!-- mailto: opens the email app when tapped -->
-        <p>
-          &#9993; <strong>Email Us:</strong>
-          <a class="email-link" href="mailto:Caudan@bookshopcorner.mu"
-            >Caudan@bookshopcorner.mu</a
-          >
+      <div class="footer-bottom">
+        <p class="copyright">
+          &copy; 2026 Bookshop Corner. All rights reserved.
         </p>
       </div>
-
-      <!-- ===== Group 3: Follow Us ===== -->
-      <div class="footer-group">
-        <h3>Follow Us</h3>
-        <p>
-          <!-- inline-flex puts the icon and the word side by side, vertically centred -->
-          <a
-            class="insta-link"
-            href="https://www.instagram.com/bookshop_corner?lqvp=NnF5MGJhdDZ4ZG9j&utm_source=qr"
-            target="_blank"
-            rel="noopener"
-          >
-            <!-- Coloured Instagram icon as an inline SVG (no image file, no JavaScript).
-             Gradient: yellow, orange, pink, purple, blue like the official logo. -->
-            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-              <defs>
-                <radialGradient id="ig-gradient" cx="30%" cy="107%" r="150%">
-                  <stop offset="0" stop-color="#fdf497" />
-                  <stop offset="0.05" stop-color="#fdf497" />
-                  <stop offset="0.45" stop-color="#fd5949" />
-                  <stop offset="0.6" stop-color="#d6249f" />
-                  <stop offset="0.9" stop-color="#285aeb" />
-                </radialGradient>
-              </defs>
-              <!-- Rounded gradient square -->
-              <rect width="24" height="24" rx="6" fill="url(#ig-gradient)" />
-              <!-- White camera body, lens and flash dot -->
-              <rect
-                x="5"
-                y="5"
-                width="14"
-                height="14"
-                rx="4"
-                fill="none"
-                stroke="#fff"
-                stroke-width="1.7"
-              />
-              <circle
-                cx="12"
-                cy="12"
-                r="3.3"
-                fill="none"
-                stroke="#fff"
-                stroke-width="1.7"
-              />
-              <circle cx="16.4" cy="7.6" r="1" fill="#fff" />
-            </svg>
-            Instagram
-          </a>
-        </p>
-      </div>
-
-      <!-- ===== Copyright ===== -->
-      <p class="copyright">&copy; 2026 Bookshop Corner. All rights reserved.</p>
     </footer>
 
     <script>
@@ -817,6 +889,36 @@
           document.getElementById("search-input").value = "";
           document.getElementById("search-genre").value = "all";
           runSearch();
+        });
+
+      // ---------- NAVIGATION: NEWSLETTER, ADDRESS AND CONTACT ----------
+
+      document
+        .querySelectorAll(
+          '.navbar a[href="#newsletter"], .navbar a[href="#visit"], .navbar a[href="#contact"]',
+        )
+        .forEach(function (link) {
+          link.addEventListener("click", function (e) {
+            // Prevent the browser from jumping to a hidden section
+            e.preventDefault();
+
+            // Show the homepage content again
+            document.getElementById("homepage-content").style.display = "block";
+
+            // Hide the search results
+            document.getElementById("results").style.display = "none";
+
+            // Find the section that was clicked
+            var target = document.querySelector(link.getAttribute("href"));
+
+            // Scroll smoothly to that section
+            if (target) {
+              target.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }
+          });
         });
 
       // Coming from another page with main.html#results: show all books straight away
