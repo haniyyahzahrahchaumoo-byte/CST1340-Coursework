@@ -13,8 +13,6 @@
             <html lang="en">
             
 
-                <title>Bookshop Corner - Book Catalogue</title>
-
                 <head>
                     <meta charset="UTF-8"/>
                     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -26,7 +24,7 @@
                 <body>
 
                     <header class="header-box">
-                        <h1 class="main-title">Bookshop Corner</h1>
+                        <h1 class="main-title">Bookshop Corner - Book Catalogue</h1>
                         <p class="tagline">A little corner of endless stories, where books come alive.</p>
                     </header>
 
@@ -64,8 +62,7 @@
                                     <th>Author</th>
                                     <th>Publisher</th>
                                     <th>Publication Date</th>
-                                    <th>Category</th>
-                                    <th>Genre</th>
+                                    <th>Genres</th>
                                     <th>Price (Rs)</th>
                                     <th>Quantity</th>
                                     <th>Availability</th>
@@ -88,7 +85,9 @@
                                         </td>
 
                                         <td>
-                                            <xsl:value-of select="author"/>
+                                            <xsl:value-of select="author/firstname"/>
+                                            <xsl:text> </xsl:text>
+                                            <xsl:value-of select="author/lastname"/>
                                         </td>
 
                                         <td>
@@ -105,11 +104,10 @@
                                         </td>
 
                                         <td>
-                                            <xsl:value-of select="category"/>
-                                        </td>
-
-                                        <td>
-                                            <xsl:value-of select="genre"/>
+                                            <xsl:for-each select="genres/genre">
+                                                <xsl:value-of select="."/>
+                                                <xsl:if test="position() != last()">, </xsl:if>
+                                            </xsl:for-each>
                                         </td>
 
                                         <td>
