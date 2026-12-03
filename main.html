@@ -829,6 +829,21 @@
             b.category + " · " + b.genre,
           ),
         );
+        // Determine the book's availability
+        var status = (b.availability || "").toLowerCase();
+
+        var stockText = "";
+
+        if (status === "coming soon") {
+          stockText = " (coming soon)";
+        } else if (
+          status === "out of stock" ||
+          (!status && Number(b.qty) <= 0)
+        ) {
+          stockText = " (out of stock)";
+        }
+
+        // Display price and availability
         c.appendChild(
           el(
             "p",
@@ -860,7 +875,7 @@
               q === "" || norm(b.title + b.author + b.isbn).indexOf(q) !== -1;
             return okGroup && okText;
           });
-          msg.textContent = found.length + " book(s) found";
+          msg.textContent = " Search Results";
           found.forEach(function (b) {
             list.appendChild(resultCard(b));
           });

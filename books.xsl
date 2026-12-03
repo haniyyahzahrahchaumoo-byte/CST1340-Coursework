@@ -7,12 +7,12 @@
         <xsl:output method="html"
                     encoding="UTF-8"
                     indent="yes"/>
-        
+
         <!-- Main template: matches the root of books.xml and builds the whole page -->
         <xsl:template match="/">
 
             <html lang="en">
-            
+
                 <!-- Link to the shared stylesheet used by main.html -->
                 <head>
                     <meta charset="UTF-8"/>
@@ -33,10 +33,10 @@
                      <nav class="navbar">
                         <a href="main.html">Home</a>
                         <a href="main.html#newsletter">Newsletter</a>
-                        <a href="wishlist.html">Wishlist</a>
                         <a href="main.html#visit">Address</a>
                         <a href="main.html#contact">Contact Us</a>
                         <a href="main.html#results" >Our Books</a>
+                        <a href="wishlist.html">Wishlist</a>
                     </nav>
 
 
