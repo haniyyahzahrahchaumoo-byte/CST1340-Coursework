@@ -566,6 +566,12 @@ details[open] > summary {
   color: #6b625c;
 }
 
+.book-genres {
+  margin: 4px 0;
+  font-size: 12px;
+  color: #6b625c;
+}
+
 .price {
   margin: 0 0 8px;
   font-weight: bold;

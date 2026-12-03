@@ -74,24 +74,55 @@ function findWishlistBooks(xmlDoc) {
 }
 
 
+
 function createBookCard(book) {
+
     const id = book.getAttribute("id");
-    const isbn = book.querySelector("isbn").textContent;
-    const coverURL = `https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg`;
+    const isbn = book.querySelector("isbn").textContent.trim();
+
+    const coverURL =
+        `https://covers.openlibrary.org/b/isbn/${isbn}-M.jpg`;
+
     const bookDetailsURL = `book.html#isbn-${isbn}`;
-    const title = book.querySelector("title").textContent;
-    const firstName = book.querySelector("author > firstname")?.textContent.trim() || "";
-    const lastName = book.querySelector("author > lastname")?.textContent.trim() || "";
+
+    const title = book.querySelector("title").textContent.trim();
+
+    const firstName =
+        book.querySelector("author > firstname")?.textContent.trim() || "";
+
+    const lastName =
+        book.querySelector("author > lastname")?.textContent.trim() || "";
+
     const author = `${firstName} ${lastName}`.trim();
+
     const genres = Array.from(book.querySelectorAll("genres > genre"))
-    .map(genre => genre.textContent.trim())
-    .filter(genre => genre !== "");
+        .map(genre => genre.textContent.trim())
+        .filter(genre => genre !== "");
+
     const genreText = genres.join(", ");
-    const price = book.querySelector("price").textContent;
-    const availability = book.querySelector("availability").textContent;
 
+    const price = book.querySelector("price").textContent.trim();
 
+    const availability =
+        book.querySelector("availability")?.textContent.trim() || "";
 
+    const quantity =
+        book.querySelector("quantity")?.textContent.trim() || "0";
+
+    // Determine the book's availability
+    let stockText = "";
+    const status = availability.toLowerCase();
+
+    if (status === "coming soon") {
+        stockText = " (coming soon)";
+    } else if (
+        status === "out of stock" ||
+        (!status && Number(quantity) <= 0)
+    ) {
+        stockText = " (out of stock)";
+    }
+
+    // Create the book card
     const card = document.createElement("div");
     card.classList.add("book-card");
 
@@ -106,18 +137,18 @@ function createBookCard(book) {
             <h3>${title}</h3>
         </a>
 
-        <p>${author}</p>
-        <p class="book-genres">${genreText}</p>
-        <p>Rs ${price}</p>
+        <p class="author">By ${author}</p>
 
-        ${availability !== "In Stock"
-            ? `<p class="book-availability">${availability}</p>`
-            : ""}
+        <p class="book-genres">${genreText}</p>
+
+        <p class="price">
+            Rs ${price}${stockText}
+        </p>
 
         <button class="remove-btn" data-id="${id}">
             Remove
         </button>
-`;
+    `;
 
     return card;
 }
