@@ -791,8 +791,14 @@ a.book-card {
   background-color: #ede1d0;
 }
 
-.in-stock     { color: #2e7d32; font-weight: bold; }
-.out-of-stock { color: #c62828; font-weight: bold; }
+.in-stock {
+  color: #2e7d32;
+  font-weight: bold;
+}
+.out-of-stock {
+  color: #c62828;
+  font-weight: bold;
+}
 
 .catalogue-footer {
   background-color: #eae0d5;
@@ -801,7 +807,9 @@ a.book-card {
   margin-top: 40px;
   border-top: 3px solid #c2a690;
   text-align: center;
-  font: 13px Georgia, serif;
+  font:
+    13px Georgia,
+    serif;
 }
 
 /* ---------- Footer layout for book catalogue page (three columns) ---------- */

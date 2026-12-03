@@ -7,12 +7,12 @@
         <xsl:output method="html"
                     encoding="UTF-8"
                     indent="yes"/>
-        
+
         <!-- Main template: matches the root of books.xml and builds the whole page -->
         <xsl:template match="/">
 
             <html lang="en">
-            
+
                 <!-- Link to the shared stylesheet used by main.html -->
                 <head>
                     <meta charset="UTF-8"/>
