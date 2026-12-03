@@ -86,6 +86,18 @@
       .tabs-wrap > details[open]::details-content {
         display: contents;
       }
+
+      /* Ordered book label */
+      .ordered-tag {
+          display: inline-block;
+          margin: 5px 0 8px;
+          padding: 5px 12px;
+          background-color: #e5eee2;
+          color: #365b35;
+          border-radius: 20px;
+          font-size: 12px;
+          font-weight: 600;
+      }
     </style>
     <title>Bookshop Corner</title>
   </head>
@@ -106,7 +118,7 @@
         <a href="#contact">Contact Us</a>
         <a href="#visit">Address</a>
         <a href="#results" id="all-books">Our Books</a>
-        <a href="wishlist.html">Wishlist</a>
+        <a href="wishlist.html" id="wishlist">My Cart (<span id="cart-counter">0</span>)</a>
       </nav>
       <!-- Search band: reads books.xml (script at the bottom) -->
       <div class="search-band">
@@ -966,6 +978,17 @@
       }
       updateStatus();
       setInterval(updateStatus, 60000);
+      function updateCartCounter() {
+          const cartCounter = document.getElementById("cart-counter");
+
+          if (!cartCounter) return;
+
+          const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+          cartCounter.textContent = wishlist.length;
+      }
+
+      updateCartCounter();
     </script>
   </body>
 </html>

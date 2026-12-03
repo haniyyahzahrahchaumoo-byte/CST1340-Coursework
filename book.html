@@ -328,7 +328,7 @@
         <a href="main.html#contact">Contact Us</a>
         <a href="main.html#visit">Address</a>
         <a href="main.html#results">Our Books</a>
-        <a href="wishlist.html">Wishlist</a>
+        <a href="wishlist.html" id="wishlist">My Cart (<span id="cart-counter">0</span>)</a>
       </nav>
     </section>
 
@@ -1697,10 +1697,32 @@
         </p>
       </div>
     </footer>
-    <script src="js/books.js"></script>
+    
+
+    <!-- CART NOTIFICATION -->
     <div id="wishlist-notification" class="wishlist-notification">
-      <span class="notification-icon">✓</span>
-      <span id="notification-message"></span>
-  </div>
+
+        <span class="notification-icon">✓</span>
+
+        <div class="notification-content">
+
+            <span id="notification-message"></span>
+
+            <div class="notification-buttons">
+
+                <a href="wishlist.html" class="go-to-cart-btn">
+                    Go to Cart
+                </a>
+
+                <a href="main.html#results" id="continue-browsing-btn">
+                    Continue Browsing
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+    <script src="js/books.js"></script>
   </body>
 </html>

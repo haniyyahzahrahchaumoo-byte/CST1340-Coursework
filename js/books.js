@@ -71,6 +71,7 @@ function findBookID(xmlDoc, isbn) {
 
 
 function showNotification(message) {
+
     const notification = document.getElementById("wishlist-notification");
     const notificationMessage = document.getElementById("notification-message");
 
@@ -82,24 +83,17 @@ function showNotification(message) {
     notificationMessage.textContent = message;
     notification.classList.add("show");
 
-    setTimeout(() => {
-        notification.classList.remove("show");
-    }, 2500);
 }
 
 function addToWishlist(bookID) {
-    let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+    const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
 
-    if (wishlist.includes(bookID)) {
-        showNotification("This book is already in your wishlist.");
-        return;
+    if (!wishlist.includes(bookID)) {
+        wishlist.push(bookID);
+        localStorage.setItem("wishlist", JSON.stringify(wishlist));
     }
-
-    wishlist.push(bookID);
-    localStorage.setItem("wishlist", JSON.stringify(wishlist));
-
-    showNotification("Book added to your wishlist!");
 }
+
 
 function isInWishlist(bookID) {
     const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
@@ -259,6 +253,8 @@ function initialiseWishlistButtons() {
             button.textContent = "Added to Wishlist";
             button.disabled = true;
 
+            showNotification("Book added to your wishlist!");
+
         });
 
     });
@@ -281,3 +277,22 @@ async function initialiseBookPage() {
 initialiseBookPage();
 
 
+document.getElementById("continue-browsing-btn")
+.addEventListener("click", function() {
+
+    document.getElementById("wishlist-notification")
+        .classList.remove("show");
+
+});
+
+function updateCartCounter() {
+    const cartCounter = document.getElementById("cart-counter");
+
+    if (!cartCounter) return;
+
+    const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+    cartCounter.textContent = wishlist.length;
+}
+
+updateCartCounter();

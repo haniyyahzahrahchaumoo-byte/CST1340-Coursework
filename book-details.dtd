@@ -1,0 +1,44 @@
+<!ELEMENT bookContents (book+)>
+
+<!ELEMENT book (hook, synopsis, reviews, recommendations)>
+<!ATTLIST book isbn CDATA #REQUIRED>
+
+<!ELEMENT hook (#PCDATA)>
+
+<!ELEMENT synopsis (p+)>
+<!ELEMENT p (#PCDATA)>
+
+<!ELEMENT reviews (breakdown, review+, note?)>
+<!ATTLIST reviews 
+    average CDATA #REQUIRED 
+    count   CDATA #REQUIRED
+>
+
+<!ELEMENT breakdown (#PCDATA)>
+<!ELEMENT breakdown (star+)>
+<!ELEMENT star EMPTY>
+<!ATTLIST star 
+    value      CDATA #REQUIRED 
+    count      CDATA #REQUIRED 
+    percentage CDATA #REQUIRED
+>
+<!ELEMENT review (heading, comment)>
+<!ATTLIST review
+    initials CDATA #REQUIRED
+    name     CDATA #REQUIRED
+    date     CDATA #REQUIRED
+    rating   CDATA #REQUIRED
+>
+
+<!ELEMENT heading (#PCDATA)>
+<!ELEMENT comment (#PCDATA)>
+<!ELEMENT note (#PCDATA)>
+
+<!ELEMENT recommendations (bookRef+)>
+<!ATTLIST recommendations
+    heading CDATA #REQUIRED
+>
+<!ELEMENT bookRef EMPTY>
+<!ATTLIST bookRef
+    isbn CDATA #REQUIRED
+>

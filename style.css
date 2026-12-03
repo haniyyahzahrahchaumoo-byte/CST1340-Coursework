@@ -884,6 +884,7 @@ a.book-card {
     gap: 15px;
 
     width: min(380px, calc(100% - 40px));
+    box-sizing: border-box;
     padding: 25px;
 
     background-color: #fffdf7;
@@ -928,6 +929,53 @@ a.book-card {
     font-weight: 600;
 }
 
+.notification-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.notification-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.notification-buttons a,
+.notification-buttons button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    padding: 9px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.go-to-cart-btn {
+    background: #640049;
+    color: #fffdf7;
+    border: 1px solid #640049;
+}
+
+.go-to-cart-btn:hover {
+    background: #8a1768;
+}
+
+#continue-browsing-btn {
+    background: #fffdf7;
+    color: #640049;
+    border: 1px solid #640049;
+}
+
+#continue-browsing-btn:hover {
+    background: #f0e5d9;
+}
 .wishlist-book-link {
     color: inherit;
     text-decoration: none;
