@@ -1160,3 +1160,80 @@ a.book-card {
 .wishlist-book-link:hover {
     color: #640049;
 }
+
+/* ---------- Checkout Form ---------- */
+
+.checkout-section {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #fffdf7;
+    border: 1px solid #e3d8c8;
+    border-radius: 12px;
+}
+
+.checkout-section h2 {
+    text-align: center;
+    color: #640049;
+    margin-bottom: 25px;
+}
+
+.checkout-section fieldset {
+    border: 1px solid #e3d8c8;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.checkout-section legend {
+    color: #640049;
+    font-weight: bold;
+    padding: 0 8px;
+}
+
+.checkout-section label {
+    display: block;
+    margin: 12px 0 6px;
+    font-weight: 600;
+}
+
+.checkout-section input:not([type="radio"]),
+.checkout-section textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #d8cabb;
+    border-radius: 7px;
+    font: inherit;
+    box-sizing: border-box;
+    background: white;
+}
+
+.checkout-section textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.checkout-section input:focus,
+.checkout-section textarea:focus {
+    outline: none;
+    border-color: #640049;
+    box-shadow: 0 0 0 2px rgba(100, 0, 73, 0.12);
+}
+
+/* Delivery options */
+.delivery-option {
+    display: flex !important;
+    align-items: center;
+    gap: 9px;
+    font-weight: normal !important;
+}
+
+.delivery-option input[type="radio"] {
+    accent-color: #640049;
+}
+
+#delivery-message {
+    color: #640049;
+    font-size: 14px;
+    margin-top: 12px;
+}

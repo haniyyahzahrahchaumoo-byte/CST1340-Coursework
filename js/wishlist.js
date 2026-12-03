@@ -164,13 +164,16 @@ function displayOrderBooks(xmlDoc) {
     });
 }
 
+
 function updateOrderCheckout(xmlDoc) {
+
     const orderBooks = findOrderBooks(xmlDoc);
 
     let subtotal = 0;
     let hasUnavailableBooks = false;
 
     orderBooks.forEach(book => {
+
         const price = Number(
             book.getElementsByTagName("price")[0]?.textContent || 0
         );
@@ -180,20 +183,55 @@ function updateOrderCheckout(xmlDoc) {
         if (!isBookOrderable(book)) {
             hasUnavailableBooks = true;
         }
+
     });
 
+    // Get selected delivery method
     const deliveryMethod = document.querySelector(
-        'input[name="delivery"]:checked'
+        'input[name="delivery-method"]:checked'
     )?.value;
 
+    // Show the correct details section
+    const pickupDetails = document.getElementById("pickup-details");
+    const deliveryDetails = document.getElementById("delivery-details");
+
+    const pickupDate = document.getElementById("pickup-date");
+    const pickupTime = document.getElementById("pickup-time");
+    const deliveryAddress = document.getElementById("delivery-address");
+
+    if (deliveryMethod === "pickup") {
+
+        pickupDetails.style.display = "block";
+        deliveryDetails.style.display = "none";
+
+        pickupDate.required = true;
+        pickupTime.required = true;
+        deliveryAddress.required = false;
+
+    } else {
+
+        pickupDetails.style.display = "none";
+        deliveryDetails.style.display = "block";
+
+        pickupDate.required = false;
+        pickupTime.required = false;
+        deliveryAddress.required = true;
+
+    }
+
+    // Calculate delivery fee
     let deliveryFee = 0;
 
-    if (deliveryMethod === "delivery" && subtotal < FREE_DELIVERY_LIMIT) {
+    if (
+        deliveryMethod === "delivery" &&
+        subtotal < FREE_DELIVERY_LIMIT
+    ) {
         deliveryFee = DELIVERY_FEE;
     }
 
     const total = subtotal + deliveryFee;
 
+    // Update price display
     document.getElementById("cart-subtotal").textContent =
         `Rs ${subtotal.toFixed(2)}`;
 
@@ -203,20 +241,48 @@ function updateOrderCheckout(xmlDoc) {
     document.getElementById("cart-total").textContent =
         `Rs ${total.toFixed(2)}`;
 
+    // Update delivery message
+    const deliveryMessage = document.getElementById("delivery-message");
+
+    if (deliveryMethod === "pickup") {
+
+        deliveryMessage.textContent =
+            "Pick-up selected. No additional charges.";
+
+    } else if (subtotal < FREE_DELIVERY_LIMIT) {
+
+        deliveryMessage.textContent =
+            `A delivery fee of Rs ${DELIVERY_FEE} applies to orders below Rs ${FREE_DELIVERY_LIMIT}.`;
+
+    } else {
+
+        deliveryMessage.textContent =
+            "Congratulations! Your order qualifies for free delivery.";
+
+    }
+
+    // Check book availability
     const warning = document.getElementById("stock-warning");
     const confirmButton = document.getElementById("confirm-order-btn");
 
-    warning.style.display = hasUnavailableBooks ? "block" : "none";
+    warning.style.display =
+        hasUnavailableBooks || orderBooks.length === 0 ? "block" : "none";
 
     if (hasUnavailableBooks) {
+
         warning.textContent =
             "Some books in your order are unavailable. Please remove them before proceeding.";
+
     } else if (orderBooks.length === 0) {
-        warning.style.display = "block";
-        warning.textContent = "Please select at least one book for your order.";
+
+        warning.textContent =
+            "Please select at least one book for your order.";
+
     }
 
-    confirmButton.disabled = hasUnavailableBooks || orderBooks.length === 0;
+    confirmButton.disabled =
+        hasUnavailableBooks || orderBooks.length === 0;
+
 }
 
 document.getElementById("order-book-list").addEventListener("click", function(event) {
@@ -579,11 +645,16 @@ function updateCheckout(wishlistBooks) {
 }
 
 // Listen for changes in delivery preference
-document.querySelectorAll('input[name="delivery"]').forEach(radio => {
+document.querySelectorAll('input[name="delivery-method"]').forEach(radio => {
     radio.addEventListener("change", function() {
+
         if (window.cartXMLDocument) {
             updateOrderCheckout(window.cartXMLDocument);
         }
+
+        // Clear the old confirmation preview
+        document.getElementById("order-summary-preview").textContent = "";
+        document.getElementById("copy-message").textContent = "";
     });
 });
 
@@ -611,43 +682,81 @@ function isBookOrderable(book) {
 }
 
 function generateOrderSummary() {
-    const orderBooks = findOrderBooks(window.cartXMLDocument);
+    let summary = "BOOKSHOP CORNER - ORDER DETAILS\n";
+    summary += "==============================\n\n";
+
+    // Customer details
+    const name = document.getElementById("customer-name").value.trim();
+    const phone = document.getElementById("customer-phone").value.trim();
+    const email = document.getElementById("customer-email").value.trim();
+
+    summary += "CUSTOMER DETAILS\n";
+    summary += `Name: ${name}\n`;
+    summary += `Contact Number: ${phone}\n`;
+
+    if (email) {
+        summary += `Email: ${email}\n`;
+    }
+
+    summary += "\nBOOKS ORDERED\n";
 
     let subtotal = 0;
-    let summary = "BOOKSHOP CORNER - NEW ORDER\n\n";
 
-    orderBooks.forEach(book => {
-        const title = book.getElementsByTagName("title")[0]?.textContent || "Untitled";
-        const author = book.getElementsByTagName("author")[0]?.textContent || "Unknown author";
-        const price = Number(book.getElementsByTagName("price")[0]?.textContent || 0);
+    currentOrder.forEach(bookID => {
+        const book = window.cartXMLDocument.querySelector(
+            `book[id="${bookID}"]`
+        );
 
-        subtotal += price;
+        if (book) {
+            const title = book.querySelector("title")?.textContent || "Unknown title";
+            const author = book.querySelector("author")?.textContent || "Unknown author";
+            const price = parseFloat(book.querySelector("price")?.textContent || 0);
 
-        summary += `${title}\n`;
-        summary += `Author: ${author}\n`;
-        summary += `Price: Rs ${price.toFixed(2)}\n\n`;
+            subtotal += price;
+
+            summary += `- ${title} by ${author} - Rs ${price.toFixed(2)}\n`;
+        }
     });
 
     const deliveryMethod = document.querySelector(
-        'input[name="delivery"]:checked'
-    )?.value;
+        'input[name="delivery-method"]:checked'
+    ).value;
 
-    const deliveryFee =
-        deliveryMethod === "delivery" && subtotal < FREE_DELIVERY_LIMIT
-            ? DELIVERY_FEE
-            : 0;
+    let deliveryFee = 0;
+
+    if (deliveryMethod === "delivery" && subtotal < FREE_DELIVERY_LIMIT) {
+        deliveryFee = DELIVERY_FEE;
+    }
 
     const total = subtotal + deliveryFee;
 
-    summary += "--------------------------\n";
+    summary += "\nORDER DETAILS\n";
     summary += `Subtotal: Rs ${subtotal.toFixed(2)}\n`;
-    summary += `Delivery: ${deliveryMethod === "delivery" ? "Delivery" : "Pickup"}\n`;
-    summary += `Delivery fee: Rs ${deliveryFee.toFixed(2)}\n`;
+
+    if (deliveryMethod === "pickup") {
+        const date = document.getElementById("pickup-date").value;
+        const time = document.getElementById("pickup-time").value;
+
+        summary += "Delivery Method: Pick-up\n";
+        summary += `Preferred Date: ${date}\n`;
+        summary += `Preferred Time: ${time}\n`;
+    } else {
+        const address = document.getElementById("delivery-address").value.trim();
+        const directions = document.getElementById("delivery-directions").value.trim();
+
+        summary += "Delivery Method: Delivery\n";
+        summary += `Address: ${address}\n`;
+
+        if (directions) {
+            summary += `Additional Directions: ${directions}\n`;
+        }
+    }
+
+    summary += `Delivery Fee: Rs ${deliveryFee.toFixed(2)}\n`;
     summary += `TOTAL: Rs ${total.toFixed(2)}\n`;
 
     return summary;
 }
-
 // Reveal the order summary
 document.getElementById("checkout-btn").addEventListener("click", function() {
 
@@ -806,18 +915,22 @@ document.getElementById("order-book-list")
 document.getElementById("confirm-order-btn")
 .addEventListener("click", function() {
 
+    const checkoutForm = document.getElementById("checkout-form");
+
+    // Check that all required fields are filled in
+    if (!checkoutForm.reportValidity()) {
+        return;
+    }
+
     const summary = generateOrderSummary();
 
-    document.getElementById("order-summary-preview").textContent =
-        summary;
+    document.getElementById("order-summary-preview").textContent = summary;
 
     document.getElementById("checkout-section").style.display = "none";
-
     document.getElementById("order-confirmation").style.display = "block";
 
     document.getElementById("order-confirmation")
         .scrollIntoView({ behavior: "smooth" });
-
 });
 
 document.getElementById("keep-cart-btn").addEventListener("click", function() {
