@@ -80,20 +80,26 @@ function createBookCard(book) {
   card.classList.add("book-card");
 
   card.innerHTML = `
-        <div class="cover">
-            <img
-                src="https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg"
-                alt="Cover of ${title}"
-            >
-        </div>
+        <a href="${bookDetailsURL}" class="wishlist-book-link">
+            <div class="cover">
+                <img src="${coverURL}" alt="Cover of ${title}">
+            </div>
+        </a>
 
-        <h3>${title}</h3>
-        <p class="author">${author}</p>
-        <p class="price">Rs ${price}</p>
-        <p class="availability">${availability}</p>
+        <a href="${bookDetailsURL}" class="wishlist-book-link">
+            <h3>${title}</h3>
+        </a>
+
+        <p class="author">By ${author}</p>
+
+        <p class="book-genres">${genreText}</p>
+
+        <p class="price">
+            Rs ${price}${stockText}
+        </p>
 
         <button class="remove-btn" data-id="${id}">
-            Remove from Wishlist
+            Remove
         </button>
     `;
 

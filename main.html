@@ -784,6 +784,7 @@
             genre: txt(b, "genre"),
             price: txt(b, "price"),
             qty: txt(b, "quantity"),
+            availability: txt(b, "availability"),
           };
         });
         return books;
@@ -831,11 +832,26 @@
             b.category + " · " + b.genre,
           ),
         );
+        // Determine the book's availability
+        var status = (b.availability || "").toLowerCase();
+
+        var stockText = "";
+
+        if (status === "coming soon") {
+          stockText = " (coming soon)";
+        } else if (
+          status === "out of stock" ||
+          (!status && Number(b.qty) <= 0)
+        ) {
+          stockText = " (out of stock)";
+        }
+
+        // Display price and availability
         c.appendChild(
           el(
             "p",
             "margin:0 0 8px;font-weight:bold",
-            "Rs " + b.price + (Number(b.qty) > 0 ? "" : " (out of stock)"),
+            "Rs " + b.price + stockText,
           ),
         );
         return c;
@@ -862,7 +878,7 @@
               q === "" || norm(b.title + b.author + b.isbn).indexOf(q) !== -1;
             return okGroup && okText;
           });
-          msg.textContent = found.length + " book(s) found";
+          msg.textContent = " Search Results";
           found.forEach(function (b) {
             list.appendChild(resultCard(b));
           });

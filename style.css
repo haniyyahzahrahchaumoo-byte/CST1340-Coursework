@@ -566,6 +566,12 @@ details[open] > summary {
   color: #6b625c;
 }
 
+.book-genres {
+  margin: 4px 0;
+  font-size: 12px;
+  color: #6b625c;
+}
+
 .price {
   margin: 0 0 8px;
   font-weight: bold;
@@ -812,23 +818,129 @@ a.book-card {
     serif;
 }
 
-/* ---------- Footer layout for book catalogue page (three columns) ---------- */
-.footer-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-around;
-  gap: 30px;
-  max-width: 1000px;
-  margin: 0 auto;
+
+/* WISHLIST BUTTONS */
+
+.add-to-wishlist,
+.remove-btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease;
 }
 
-.footer-column {
-  flex: 1 1 220px;
+/* ADD TO WISHLIST */
+
+.add-to-wishlist {
+    margin-top: 15px;
+    background-color: #640049;
+    color: #fffdf7;
+    border: 1px solid #640049;
 }
 
-.footer-bottom {
-  border-top: 1px solid #c2a690;
-  margin-top: 25px;
-  padding-top: 12px;
-  text-align: center;
+.add-to-wishlist:hover:not(:disabled) {
+    background-color: #8a1768;
+    border-color: #8a1768;
+}
+
+/* ALREADY ADDED */
+
+.add-to-wishlist:disabled {
+    background-color: #eadfe8;
+    color: #640049;
+    border-color: #eadfe8;
+    cursor: default;
+}
+
+/* REMOVE FROM WISHLIST */
+
+.remove-btn {
+    margin-top: 12px;
+    background-color: #fffdf7;
+    color: #640049;
+    border: 1px solid #640049;
+}
+
+.remove-btn:hover {
+    background-color: #640049;
+    color: #fffdf7;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.add-to-wishlist:focus-visible,
+.remove-btn:focus-visible {
+    outline: 3px solid #b58aa9;
+    outline-offset: 3px;
+}
+
+/* WISHLIST NOTIFICATION */
+.wishlist-notification {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -40%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    width: min(380px, calc(100% - 40px));
+    padding: 25px;
+
+    background-color: #fffdf7;
+    color: #640049;
+    border: 2px solid #640049;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease,
+                transform 0.3s ease,
+                visibility 0.3s ease;
+
+    z-index: 1000;
+}
+
+.wishlist-notification.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%);
+}
+
+.notification-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+    background-color: #640049;
+    color: #fffdf7;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+#notification-message {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.wishlist-book-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.wishlist-book-link:hover {
+    color: #640049;
 }
