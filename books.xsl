@@ -33,10 +33,10 @@
                      <nav class="navbar">
                         <a href="main.html">Home</a>
                         <a href="main.html#newsletter">Newsletter</a>
-                        <a href="wishlist.html">Wishlist</a>
                         <a href="main.html#visit">Address</a>
                         <a href="main.html#contact">Contact Us</a>
                         <a href="main.html#results" >Our Books</a>
+                        <a href="wishlist.html">Wishlist</a>
                     </nav>
 
 
