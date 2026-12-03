@@ -77,31 +77,47 @@ function findWishlistBooks(xmlDoc) {
 function createBookCard(book) {
     const id = book.getAttribute("id");
     const isbn = book.querySelector("isbn").textContent;
+    const coverURL = `https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg`;
+    const bookDetailsURL = `book.html#isbn-${isbn}`;
     const title = book.querySelector("title").textContent;
-    const author = book.querySelector("author").textContent;
+    const firstName = book.querySelector("author > firstname")?.textContent.trim() || "";
+    const lastName = book.querySelector("author > lastname")?.textContent.trim() || "";
+    const author = `${firstName} ${lastName}`.trim();
+    const genres = Array.from(book.querySelectorAll("genres > genre"))
+    .map(genre => genre.textContent.trim())
+    .filter(genre => genre !== "");
+    const genreText = genres.join(", ");
     const price = book.querySelector("price").textContent;
     const availability = book.querySelector("availability").textContent;
+
+
 
     const card = document.createElement("div");
     card.classList.add("book-card");
 
     card.innerHTML = `
-        <div class="cover">
-            <img
-                src="https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg"
-                alt="Cover of ${title}"
-            >
-        </div>
+        <a href="${bookDetailsURL}" class="wishlist-book-link">
+            <div class="cover">
+                <img src="${coverURL}" alt="Cover of ${title}">
+            </div>
+        </a>
 
-        <h3>${title}</h3>
-        <p class="author">${author}</p>
-        <p class="price">Rs ${price}</p>
-        <p class="availability">${availability}</p>
+        <a href="${bookDetailsURL}" class="wishlist-book-link">
+            <h3>${title}</h3>
+        </a>
+
+        <p>${author}</p>
+        <p class="book-genres">${genreText}</p>
+        <p>Rs ${price}</p>
+
+        ${availability !== "In Stock"
+            ? `<p class="book-availability">${availability}</p>`
+            : ""}
 
         <button class="remove-btn" data-id="${id}">
-            Remove from Wishlist
+            Remove
         </button>
-    `;
+`;
 
     return card;
 }

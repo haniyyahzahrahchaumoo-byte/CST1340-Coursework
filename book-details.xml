@@ -1,0 +1,1404 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bookContents>
+    <!--Pride and Prejudice-->
+    <book isbn="9780553213102">
+
+        <hook>First impressions can be very, very wrong.</hook>
+
+        <synopsis>
+            <p>
+                Elizabeth Bennet is one of five sisters, and their
+                mother is determined to see every one of them married.
+            </p>
+            <p>
+                As misunderstandings and family scandals pile up,
+                both Elizabeth and Mr Darcy must confront their
+                own pride and prejudice.
+            </p>
+        </synopsis>
+
+        <reviews average="4.7" count="53">
+
+            <breakdown>
+                <star value="5" count="41" percentage="77"/>
+                <star value="4" count="9" percentage="17"/>
+                <star value="3" count="2" percentage="4"/>
+                <star value="2" count="1" percentage="2"/>
+                <star value="1" count="0" percentage="0"/>
+            </breakdown>
+
+            <review initials="AD"
+                    name="Amelia D."
+                    date="November 21, 2026"
+                    rating="5">
+                <heading>Funnier than I expected</heading>
+                <comment>
+                    Elizabeth is so sharp. I laughed out loud more than once.
+                </comment>
+            </review>
+
+            <review initials="HB"
+                    name="Hassan B."
+                    date="October 4, 2026"
+                    rating="4">
+                <heading>A classic for a reason</heading>
+                <comment>
+                    The language takes a few chapters to get used to,
+                    then you are hooked.
+                </comment>
+            </review>
+
+            <note>Example reviews for this coursework site.</note>
+
+        </reviews>
+
+        <recommendations heading="More Romance books">
+            <bookRef isbn="9780743477116"/>
+            <bookRef isbn="9781984806734"/>
+            <bookRef isbn="9781534467637"/>
+            <bookRef isbn="9798396490833"/>
+            <bookRef isbn="9780593334836"/>
+            <bookRef isbn="9780593438534"/>
+        </recommendations>
+
+    </book>
+
+    <!--Romeo and Juliet-->
+    <book isbn="9780743477116">
+
+        <hook>Two young lovers from two families at war.</hook>
+
+        <synopsis>
+            <p>
+                In Verona, the Montagues and the Capulets have hated each other for generations.
+                When Romeo, a Montague, meets Juliet, a Capulet, at a masked party,
+                they fall in love at first sight and marry in secret.
+            </p>
+            <p>
+                A street fight, a banishment and a desperate plan follow one after another
+                in Shakespeare's famous tragedy about young love, rushing into things,
+                and the cost of old hatreds.
+            </p>
+        </synopsis>
+
+        <reviews average="4.3" count="38">
+
+            <breakdown>
+                <star value="5" count="22" percentage="58"/>
+                <star value="4" count="10" percentage="26"/>
+                <star value="3" count="4" percentage="11"/>
+                <star value="2" count="1" percentage="3"/>
+                <star value="1" count="1" percentage="3"/>
+            </breakdown>
+
+            <review initials="CP"
+                    name="Chloe P."
+                    date="November 2, 2026"
+                    rating="5">
+                <heading>Great edition for school</heading>
+                <comment>
+                    The notes on each page explain the old words.
+                    It made studying it so much easier.
+                </comment>
+            </review>
+
+            <review initials="VR"
+                    name="Vikash R."
+                    date="September 30, 2026"
+                    rating="4">
+                <heading>Better on a second read</heading>
+                <comment>
+                    I did not enjoy it in class but loved it reading it again on my own.
+                </comment>
+            </review>
+
+            <note>Example reviews for this coursework site.</note>
+
+        </reviews>
+
+        <recommendations heading="More Romance books">
+            <bookRef isbn="9780553213102"/>
+            <bookRef isbn="9781984806734"/>
+            <bookRef isbn="9781534467637"/>
+            <bookRef isbn="9798396490833"/>
+            <bookRef isbn="9780593334836"/>
+            <bookRef isbn="9780593438534"/>
+        </recommendations>
+
+    </book>
+
+    <!--Beach Read-->
+    <book isbn="9781984806734">
+
+        <hook>
+            Two writers, one summer, and an unexpected chance at love.
+        </hook>
+
+        <synopsis>
+            <p>
+                January Andrews is a romance novelist who believes in happy endings,
+                while Augustus Everett writes literary fiction and prefers stories
+                that explore life's darker realities. Both are struggling with
+                writer's block and find themselves spending the summer in neighbouring
+                beach houses.
+            </p>
+
+            <p>
+                When they discover that they are both struggling to finish their
+                next novels, they make an unusual deal: each will attempt to write
+                in the other's genre. As they challenge one another creatively,
+                their writing exercises lead them into unexpected adventures and
+                gradually bring them closer together.
+            </p>
+        </synopsis>
+
+        <reviews average="4.2" count="3">
+
+            <breakdown>
+                <star value="5" percentage="60" count="2"/>
+                <star value="4" percentage="30" count="1"/>
+                <star value="3" percentage="10" count="0"/>
+                <star value="2" percentage="0" count="0"/>
+                <star value="1" percentage="0" count="0"/>
+            </breakdown>
+
+            <review initials="AM" name="A. Martin" date="12 June 2025" rating="5">
+                <heading>A charming summer read</heading>
+                <comment>
+                    I loved the chemistry between the characters and the contrast
+                    between their personalities. A fun and heartwarming story.
+                </comment>
+            </review>
+
+            <review initials="SL" name="S. Lee" date="3 July 2025" rating="4">
+                <heading>More than just a romance</heading>
+                <comment>
+                    The writing challenge made the story interesting, and I enjoyed
+                    the conversations about creativity and relationships.
+                </comment>
+            </review>
+
+            <review initials="RK" name="R. Khan" date="18 August 2025" rating="4">
+                <heading>An enjoyable read</heading>
+                <comment>
+                    A lovely story with engaging characters and plenty of humour.
+                </comment>
+            </review>
+
+            <note>
+                Sample reviews for demonstration purposes.
+            </note>
+
+        </reviews>
+
+        <recommendations heading="You might also enjoy">
+            <bookRef isbn="9780553213102"/>
+            <bookRef isbn="9780743477116"/>
+            <bookRef isbn="9781534467637"/>
+            <bookRef isbn="9798396490833"/>
+            <bookRef isbn="9780593334836"/>
+            <bookRef isbn="9780593438534"/>
+        </recommendations>
+
+    </book>
+
+
+    <!--Better than the movies-->
+    <book isbn="9781534467637">
+
+        <hook>A hopeless romantic, a childhood crush, and the annoying boy next door.</hook>
+
+        <synopsis>
+            <p>
+                Liz Buxbaum loves romantic comedies and wants a movie-perfect love story of her own.
+                When her childhood crush Michael moves back to town, she has one last chance
+                to win him over before graduation.
+            </p>
+            <p>
+                To get close to him she asks for help from Wes Bennett, the neighbour who has
+                annoyed her for years. As they set up meet-cutes and grand gestures, Liz starts
+                to wonder whether the romance she wanted was next door the whole time.
+            </p>
+        </synopsis>
+
+        <reviews average="4.6" count="42">
+
+            <breakdown>
+                <star value="5" count="30" percentage="71"/>
+                <star value="4" count="9" percentage="21"/>
+                <star value="3" count="3" percentage="7"/>
+                <star value="2" count="0" percentage="0"/>
+                <star value="1" count="0" percentage="0"/>
+            </breakdown>
+
+            <review initials="ZK"
+                    name="Zara K."
+                    date="November 12, 2026"
+                    rating="5">
+                <heading>Pure comfort read</heading>
+                <comment>Every chapter felt like a romcom. Wes is the best.</comment>
+            </review>
+
+            <review initials="MT"
+                    name="Mitchell T."
+                    date="October 18, 2026"
+                    rating="4">
+                <heading>Cute and quick</heading>
+                <comment>Predictable, but in the best way. I finished it in two days.</comment>
+            </review>
+
+            <note>Example reviews for this coursework site.</note>
+
+        </reviews>
+
+        <recommendations heading="More Romance books">
+            <bookRef isbn="9780553213102"/>
+            <bookRef isbn="9780743477116"/>
+            <bookRef isbn="9781984806734"/>
+            <bookRef isbn="9798396490833"/>
+            <bookRef isbn="9780593334836"/>
+            <bookRef isbn="9780593438534"/>
+        </recommendations>
+
+    </book>
+
+    <!--Picking Daisies on a Sunday-->
+    <book isbn="9798396490833">
+
+        <hook>Childhood best friends, a second chance at love, and a fake relationship that feels all too real.</hook>
+
+        <synopsis>
+            <p>
+                Daniella Daisy Maria has always dreamed of finding the kind of love she sees in romantic comedies. But falling for her childhood best friend, Levi, was never part of the plan. When he does not return her feelings, Daisy walks away, determined to protect her heart.
+            </p>
+            <p>
+                Four years later, they unexpectedly meet again in New York. When Levi asks Daisy to pretend to be his girlfriend at his sister's wedding, she agrees, hoping they can rebuild their friendship. But as staged romantic moments bring old feelings back to the surface, Daisy must decide whether she is willing to risk getting her heart broken again.
+            </p>
+        </synopsis>
+
+        <reviews average="4.6" count="26">
+
+            <breakdown>
+                <star value="5" count="18" percentage="69"/>
+                <star value="4" count="6" percentage="23"/>
+                <star value="3" count="2" percentage="8"/>
+                <star value="2" count="0" percentage="0"/>
+                <star value="1" count="0" percentage="0"/>
+            </breakdown>
+
+            <review initials="AL"
+                    name="Aisha L."
+                    date="October 12, 2026"
+                    rating="5">
+                <heading>A perfect Sunday read</heading>
+                <comment>
+                    Gentle and warm. I read it in one afternoon with a cup of tea.
+                </comment>
+            </review>
+
+            <review initials="RK"
+                    name="Ravi K."
+                    date="September 28, 2026"
+                    rating="4">
+                <heading>Lovely, if a little slow</heading>
+                <comment>
+                    The middle drags a bit, but the ending made it worth it.
+                </comment>
+            </review>
+
+            <note>Example reviews for this coursework site.</note>
+
+        </reviews>
+
+        <recommendations heading="More Romance books">
+            <bookRef isbn="9780553213102"/>
+            <bookRef isbn="9780743477116"/>
+            <bookRef isbn="9781984806734"/>
+            <bookRef isbn="9781534467637"/>
+            <bookRef isbn="9780593334836"/>
+            <bookRef isbn="9780593438534"/>
+        </recommendations>
+
+    </book>
+
+    <!--The Housemaid's Secret-->
+    <book isbn="9780349132617">
+
+        <hook>A new job in a Manhattan penthouse, and a locked guest room nobody talks about.</hook>
+
+        <synopsis>
+            <p>
+                Millie is trying to keep her past behind her, so a cleaning job with the wealthy
+                Garrick family looks like a lucky break. The only rule is to leave Mrs Garrick alone.
+                Her husband says she is unwell and must not be disturbed in the guest room.
+            </p>
+            <p>
+                But Millie hears crying behind the door, and the small things she notices around
+                the apartment do not add up. The more she learns, the more she is pulled into a
+                secret that could put her own life at risk. This is the second book in the Housemaid series.
+            </p>
+        </synopsis>
+
+        <reviews average="4.5" count="45">
+
+            <breakdown>
+                <star value="5" count="30" percentage="67"/>
+                <star value="4" count="10" percentage="22"/>
+                <star value="3" count="3" percentage="7"/>
+                <star value="2" count="1" percentage="2"/>
+                <star value="1" count="1" percentage="2"/>
+            </breakdown>
+
+            <review initials="NP"
+                    name="Nadia P."
+                    date="November 3, 2026"
+                    rating="5">
+                <heading>Could not put it down</heading>
+                <comment>Short chapters, big twists. I stayed up far too late finishing it.</comment>
+            </review>
+
+            <review initials="JM"
+                    name="Jason M."
+                    date="October 19, 2026"
+                    rating="4">
+                <heading>Read the first book before this one</heading>
+                <comment>
+                    Fun on its own, but it is much better if you already know Millie's story.
+                </comment>
+            </review>
+
+            <note>Example reviews for this coursework site.</note>
+
+        </reviews>
+
+        <recommendations heading="More Mystery books">
+            <bookRef isbn="9781538742570"/>
+            <bookRef isbn="9780593374238"/>
+            <bookRef isbn="9780743477154"/>
+            <bookRef isbn="9780007119318"/>
+            <bookRef isbn="9781420925531"/>
+            <bookRef isbn="9781984896391"/>
+        </recommendations>
+
+    </book>
+
+    <!--The Reappearance of Rachel Price-->
+
+    <book isbn="9780593374238">
+        <hook>Sixteen years after she vanished, Rachel Price comes home.</hook>
+
+        <synopsis>
+            <paragraph>
+                Bel Price was two years old when her mother Rachel disappeared, leaving her alone
+                in a car. Sixteen years later, while Bel's family is filming a documentary about
+                the case, Rachel suddenly walks back into their lives.
+            </paragraph>
+            <paragraph>
+                Rachel says she was held captive the whole time, but Bel does not believe her story.
+                As she starts digging, she uncovers secrets that could change everything she knows
+                about her family.
+            </paragraph>
+        </synopsis>
+
+        <reviews>
+            <averageRating>4.5</averageRating>
+            <reviewCount>31</reviewCount>
+
+            <ratingBreakdown>
+                <rating stars="5" percentage="65">20</rating>
+                <rating stars="4" percentage="26">8</rating>
+                <rating stars="3" percentage="6">2</rating>
+                <rating stars="2" percentage="3">1</rating>
+                <rating stars="1" percentage="0">0</rating>
+            </ratingBreakdown>
+
+            <review>
+                <initials>LM</initials>
+                <name>Leila M.</name>
+                <date>November 17, 2026</date>
+                <rating>5</rating>
+                <heading>Holly Jackson does it again</heading>
+                <comment>So many twists. The documentary format is really clever.</comment>
+            </review>
+
+            <review>
+                <initials>SW</initials>
+                <name>Sam W.</name>
+                <date>October 27, 2026</date>
+                <rating>4</rating>
+                <heading>Gripping</heading>
+                <comment>Bel is prickly, but you end up rooting for her.</comment>
+            </review>
+        </reviews>
+
+        <recommendations heading="More Mystery books">
+            <bookRef>9781538742570</bookRef>
+            <bookRef>9780743477154</bookRef>
+            <bookRef>9780007119318</bookRef>
+            <bookRef>9781420925531</bookRef>
+            <bookRef>9781984896391</bookRef>
+            <bookRef>9780349132617</bookRef>
+        </recommendations>
+    </book>
+
+
+    <!--Postmortem-->
+    <book isbn="9780593374238">
+
+        <hook>Sixteen years after she vanished, Rachel Price comes home.</hook>
+
+        <synopsis>
+            <p>
+                Bel Price was two years old when her mother Rachel disappeared, leaving her alone
+                in a car. Sixteen years later, while Bel's family is filming a documentary about
+                the case, Rachel suddenly walks back into their lives.
+            </p>
+            <p>
+                Rachel says she was held captive the whole time, but Bel does not believe her story.
+                As she starts digging, she uncovers secrets that could change everything she knows
+                about her family.
+            </p>
+        </synopsis>
+
+        <reviews average="4.5" count="31">
+
+            <breakdown>
+                <star value="5" count="20" percentage="65"/>
+                <star value="4" count="8" percentage="26"/>
+                <star value="3" count="2" percentage="6"/>
+                <star value="2" count="1" percentage="3"/>
+                <star value="1" count="0" percentage="0"/>
+            </breakdown>
+
+            <review initials="LM"
+                    name="Leila M."
+                    date="November 17, 2026"
+                    rating="5">
+                <heading>Holly Jackson does it again</heading>
+                <comment>So many twists. The documentary format is really clever.</comment>
+            </review>
+
+            <review initials="SW"
+                    name="Sam W."
+                    date="October 27, 2026"
+                    rating="4">
+                <heading>Gripping</heading>
+                <comment>Bel is prickly, but you end up rooting for her.</comment>
+            </review>
+
+            <note>Example reviews for this coursework site.</note>
+
+        </reviews>
+
+        <recommendations heading="More Mystery books">
+            <bookRef isbn="9781538742570"/>
+            <bookRef isbn="9780743477154"/>
+            <bookRef isbn="9780007119318"/>
+            <bookRef isbn="9781420925531"/>
+            <bookRef isbn="9781984896391"/>
+            <bookRef isbn="9780349132617"/>
+        </recommendations>
+
+    </book>
+    
+    <!--Murder on the Orient Express-->
+    <book isbn="9780007119318">
+
+        <hook>A train stuck in the snow, a murdered passenger, and twelve suspects.</hook>
+
+        <synopsis>
+            <p>
+                Detective Hercule Poirot is travelling across Europe on the Orient Express
+                when a snowdrift stops the train in the middle of the night. By morning,
+                an American passenger has been found stabbed in his locked compartment.
+            </p>
+            <p>
+                Every passenger seems to have an alibi, and every clue seems to point in
+                a different direction. Poirot must work out who the killer is before the
+                line is cleared and the train moves on.
+            </p>
+        </synopsis>
+
+        <reviews average="4.7" count="46">
+
+            <breakdown>
+                <star value="5" count="36" percentage="78"/>
+                <star value="4" count="8" percentage="17"/>
+                <star value="3" count="2" percentage="4"/>
+                <star value="2" count="0" percentage="0"/>
+                <star value="1" count="0" percentage="0"/>
+            </breakdown>
+
+            <review initials="GN"
+                    name="Grace N."
+                    date="November 6, 2026"
+                    rating="5">
+                <heading>The ending is genius</heading>
+                <comment>I had heard about it but still could not believe it.</comment>
+            </review>
+
+            <review initials="AP"
+                    name="Arjun P."
+                    date="October 1, 2026"
+                    rating="5">
+                <heading>Perfect first Christie</heading>
+                <comment>Short, clever and very easy to read.</comment>
+            </review>
+
+            <note>Example reviews for this coursework site.</note>
+
+        </reviews>
+
+        <recommendations heading="More Mystery books">
+            <bookRef isbn="9781538742570"/>
+            <bookRef isbn="9780593374238"/>
+            <bookRef isbn="9780743477154"/>
+            <bookRef isbn="9781420925531"/>
+            <bookRef isbn="9781984896391"/>
+            <bookRef isbn="9780349132617"/>
+        </recommendations>
+
+    </book>
+
+    <!--A Study in Scarlet-->
+    <book isbn="9781420925531">
+
+        <hook>The first meeting of Sherlock Holmes and Dr Watson.</hook>
+
+        <synopsis>
+            <p>
+                Dr John Watson has just come back from the war and needs somewhere cheap
+                to live. A friend introduces him to Sherlock Holmes, an odd and brilliant
+                young man, and the two share rooms at 221B Baker Street.
+            </p>
+            <p>
+                Soon Holmes is called to an empty house where a man lies dead and a single
+                word is written on the wall in blood. The trail leads to a story of love
+                and revenge that began far away in America.
+            </p>
+        </synopsis>
+
+        <reviews average="4.5" count="31">
+
+            <breakdown>
+                <star value="5" count="19" percentage="61"/>
+                <star value="4" count="8" percentage="26"/>
+                <star value="3" count="3" percentage="10"/>
+                <star value="2" count="1" percentage="3"/>
+                <star value="1" count="0" percentage="0"/>
+            </breakdown>
+
+            <review initials="OJ"
+                    name="Oliver J."
+                    date="November 14, 2026"
+                    rating="4">
+                <heading>Where it all began</heading>
+                <comment>Fun to see how Holmes and Watson first met.</comment>
+            </review>
+
+            <review initials="SA"
+                    name="Sophie A."
+                    date="September 25, 2026"
+                    rating="4">
+                <heading>Surprising second half</heading>
+                <comment>
+                    The middle part goes somewhere I did not expect, but it all comes together.
+                </comment>
+            </review>
+
+            <note>Example reviews for this coursework site.</note>
+
+        </reviews>
+
+        <recommendations heading="More Mystery books">
+            <bookRef isbn="9781538742570"/>
+            <bookRef isbn="9780593374238"/>
+            <bookRef isbn="9780743477154"/>
+            <bookRef isbn="9780007119318"/>
+            <bookRef isbn="9781984896391"/>
+            <bookRef isbn="9780349132617"/>
+        </recommendations>
+
+    </book>
+
+    <!-- The Shining -->
+    <book isbn="9780450040184">
+        <hook>A winter alone in an empty hotel with a dark past.</hook>
+
+        <synopsis>
+            <p>Jack Torrance takes a job as the winter caretaker of the Overlook Hotel, high in the Colorado mountains. He moves in with his wife Wendy and their young son Danny, who has a gift called "the shining" that lets him sense things others cannot.</p>
+            <p>As the snow cuts the family off from the world, the hotel's violent history starts to work on Jack's mind, and Danny realises that the Overlook is far from empty.</p>
+        </synopsis>
+
+        <reviews average="4.7" count="52">
+            <breakdown>
+                <star value="5" count="39" percentage="75"/>
+                <star value="4" count="10" percentage="19"/>
+                <star value="3" count="2" percentage="4"/>
+                <star value="2" count="1" percentage="2"/>
+                <star value="1" count="0" percentage="0"/>
+            </breakdown>
+
+            <review initials="ML" name="Marcus L." date="November 28, 2026" rating="5">
+                <heading>Genuinely scary</heading>
+                <comment>I had to stop reading it at night. The hotel feels alive.</comment>
+            </review>
+
+            <review initials="IF" name="Ines F." date="October 15, 2026" rating="5">
+                <heading>Better than the film</heading>
+                <comment>The book goes so much deeper into Jack's mind.</comment>
+            </review>
+
+            <note>Example reviews for this coursework site.</note>
+        </reviews>
+
+        <recommendations heading="More Horror books">
+            <bookRef isbn="9780393970128"/>
+            <bookRef isbn="9780143131847"/>
+            <bookRef isbn="9780143039983"/>
+            <bookRef isbn="9780525620785"/>
+            <bookRef isbn="9781416524304"/>
+        </recommendations>
+    </book>
+
+    <!-- Dracula -->
+    <book isbn="9780393970128">
+        <hook>A journey to Transylvania that should never have been made.</hook>
+
+        <synopsis>
+            <p>Young solicitor Jonathan Harker travels to Transylvania to help Count Dracula buy a house in England. At the Count's castle, he soon realises he is a prisoner and that his host is something far from human.</p>
+            <p>When Dracula arrives in England, Jonathan's fiancée Mina, her friend Lucy and Professor Van Helsing must find a way to stop him. The story is told through diaries, letters and newspaper reports.</p>
+        </synopsis>
+
+        <reviews average="4.5" count="41">
+            <breakdown>
+                <star value="5" count="27" percentage="66"/>
+                <star value="4" count="9" percentage="22"/>
+                <star value="3" count="4" percentage="10"/>
+                <star value="2" count="1" percentage="2"/>
+                <star value="1" count="0" percentage="0"/>
+            </breakdown>
+
+            <review initials="ET" name="Elise T." date="October 30, 2026" rating="5">
+                <heading>Spooky season essential</heading>
+                <comment>The diary format makes it feel very real.</comment>
+            </review>
+
+            <review initials="KA" name="Kofi A." date="September 19, 2026" rating="4">
+                <heading>Slow in places</heading>
+                <comment>The first part in the castle is brilliant. The middle takes its time.</comment>
+            </review>
+
+            <note>Example reviews for this coursework site.</note>
+        </reviews>
+
+        <recommendations heading="More Horror books">
+            <bookRef isbn="9780450040184"/>
+            <bookRef isbn="9780143131847"/>
+            <bookRef isbn="9780143039983"/>
+            <bookRef isbn="9780525620785"/>
+            <bookRef isbn="9781416524304"/>
+        </recommendations>
+    </book>
+
+    <!-- Frankenstein -->
+    <book isbn="9780143131847">
+        <hook>A young scientist creates life, then runs from what he has made.</hook>
+
+        <synopsis>
+            <p>Victor Frankenstein is a brilliant young scientist who becomes obsessed with the secret of life. He builds a creature and brings it to life, but is so horrified by it that he runs away.</p>
+            <p>Abandoned and rejected by everyone it meets, the creature grows lonely and angry and turns to revenge. Written over two hundred years ago, it is a story about ambition, responsibility and what it means to be human.</p>
+        </synopsis>
+
+        <reviews average="4.6" count="40">
+            <breakdown>
+                <star value="5" count="28" percentage="70"/>
+                <star value="4" count="8" percentage="20"/>
+                <star value="3" count="3" percentage="8"/>
+                <star value="2" count="1" percentage="2"/>
+                <star value="1" count="0" percentage="0"/>
+            </breakdown>
+
+            <review initials="NS" name="Nadia S." date="November 9, 2026" rating="5">
+                <heading>Not what I expected</heading>
+                <comment>The creature is so much more sympathetic than in the films.</comment>
+            </review>
+
+            <review initials="TE" name="Thomas E." date="October 3, 2026" rating="4">
+                <heading>Beautifully written</heading>
+                <comment>Some long descriptions, but the ideas are amazing.</comment>
+            </review>
+
+            <note>Example reviews for this coursework site.</note>
+        </reviews>
+
+        <recommendations heading="More Horror books">
+            <bookRef isbn="9780450040184"/>
+            <bookRef isbn="9780393970128"/>
+            <bookRef isbn="9780143039983"/>
+            <bookRef isbn="9780525620785"/>
+            <bookRef isbn="9781416524304"/>
+        </recommendations>
+    </book>
+
+    <!-- The Haunting of Hill House -->
+    <book isbn="9780143039983">
+        <hook>Some houses are born bad.</hook>
+
+        <synopsis>
+            <p>Dr Montague wants scientific proof of the supernatural, so he rents Hill House, a mansion with a dark reputation, and invites guests to stay with him. Among them is Eleanor Vance, a lonely young woman looking for somewhere she belongs.</p>
+            <p>Joined by the lively Theodora and Luke, the heir to the house, they settle in for the summer. But the house seems to take a special interest in Eleanor, and she begins to feel it wants her to stay.</p>
+        </synopsis>
+
+        <reviews average="4.5" count="33">
+            <breakdown>
+                <star value="5" count="21" percentage="64"/>
+                <star value="4" count="8" percentage="24"/>
+                <star value="3" count="3" percentage="9"/>
+                <star value="2" count="1" percentage="3"/>
+                <star value="1" count="0" percentage="0"/>
+            </breakdown>
+
+            <review initials="PD" name="Priyanka D." date="October 29, 2026" rating="5">
+                <heading>Quietly terrifying</heading>
+                <comment>Nothing jumps out at you. It just gets under your skin.</comment>
+            </review>
+
+            <review initials="LM" name="Luca M." date="September 16, 2026" rating="4">
+                <heading>A classic ghost story</heading>
+                <comment>Short and very atmospheric. Perfect for a rainy evening.</comment>
+            </review>
+
+            <note>Example reviews for this coursework site.</note>
+        </reviews>
+
+        <recommendations heading="More Horror books">
+            <bookRef isbn="9780450040184"/>
+            <bookRef isbn="9780393970128"/>
+            <bookRef isbn="9780143131847"/>
+            <bookRef isbn="9780525620785"/>
+            <bookRef isbn="9781416524304"/>
+        </recommendations>
+    </book>
+
+    <!--Mexican Gothic-->
+    <book isbn="9780525620785">
+        <hook>A glamorous socialite, a crumbling mansion, and a family full of secrets.</hook>
+
+        <synopsis>
+            <p>In 1950s Mexico, Noemí Taboada receives a strange letter from her newly married cousin Catalina, begging for help. Noemí leaves the parties of Mexico City behind and travels to High Place, a decaying house in the countryside owned by Catalina's English in-laws.</p>
+            <p>The family is cold and controlling, the house seems to rot around her, and Noemí begins to have terrible dreams. The longer she stays, the harder it becomes to leave.</p>
+        </synopsis>
+
+        <reviews average="4.5" count="37">
+            <breakdown>
+                <star value="5" count="24" percentage="65"/>
+                <star value="4" count="9" percentage="24"/>
+                <star value="3" count="3" percentage="8"/>
+                <star value="2" count="1" percentage="3"/>
+                <star value="1" count="0" percentage="0"/>
+            </breakdown>
+
+            <review initials="IR" name="Isabella R." date="November 19, 2026" rating="5">
+                <heading>So creepy and beautiful</heading>
+                <comment>Noemí is a fantastic heroine. The ending is wild.</comment>
+            </review>
+
+            <review initials="AK" name="Ahmed K." date="October 11, 2026" rating="4">
+                <heading>Slow start, big payoff</heading>
+                <comment>Stick with the first hundred pages. It is worth it.</comment>
+            </review>
+
+            <note>Example reviews for this coursework site.</note>
+        </reviews>
+
+        <recommendations heading="More Horror books">
+            <bookRef isbn="9780450040184"/>
+            <bookRef isbn="9780393970128"/>
+            <bookRef isbn="9780143131847"/>
+            <bookRef isbn="9780143039983"/>
+            <bookRef isbn="9781416524304"/>
+        </recommendations>
+    </book>
+
+    <!--The Nightingale-->
+    <book isbn="9780312577223">
+        <hook>Two sisters in occupied France, each finding her own way to resist.</hook>
+
+        <synopsis>
+            <p>When the Second World War reaches France, sisters Vianne and Isabelle react in very different ways. Vianne stays in her village to protect her daughter while her husband is away at the front, even when a German officer is ordered to live in her home.</p>
+            <p>Isabelle, younger and rebellious, joins the Resistance and risks everything to help others escape. The novel follows both women through years of fear, loss and courage, and asks what ordinary people will do to survive and to protect the people they love.</p>
+        </synopsis>
+
+        <reviews average="4.8" count="48">
+            <breakdown>
+                <star value="5" count="40" percentage="83"/>
+                <star value="4" count="7" percentage="15"/>
+                <star value="3" count="1" percentage="2"/>
+                <star value="2" count="0" percentage="0"/>
+                <star value="1" count="0" percentage="0"/>
+            </breakdown>
+
+            <note>Example reviews for this coursework site.</note>
+
+            <review initials="ML" name="Marie L." date="November 15, 2026" rating="5">
+                <heading>Keep tissues nearby</heading>
+                <comment>Beautiful and heartbreaking. The two sisters will stay with me for a long time.</comment>
+            </review>
+
+            <review initials="KA" name="Kevin A." date="October 30, 2026" rating="5">
+                <heading>Our book club's favourite this year</heading>
+                <comment>Everyone had a different sister they related to. Great for discussion.</comment>
+            </review>
+        </reviews>
+
+        <recommendations heading="More Historical books">
+            <bookRef isbn="9780330107372"/>
+            <bookRef isbn="9780743226721"/>
+            <bookRef isbn="9780679721031"/>
+            <bookRef isbn="9780060935467"/>
+        </recommendations>
+    </book>
+
+    <!--The Diary of a Young Girl-->
+    <book isbn="9780330107372">
+        <hook>The diary of a Jewish girl hiding from the Nazis in Amsterdam.</hook>
+
+        <synopsis>
+            <p>For her thirteenth birthday, Anne Frank is given a diary. Soon after, her family goes into hiding in a secret annex above her father's office in Amsterdam to escape the Nazis, sharing the small space with four other people for two years.</p>
+            <p>In her diary Anne writes honestly about fear, boredom, arguments, growing up and her hopes for the future. Funny, thoughtful and deeply moving, it is one of the most important books about the Second World War.</p>
+        </synopsis>
+
+        <reviews average="4.8" count="51">
+            <breakdown>
+                <star value="5" count="44" percentage="86"/>
+                <star value="4" count="6" percentage="12"/>
+                <star value="3" count="1" percentage="2"/>
+                <star value="2" count="0" percentage="0"/>
+                <star value="1" count="0" percentage="0"/>
+            </breakdown>
+
+            <note>Example reviews for this coursework site.</note>
+
+            <review initials="RG" name="Rachel G." date="November 4, 2026" rating="5">
+                <heading>Everyone should read this</heading>
+                <comment>Anne feels like a real teenager talking to you. Heartbreaking.</comment>
+            </review>
+
+            <review initials="YL" name="Yan L." date="September 27, 2026" rating="5">
+                <heading>Powerful</heading>
+                <comment>I read it at school and again now. It hits even harder as an adult.</comment>
+            </review>
+        </reviews>
+
+        <recommendations heading="More Historical books">
+            <bookRef isbn="9780312577223"/>
+            <bookRef isbn="9780743226721"/>
+            <bookRef isbn="9780679721031"/>
+            <bookRef isbn="9780060935467"/>
+        </recommendations>
+    </book>
+    <book isbn="9780743226721">
+        <hook>The year that decided the fate of a new nation.</hook>
+
+        <synopsis>
+            <p>Historian David McCullough tells the story of 1776, the year the American colonies declared independence from Britain. He follows George Washington and his inexperienced army, as well as the British side under General William Howe.</p>
+            <p>From the siege of Boston to defeat in New York and the surprise crossing of the Delaware, the book shows how close the war came to being lost in its very first year.</p>
+        </synopsis>
+
+        <reviews average="4.6" count="25">
+            <breakdown>
+                <star value="5" count="16" percentage="64"/>
+                <star value="4" count="7" percentage="28"/>
+                <star value="3" count="2" percentage="8"/>
+                <star value="2" count="0" percentage="0"/>
+                <star value="1" count="0" percentage="0"/>
+            </breakdown>
+
+            <note>Example reviews for this coursework site.</note>
+
+            <review initials="RC" name="Robert C." date="October 24, 2026" rating="5">
+                <heading>Reads like a novel</heading>
+                <comment>History has never been this easy to follow.</comment>
+            </review>
+
+            <review initials="AV" name="Anika V." date="September 12, 2026" rating="4">
+                <heading>Very detailed</heading>
+                <comment>A lot of names to keep track of, but well worth it.</comment>
+            </review>
+        </reviews>
+
+        <recommendations heading="More Historical books">
+            <bookRef isbn="9780312577223"/>
+            <bookRef isbn="9780330107372"/>
+            <bookRef isbn="9780679721031"/>
+            <bookRef isbn="9780060935467"/>
+        </recommendations>
+    </book>
+    <book isbn="9780679721031">
+        <hook>Six people, one morning, and the bomb that changed the world.</hook>
+
+        <synopsis>
+            <p>On 6 August 1945, an atomic bomb was dropped on the Japanese city of Hiroshima. John Hersey tells the story of that day through the eyes of six survivors, including a doctor, a priest, a factory worker and a young mother.</p>
+            <p>First published in 1946, it was one of the first accounts to show the human cost of the bomb. This edition includes a later chapter that returns to the survivors forty years on.</p>
+        </synopsis>
+
+        <reviews average="4.7" count="26">
+            <breakdown>
+                <star value="5" count="20" percentage="77"/>
+                <star value="4" count="5" percentage="19"/>
+                <star value="3" count="1" percentage="4"/>
+                <star value="2" count="0" percentage="0"/>
+                <star value="1" count="0" percentage="0"/>
+            </breakdown>
+
+            <note>Example reviews for this coursework site.</note>
+
+            <review initials="KT" name="Kenji T." date="November 11, 2026" rating="5">
+                <heading>Short but unforgettable</heading>
+                <comment>Simple writing that makes it even more powerful.</comment>
+            </review>
+
+            <review initials="LB" name="Laura B." date="October 5, 2026" rating="5">
+                <heading>Important reading</heading>
+                <comment>I could not stop thinking about it for days.</comment>
+            </review>
+        </reviews>
+
+        <recommendations heading="More Historical books">
+            <bookRef isbn="9780312577223"/>
+            <bookRef isbn="9780330107372"/>
+            <bookRef isbn="9780743226721"/>
+            <bookRef isbn="9780060935467"/>
+        </recommendations>
+    </book>
+    <book isbn="9780060935467">
+        <hook>A small town, a trial, and a father who stands up for what is right.</hook>
+
+        <synopsis>
+            <p>Scout Finch is growing up in the small town of Maycomb, Alabama, in the 1930s, with her brother Jem and their father Atticus, a lawyer. The children spend their summers playing and wondering about their mysterious neighbour, Boo Radley.</p>
+            <p>When Atticus agrees to defend Tom Robinson, a Black man falsely accused of a crime, the town turns against the family. Seen through Scout's eyes, it is a story about injustice, courage and growing up.</p>
+        </synopsis>
+
+        <reviews average="4.8" count="56">
+            <breakdown>
+                <star value="5" count="46" percentage="82"/>
+                <star value="4" count="8" percentage="14"/>
+                <star value="3" count="2" percentage="4"/>
+                <star value="2" count="0" percentage="0"/>
+                <star value="1" count="0" percentage="0"/>
+            </breakdown>
+
+            <note>Example reviews for this coursework site.</note>
+
+            <review initials="MF" name="Megan F." date="November 23, 2026" rating="5">
+                <heading>Atticus is a hero</heading>
+                <comment>I understand why this book is on every school list.</comment>
+            </review>
+
+            <review initials="SJ" name="Sunil J." date="October 13, 2026" rating="5">
+                <heading>Funny and serious at once</heading>
+                <comment>Scout's voice is brilliant. The trial chapters are gripping.</comment>
+            </review>
+        </reviews>
+
+        <recommendations heading="More Historical books">
+            <bookRef isbn="9780312577223"/>
+            <bookRef isbn="9780330107372"/>
+            <bookRef isbn="9780743226721"/>
+            <bookRef isbn="9780679721031"/>
+        </recommendations>
+    </book>
+    <book isbn="9780735211292">
+        <hook>Tiny changes, repeated every day, add up to remarkable results.</hook>
+
+        <synopsis>
+            <p>James Clear argues that big goals are reached through small habits. Getting just one percent better each day may not feel like much, but over months and years those small gains grow into a huge difference.</p>
+            <p>The book gives four simple rules for building good habits: make them obvious, attractive, easy and satisfying. Turn the rules around and they help you break bad habits too. Clear also explains why focusing on the kind of person you want to become works better than focusing only on results.</p>
+        </synopsis>
+
+        <reviews average="4.7" count="66">
+            <breakdown>
+                <star value="5" count="50" percentage="76"/>
+                <star value="4" count="12" percentage="18"/>
+                <star value="3" count="3" percentage="5"/>
+                <star value="2" count="1" percentage="2"/>
+                <star value="1" count="0" percentage="0"/>
+            </breakdown>
+
+            <note>Example reviews for this coursework site.</note>
+
+            <review initials="YH" name="Yusuf H." date="November 20, 2026" rating="5">
+                <heading>Actually practical</heading>
+                <comment>Every chapter ends with something you can try straight away.</comment>
+            </review>
+
+            <review initials="LG" name="Leah G." date="October 7, 2026" rating="5">
+                <heading>Bought a second copy for my brother</heading>
+                <comment>Easy to read and I keep going back to the habit tracker idea.</comment>
+            </review>
+        </reviews>
+
+        <recommendations heading="More Self Help books">
+            <bookRef isbn="9780751532715"/>
+            <bookRef isbn="9781401971373"/>
+            <bookRef isbn="9781471172397"/>
+            <bookRef isbn="9780857197689"/>
+        </recommendations>
+    </book>
+
+    <book isbn="9780751532715">
+        <hook>What the rich teach their kids about money that others do not.</hook>
+
+        <synopsis>
+            <p>Robert Kiyosaki compares the money lessons he learned from two father figures: his own highly educated father, who struggled financially, and his best friend's father, who left school early but became wealthy.</p>
+            <p>Through their stories he explains the difference between assets and liabilities, why he thinks a salary alone is not enough, and why he believes financial education matters as much as school.</p>
+        </synopsis>
+
+        <reviews average="4.2" count="37">
+            <breakdown>
+                <star value="5" count="20" percentage="54"/>
+                <star value="4" count="9" percentage="24"/>
+                <star value="3" count="5" percentage="14"/>
+                <star value="2" count="2" percentage="5"/>
+                <star value="1" count="1" percentage="3"/>
+            </breakdown>
+
+            <note>Example reviews for this coursework site.</note>
+
+            <review initials="JM" name="Jordan M." date="October 20, 2026" rating="4">
+                <heading>Changed how I think about money</heading>
+                <comment>Simple ideas, explained through stories. Good first money book.</comment>
+            </review>
+
+            <review initials="PN" name="Priya N." date="September 8, 2026" rating="3">
+                <heading>Take it with a pinch of salt</heading>
+                <comment>Some good points, but a lot of repetition and few details.</comment>
+            </review>
+        </reviews>
+
+        <recommendations heading="More Self Help books">
+            <bookRef isbn="9780735211292"/>
+            <bookRef isbn="9781401971373"/>
+            <bookRef isbn="9781471172397"/>
+            <bookRef isbn="9780857197689"/>
+        </recommendations>
+    </book>
+
+    <book isbn="9781401971373">
+        <hook>Two simple words for letting go of what other people think and do.</hook>
+
+        <synopsis>
+            <p>Much of our stress comes from trying to control things we cannot control: other people's opinions, choices and moods. Mel Robbins' idea is simple. Let them. Let people think, feel and act the way they want, and stop spending your energy trying to change them.</p>
+            <p>The second half of the idea is "Let me": take that energy back and use it on your own goals, habits and relationships. The book uses real stories and research to show how the idea works with friends, family, work and dating.</p>
+        </synopsis>
+
+        <reviews average="4.5" count="35">
+            <breakdown>
+                <star value="5" count="22" percentage="63"/>
+                <star value="4" count="9" percentage="26"/>
+                <star value="3" count="3" percentage="9"/>
+                <star value="2" count="1" percentage="3"/>
+                <star value="1" count="0" percentage="0"/>
+            </breakdown>
+
+            <note>Example reviews for this coursework site.</note>
+
+            <review initials="SB" name="Sarah B." date="November 10, 2026" rating="5">
+                <heading>Changed how I deal with people</heading>
+                <comment>Simple idea, but I catch myself using it every single day now.</comment>
+            </review>
+
+            <review initials="DT" name="Dev T." date="October 2, 2026" rating="3">
+                <heading>Good, but repetitive</heading>
+                <comment>The main idea is great. The book could have been half as long.</comment>
+            </review>
+        </reviews>
+
+        <recommendations heading="More Self Help books">
+            <bookRef isbn="9780735211292"/>
+            <bookRef isbn="9780751532715"/>
+            <bookRef isbn="9781471172397"/>
+            <bookRef isbn="9780857197689"/>
+        </recommendations>
+    </book>
+
+    <book isbn="9781471172397">
+        <hook>The idea that your thoughts can shape your life.</hook>
+
+        <synopsis>
+            <p>Rhonda Byrne's book is built around the "law of attraction": the idea that what you think about and feel most strongly is what you draw into your life. It encourages readers to focus on positive thoughts, gratitude and picturing the life they want.</p>
+            <p>The book has millions of fans who say it changed their outlook. Critics argue that its main claims are not supported by science. Either way, it remains one of the most talked-about self-help books.</p>
+        </synopsis>
+
+        <reviews average="3.9" count="35">
+            <breakdown>
+                <star value="5" count="15" percentage="43"/>
+                <star value="4" count="9" percentage="26"/>
+                <star value="3" count="6" percentage="17"/>
+                <star value="2" count="3" percentage="9"/>
+                <star value="1" count="2" percentage="6"/>
+            </breakdown>
+
+            <note>Example reviews for this coursework site.</note>
+
+            <review initials="MK" name="Melissa K." date="October 26, 2026" rating="5">
+                <heading>Made me more positive</heading>
+                <comment>I started a gratitude journal because of this book.</comment>
+            </review>
+
+            <review initials="IS" name="Ibrahim S." date="September 14, 2026" rating="3">
+                <heading>Not for me</heading>
+                <comment>Nice message, but I prefer books with more practical advice.</comment>
+            </review>
+        </reviews>
+
+        <recommendations heading="More Self Help books">
+            <bookRef isbn="9780735211292"/>
+            <bookRef isbn="9780751532715"/>
+            <bookRef isbn="9781401971373"/>
+            <bookRef isbn="9780857197689"/>
+        </recommendations>
+    </book>
+
+    <book isbn="9780857197689">
+        <hook>Doing well with money is less about what you know and more about how you behave.</hook>
+
+        <synopsis>
+            <p>Morgan Housel shows that money decisions are rarely made on a spreadsheet. They are shaped by our upbringing, our fears, our pride and the times we grew up in. That is why clever people can make poor money choices and ordinary people can build real wealth.</p>
+            <p>In a series of short, story-led chapters, he looks at ideas like the power of compounding, knowing when you have enough, and leaving room for error. No maths or finance background is needed.</p>
+        </synopsis>
+
+        <reviews average="4.7" count="44">
+            <breakdown>
+                <star value="5" count="34" percentage="77"/>
+                <star value="4" count="8" percentage="18"/>
+                <star value="3" count="2" percentage="5"/>
+                <star value="2" count="0" percentage="0"/>
+                <star value="1" count="0" percentage="0"/>
+            </breakdown>
+
+            <note>Example reviews for this coursework site.</note>
+
+            <review initials="PS" name="Priya S." date="November 18, 2026" rating="5">
+                <heading>The money book for non-money people</heading>
+                <comment>No jargon, just good stories. Every student should read this.</comment>
+            </review>
+
+            <review initials="OM" name="Omar M." date="September 14, 2026" rating="4">
+                <heading>Short chapters, big ideas</heading>
+                <comment>Perfect for reading a chapter on the bus each morning.</comment>
+            </review>
+        </reviews>
+
+        <recommendations heading="More Self Help books">
+            <bookRef isbn="9780735211292"/>
+            <bookRef isbn="9780751532715"/>
+            <bookRef isbn="9781401971373"/>
+            <bookRef isbn="9781471172397"/>
+        </recommendations>
+    </book>
+
+    <book isbn="9780593334836">
+        <hook>A city book agent, a small town, and the editor she cannot stand.</hook>
+
+        <synopsis>
+            <p>Nora Stephens is a sharp, hard-working literary agent in New York who loves her job and her sister Libby above everything. When Libby begs her to spend a month in the small town of Sunshine Falls, Nora reluctantly agrees.</p>
+            <p>Instead of the relaxing holiday Libby planned, Nora keeps running into Charlie Lastra, a grumpy book editor from the city she has clashed with before. The more time they spend together, the harder it is to keep pretending they do not get each other.</p>
+        </synopsis>
+
+        <reviews average="4.6" count="39">
+            <breakdown>
+                <star value="5" count="28" percentage="72"/>
+                <star value="4" count="8" percentage="21"/>
+                <star value="3" count="2" percentage="5"/>
+                <star value="2" count="1" percentage="3"/>
+                <star value="1" count="0" percentage="0"/>
+            </breakdown>
+
+            <note>Example reviews for this coursework site.</note>
+
+            <review initials="HW" name="Hannah W." date="November 26, 2026" rating="5">
+                <heading>My favourite Emily Henry</heading>
+                <comment>Nora and Charlie's conversations are so funny.</comment>
+            </review>
+
+            <review initials="AJ" name="Amira J." date="October 16, 2026" rating="5">
+                <heading>Also a sister story</heading>
+                <comment>The relationship between Nora and Libby made me cry.</comment>
+            </review>
+        </reviews>
+
+        <recommendations heading="More Romance books">
+            <bookRef isbn="9780553213102"/>
+            <bookRef isbn="9780743477116"/>
+            <bookRef isbn="9781984806734"/>
+            <bookRef isbn="9781534467637"/>
+            <bookRef isbn="9798396490833"/>
+            <bookRef isbn="9780593438534"/>
+        </recommendations>
+    </book>
+
+    <book isbn="9780593438534">
+        <hook>Six summers to fall in love, and one moment to ruin it.</hook>
+
+        <synopsis>
+            <p>Persephone Fraser spends her teenage summers at her family's cottage on a lake, where she becomes best friends with Sam Florek, the boy next door. Over the years, friendship slowly turns into something more.</p>
+            <p>Then one mistake breaks everything apart. Six years later Percy returns to the lake for a funeral and has one week to face Sam and the past she ran away from.</p>
+        </synopsis>
+
+        <reviews average="4.5" count="35">
+            <breakdown>
+                <star value="5" count="22" percentage="63"/>
+                <star value="4" count="9" percentage="26"/>
+                <star value="3" count="3" percentage="9"/>
+                <star value="2" count="1" percentage="3"/>
+                <star value="1" count="0" percentage="0"/>
+            </breakdown>
+
+            <note>Example reviews for this coursework site.</note>
+
+            <review initials="JC" name="Julia C." date="November 1, 2026" rating="5">
+                <heading>Made me want a lake holiday</heading>
+                <comment>Nostalgic and romantic. The summer chapters are lovely.</comment>
+            </review>
+
+            <review initials="NB" name="Nikhil B." date="September 23, 2026" rating="4">
+                <heading>Emotional</heading>
+                <comment>The back and forth between past and present works really well.</comment>
+            </review>
+        </reviews>
+
+        <recommendations heading="More Romance books">
+            <bookRef isbn="9780553213102"/>
+            <bookRef isbn="9780743477116"/>
+            <bookRef isbn="9781984806734"/>
+            <bookRef isbn="9781534467637"/>
+            <bookRef isbn="9798396490833"/>
+            <bookRef isbn="9780593334836"/>
+        </recommendations>
+    </book>
+
+    <book isbn="9781984896391">
+        <hook>A school project. A closed murder case. A girl who will not let it go.</hook>
+
+        <synopsis>
+            <p>Five years ago, schoolgirl Andie Bell was murdered in the quiet town of Little Kilton. Everyone believes her boyfriend, Sal Singh, killed her and then himself. Everyone except Pippa Fitz-Amobi.</p>
+            <p>For her final-year school project, Pip decides to investigate the case. As she interviews people and follows clues, she uncovers secrets that someone in town will do anything to keep hidden.</p>
+        </synopsis>
+
+        <reviews average="4.7" count="50">
+            <breakdown>
+                <star value="5" count="38" percentage="76"/>
+                <star value="4" count="9" percentage="18"/>
+                <star value="3" count="2" percentage="4"/>
+                <star value="2" count="1" percentage="2"/>
+                <star value="1" count="0" percentage="0"/>
+            </breakdown>
+
+            <note>Example reviews for this coursework site.</note>
+
+            <review initials="ET" name="Emily T." date="November 13, 2026" rating="5">
+                <heading>Could not put it down</heading>
+                <comment>The interview transcripts and notes make you feel like you are solving it too.</comment>
+            </review>
+
+            <review initials="RG" name="Rohan G." date="October 8, 2026" rating="5">
+                <heading>Best YA mystery</heading>
+                <comment>Pip is clever and brave. I went straight on to book two.</comment>
+            </review>
+        </reviews>
+
+        <recommendations heading="More Mystery books">
+            <bookRef isbn="9781538742570"/>
+            <bookRef isbn="9780593374238"/>
+            <bookRef isbn="9780743477154"/>
+            <bookRef isbn="9780007119318"/>
+            <bookRef isbn="9781420925531"/>
+            <bookRef isbn="9780349132617"/>
+        </recommendations>
+    </book>
+
+    <book isbn="9781538742570">
+        <hook>Her new room is in the attic, and the door locks from the outside.</hook>
+
+        <synopsis>
+            <p>Millie has just been released from prison and has nowhere to go, so a live-in cleaning job with the wealthy Winchester family feels like a fresh start. Her tiny room is in the attic, and the door only locks from the outside.</p>
+            <p>Nina Winchester is moody and cruel, and her husband Andrew seems kind and charming. But nothing in the house is what it seems, and its secrets turn out to be far more dangerous than Millie's own. This is the first book in the Housemaid series.</p>
+        </synopsis>
+
+        <reviews average="4.6" count="65">
+            <breakdown>
+                <star value="5" count="48" percentage="74"/>
+                <star value="4" count="12" percentage="18"/>
+                <star value="3" count="3" percentage="5"/>
+                <star value="2" count="1" percentage="2"/>
+                <star value="1" count="1" percentage="2"/>
+            </breakdown>
+
+            <note>Example reviews for this coursework site.</note>
+
+            <review initials="FZ" name="Fatima Z." date="November 25, 2026" rating="5">
+                <heading>That twist!</heading>
+                <comment>I did not see it coming at all. Read it in one night.</comment>
+            </review>
+
+            <review initials="DO" name="Daniel O." date="October 9, 2026" rating="4">
+                <heading>Very addictive</heading>
+                <comment>Short chapters make it impossible to stop reading.</comment>
+            </review>
+        </reviews>
+
+        <recommendations heading="More Mystery books">
+            <bookRef isbn="9780593374238"/>
+            <bookRef isbn="9780743477154"/>
+            <bookRef isbn="9780007119318"/>
+            <bookRef isbn="9781420925531"/>
+            <bookRef isbn="9781984896391"/>
+            <bookRef isbn="9780349132617"/>
+        </recommendations>
+    </book>
+
+    <book isbn="9781416524304">
+        <hook>A shy girl, a cruel prank, and powers nobody knew she had.</hook>
+
+        <synopsis>
+            <p>Carrie White is a shy teenager who is bullied at school and controlled by her strict, religious mother. After a humiliating incident in the school showers, she discovers that she can move things with her mind.</p>
+            <p>When a cruel prank is planned for the night of the school prom, Carrie is pushed too far, with terrifying results. It was the first novel Stephen King ever published.</p>
+        </synopsis>
+
+        <reviews average="4.5" count="38">
+            <breakdown>
+                <star value="5" count="25" percentage="66"/>
+                <star value="4" count="9" percentage="24"/>
+                <star value="3" count="3" percentage="8"/>
+                <star value="2" count="1" percentage="3"/>
+                <star value="1" count="0" percentage="0"/>
+            </breakdown>
+
+            <note>Example reviews for this coursework site.</note>
+
+            <review initials="CB" name="Chantal B." date="November 27, 2026" rating="5">
+                <heading>Short and shocking</heading>
+                <comment>You feel so sorry for Carrie the whole way through.</comment>
+            </review>
+
+            <review initials="MR" name="Matthew R." date="October 21, 2026" rating="4">
+                <heading>A great first novel</heading>
+                <comment>The news reports and interviews between chapters are a clever touch.</comment>
+            </review>
+        </reviews>
+
+        <recommendations heading="More Horror books">
+            <bookRef isbn="9780450040184"/>
+            <bookRef isbn="9780393970128"/>
+            <bookRef isbn="9780143131847"/>
+            <bookRef isbn="9780143039983"/>
+            <bookRef isbn="9780525620785"/>
+        </recommendations>
+    </book>
+
+
+
+
+</bookContents>
