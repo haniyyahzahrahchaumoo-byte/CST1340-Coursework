@@ -839,7 +839,10 @@
 
         if (status === "coming soon") {
           stockText = " (coming soon)";
-        } else if (status === "out of stock" || (!status && Number(b.qty) <= 0)) {
+        } else if (
+          status === "out of stock" ||
+          (!status && Number(b.qty) <= 0)
+        ) {
           stockText = " (out of stock)";
         }
 
@@ -875,7 +878,7 @@
               q === "" || norm(b.title + b.author + b.isbn).indexOf(q) !== -1;
             return okGroup && okText;
           });
-          msg.textContent = found.length + " book(s) found";
+          msg.textContent = " Search Results";
           found.forEach(function (b) {
             list.appendChild(resultCard(b));
           });
