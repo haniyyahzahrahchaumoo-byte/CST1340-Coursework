@@ -7,32 +7,30 @@ const INSTAGRAM_URL =
 let currentOrder = [];
 // Load the books from books.xml
 async function loadBooks() {
-    try {
-        const response = await fetch("books.xml");
+  try {
+    const response = await fetch("books.xml");
 
-        if (!response.ok) {
-            throw new Error("Could not load books.xml");
-        }
-
-        const xmlText = await response.text();
-
-        // Convert the XML text into a document
-        const parser = new DOMParser();
-        const xmlDoc = parser.parseFromString(xmlText, "application/xml");
-
-        // Check whether the XML contains parsing errors
-        if (xmlDoc.querySelector("parsererror")) {
-            throw new Error("There is an error in books.xml");
-        }
-
-        return xmlDoc;
-
-    } catch (error) {
-        console.error("Error loading books:", error);
-        return null;
+    if (!response.ok) {
+      throw new Error("Could not load books.xml");
     }
-}
 
+    const xmlText = await response.text();
+
+    // Convert the XML text into a document
+    const parser = new DOMParser();
+    const xmlDoc = parser.parseFromString(xmlText, "application/xml");
+
+    // Check whether the XML contains parsing errors
+    if (xmlDoc.querySelector("parsererror")) {
+      throw new Error("There is an error in books.xml");
+    }
+
+    return xmlDoc;
+  } catch (error) {
+    console.error("Error loading books:", error);
+    return null;
+  }
+}
 
 function updateWishlistDisplay(bookCount) {
 
@@ -85,33 +83,31 @@ function updateWishlistDisplay(bookCount) {
 
 }
 
-
 function getWishlist() {
-    const savedWishlist = localStorage.getItem("wishlist");
+  const savedWishlist = localStorage.getItem("wishlist");
 
-    if (savedWishlist === null) {
-        return [];
-    }
+  if (savedWishlist === null) {
+    return [];
+  }
 
-    return JSON.parse(savedWishlist);
+  return JSON.parse(savedWishlist);
 }
 
-
 function findWishlistBooks(xmlDoc) {
-    const wishlistIDs = getWishlist();
-    const allBooks = xmlDoc.querySelectorAll("book");
+  const wishlistIDs = getWishlist();
+  const allBooks = xmlDoc.querySelectorAll("book");
 
-    const wishlistBooks = [];
+  const wishlistBooks = [];
 
-    allBooks.forEach(book => {
-        const bookID = book.getAttribute("id");
+  allBooks.forEach((book) => {
+    const bookID = book.getAttribute("id");
 
-        if (wishlistIDs.includes(bookID)) {
-            wishlistBooks.push(book);
-        }
-    });
+    if (wishlistIDs.includes(bookID)) {
+      wishlistBooks.push(book);
+    }
+  });
 
-    return wishlistBooks;
+  return wishlistBooks;
 }
 
 function findOrderBooks(xmlDoc) {
@@ -290,7 +286,7 @@ function createBookCard(book) {
     const card = document.createElement("div");
     card.classList.add("book-card");
 
-    card.innerHTML = `
+  card.innerHTML = `
         <a href="${bookDetailsURL}" class="wishlist-book-link">
             <div class="cover">
                 <img src="${coverURL}" alt="Cover of ${title}">
@@ -316,7 +312,7 @@ function createBookCard(book) {
         </button>
     `;
 
-    return card;
+  return card;
 }
 
 
@@ -391,11 +387,11 @@ function displayOrderBooks(xmlDoc) {
 }
 
 function removeFromWishlist(bookID) {
-    let wishlist = getWishlist();
+  let wishlist = getWishlist();
 
-    wishlist = wishlist.filter(id => id !== bookID);
+  wishlist = wishlist.filter((id) => id !== bookID);
 
-    localStorage.setItem("wishlist", JSON.stringify(wishlist));
+  localStorage.setItem("wishlist", JSON.stringify(wishlist));
 }
 
 
@@ -474,12 +470,12 @@ document.getElementById("wishlist-container").addEventListener("click", function
             }
         });
     }
-});
+  });
 
-loadBooks().then(xmlDoc => {
-    if (xmlDoc) {
-        displayWishlist(xmlDoc);
-    }
+loadBooks().then((xmlDoc) => {
+  if (xmlDoc) {
+    displayWishlist(xmlDoc);
+  }
 });
 
 function updateCheckout(wishlistBooks) {

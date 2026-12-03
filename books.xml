@@ -188,7 +188,7 @@
         </genres>
         <price>600</price>
         <quantity>11</quantity>
-        <availability>In Stock</availability>        
+        <availability>In Stock</availability>
     </book>
     <book id="12">
         <isbn>9780393970128</isbn>

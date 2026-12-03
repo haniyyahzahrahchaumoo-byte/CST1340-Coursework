@@ -169,30 +169,37 @@
     </section>
     <br />
     <div id="homepage-content">
-      <img
-        class="hero-img"
-        src="https://images.unsplash.com/photo-1512820790803-83ca734da794"
-        alt="Bookshop"
-      />
-      <p
-        style="
-          color: #5e524c;
-          font-family: Georgia, serif;
-          font-size: 16px;
-          line-height: 1.5;
-          margin: 30 px;
-        "
-      >
-        Welcome to <strong style="color: #640049">Bookshop Corner</strong>!
-        Discover a variety of genres at our place. From mystery to romance, we
-        have something for every reader. Your next adventure read awaits! Check
-        out our new arrivals and best sellers, and don't forget to join our
-        newsletter for the latest updates and events. Click on our books to
-        learn more about them and make your purchase. For more information,
-        visit our shop at Caudan Waterfront, Port Louis, Mauritius. We look
-        forward to seeing you!
-      </p>
+            <!-- Welcome title above the banner -->
+      <div class="hero">
+        <h2 class="hero-title">Welcome to <span>Bookshop Corner!</span></h2>
+        <p class="hero-sub">Your next adventure read awaits...</p>
+        <img
+          class="hero-img"
+          src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=1600&h=500&fit=crop"
+          alt="A stack of books at Bookshop Corner"
+        />
+      </div>
 
+      <!-- Description under the banner -->
+      <!-- Description in a speech bubble under the banner -->
+      <!-- Welcome card under the banner -->
+      <div class="welcome-card">
+        <div class="welcome-book"><span>Bookshop<br />Corner</span></div>
+        <div class="welcome-info">
+          <p class="welcome-kicker">Welcome to our little corner</p>
+          <h3 class="welcome-heading">Discover a variety of genres</h3>
+          <p class="welcome-by">From mystery to romance, we have something for every reader</p>
+          <p class="welcome-meta">
+            Browse our <a href="#new">new arrivals</a> and
+            <a href="#Best">best sellers</a>, join our
+            <a href="#newsletter">newsletter</a> for updates and events, or click
+            any book to learn more and buy it.<br />
+            Visit us at <a href="#visit">Caudan Waterfront, Port Louis, Mauritius</a> ·
+            We look forward to seeing you!
+          </p>
+        </div>
+        <a class="welcome-arrow" href="#new" aria-label="Go to new arrivals">&rarr;</a>
+      </div>
       <section id="info">
         <div class="tabs-wrap">
           <details name="tabs">
@@ -603,15 +610,6 @@
             </p>
             <p class="review-name">- James L.</p>
           </div>
-          <!-- Review card -->
-          <div class="review-card">
-            <p class="review-text">
-              "The best place to find unique gifts for book lovers. I bought a
-              beautiful journal and a set of bookmarks for my friend, and she
-              loved them!"
-            </p>
-            <p class="review-name">- Emily R.</p>
-          </div>
         </div>
       </section>
 
@@ -796,7 +794,6 @@
             genre: txt(b, "genre"),
             price: txt(b, "price"),
             qty: txt(b, "quantity"),
-            availability: txt(b, "availability"),
           };
         });
         return books;
@@ -851,7 +848,10 @@
 
         if (status === "coming soon") {
           stockText = " (coming soon)";
-        } else if (status === "out of stock" || (!status && Number(b.qty) <= 0)) {
+        } else if (
+          status === "out of stock" ||
+          (!status && Number(b.qty) <= 0)
+        ) {
           stockText = " (out of stock)";
         }
 
@@ -860,7 +860,7 @@
           el(
             "p",
             "margin:0 0 8px;font-weight:bold",
-            "Rs " + b.price + stockText,
+            "Rs " + b.price + (Number(b.qty) > 0 ? "" : " (out of stock)"),
           ),
         );
         return c;
@@ -887,7 +887,7 @@
               q === "" || norm(b.title + b.author + b.isbn).indexOf(q) !== -1;
             return okGroup && okText;
           });
-          msg.textContent = found.length + " book(s) found";
+          msg.textContent = " Search Results";
           found.forEach(function (b) {
             list.appendChild(resultCard(b));
           });
