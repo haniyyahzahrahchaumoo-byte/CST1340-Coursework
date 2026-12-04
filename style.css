@@ -975,6 +975,24 @@ a.book-card {
   text-align: left;
 }
 
+/* Centre the short columns */
+.catalogue-table td:nth-child(1),
+.catalogue-table td:nth-child(2),
+.catalogue-table th:nth-child(3),
+.catalogue-table td:nth-child(6),
+.catalogue-table th:nth-child(7),
+.catalogue-table td:nth-child(8),
+.catalogue-table td:nth-child(9),
+.catalogue-table td:nth-child(10) {
+  text-align: center;
+}
+
+/* Left-align the headings of the long text columns */
+.catalogue-table th:nth-child(4),
+.catalogue-table th:nth-child(5) {
+  text-align: left;
+}
+
 .catalogue-table tr:nth-child(even) {
   background-color: #f8f1e8;
 }
