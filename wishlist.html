@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html>
-<head>
 
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="style.css" />
     <title>My Shopping Cart | Bookshop Corner</title>
 
@@ -35,7 +37,7 @@
             margin: 40px 0;
         }
 
-        
+
         /* ---------- CHECKOUT AND ORDER SUMMARY ---------- */
 
         .checkout-section,
@@ -197,6 +199,7 @@
         /* ---------- MOBILE CHECKOUT ---------- */
 
         @media (max-width: 600px) {
+
             .checkout-section,
             .order-confirmation {
                 width: 95%;
@@ -220,6 +223,7 @@
                 width: 100%;
             }
         }
+
         .cart-actions {
             display: flex;
             flex-wrap: wrap;
@@ -243,7 +247,8 @@
         #remove-ordered-btn:hover {
             background: #802020;
         }
-/* ---------- ORDER SUMMARY BOOK CARDS ---------- */
+
+        /* ---------- ORDER SUMMARY BOOK CARDS ---------- */
 
         #order-book-list {
             display: flex;
@@ -330,6 +335,7 @@
                 padding: 6px 9px;
             }
         }
+
         /* ---------- Order success notification ---------- */
 
         .order-success-notification {
@@ -386,10 +392,6 @@
         .ordered-badge {
             background: #640049;
         }
-
-
-
-
     </style>
 
 </head>
@@ -407,18 +409,19 @@
                 A little corner of endless stories, where books come alive
             </p>
         </div>
-
-        <!-- NAVIGATION BAR -->
-        <nav class="navbar">
-            <a href="main.html">Home</a>
-            <a href="main.html#newsletter">Newsletter</a>
-            <a href="#contact">Contact Us</a>
-            <a href="#visit">Address</a>
-            <a href="main.html#results">Our Books</a>
-            <a href="wishlist.html" id="wishlist">My Cart (<span id="cart-counter">0</span>)</a>
-        </nav>
-
     </section>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+        <a href="main.html">Home</a>
+        <a href="main.html#newsletter">Newsletter</a>
+        <a href="#contact">Contact Us</a>
+        <a href="main.html#visit">Address</a>
+        <a href="main.html#results">Our Books</a>
+        <a href="wishlist.html" id="wishlist">My Cart (<span id="cart-counter">0</span>)</a>
+    </nav>
+
+
 
 
     <!-- SHOPPING CART PAGE -->
@@ -466,8 +469,7 @@
         <div id="cart-actions" class="cart-actions">
 
             <!-- CONTINUE SHOPPING -->
-            <div id="continue-shopping" class="center-text"
-                style="display: none;">
+            <div id="continue-shopping" class="center-text" style="display: none;">
 
                 <a href="main.html#results" class="btn">
                     Continue Shopping
@@ -476,8 +478,7 @@
             </div>
 
             <!-- PROCEED TO ORDER -->
-            <div id="checkout-trigger-container" class="checkout-buttons"
-                style="display: none;">
+            <div id="checkout-trigger-container" class="checkout-buttons" style="display: none;">
 
                 <button id="checkout-btn" class="btn">
                     Proceed to Order
@@ -497,12 +498,11 @@
         </div>
 
 
-        
-      
-        
+
+
+
         <!-- ORDER SUMMARY / CHECKOUT -->
-        <section id="checkout-section" class="checkout-section"
-                style="display: none;">
+        <section id="checkout-section" class="checkout-section" style="display: none;">
 
             <h2>Order Summary</h2>
 
@@ -520,30 +520,16 @@
                     <legend>Customer Details</legend>
 
                     <label for="customer-name">Full Name</label>
-                    <input
-                        type="text"
-                        id="customer-name"
-                        name="customer-name"
-                        placeholder="Enter your full name"
-                        required
-                    />
+                    <input type="text" id="customer-name" name="customer-name" placeholder="Enter your full name"
+                        required />
 
                     <label for="customer-phone">Contact Number</label>
-                    <input
-                        type="tel"
-                        id="customer-phone"
-                        name="customer-phone"
-                        placeholder="Enter your contact number"
-                        required
-                    />
+                    <input type="tel" id="customer-phone" name="customer-phone" placeholder="Enter your contact number"
+                        required />
 
                     <label for="customer-email">Email Address (Optional)</label>
-                    <input
-                        type="email"
-                        id="customer-email"
-                        name="customer-email"
-                        placeholder="Enter your email address"
-                    />
+                    <input type="email" id="customer-email" name="customer-email"
+                        placeholder="Enter your email address" />
 
                 </fieldset>
 
@@ -553,21 +539,12 @@
                     <legend>Delivery Options</legend>
 
                     <label class="delivery-option">
-                        <input
-                            type="radio"
-                            name="delivery-method"
-                            value="pickup"
-                            checked
-                        />
+                        <input type="radio" name="delivery-method" value="pickup" checked />
                         Pick-up (Free)
                     </label>
 
                     <label class="delivery-option">
-                        <input
-                            type="radio"
-                            name="delivery-method"
-                            value="delivery"
-                        />
+                        <input type="radio" name="delivery-method" value="delivery" />
                         Delivery
                     </label>
 
@@ -583,20 +560,10 @@
                     <legend>Pick-up Details</legend>
 
                     <label for="pickup-date">Preferred Date</label>
-                    <input
-                        type="date"
-                        id="pickup-date"
-                        name="pickup-date"
-                        required
-                    />
+                    <input type="date" id="pickup-date" name="pickup-date" required />
 
                     <label for="pickup-time">Preferred Time</label>
-                    <input
-                        type="time"
-                        id="pickup-time"
-                        name="pickup-time"
-                        required
-                    />
+                    <input type="time" id="pickup-time" name="pickup-time" required />
 
                 </fieldset>
 
@@ -606,22 +573,15 @@
                     <legend>Delivery Details</legend>
 
                     <label for="delivery-address">Delivery Address</label>
-                    <textarea
-                        id="delivery-address"
-                        name="delivery-address"
-                        placeholder="Enter your delivery address"
-                        required
-                    ></textarea>
+                    <textarea id="delivery-address" name="delivery-address" placeholder="Enter your delivery address"
+                        required></textarea>
 
                     <label for="delivery-directions">
                         Additional Directions (Optional)
                     </label>
 
-                    <textarea
-                        id="delivery-directions"
-                        name="delivery-directions"
-                        placeholder="Any additional directions?"
-                    ></textarea>
+                    <textarea id="delivery-directions" name="delivery-directions"
+                        placeholder="Any additional directions?"></textarea>
 
                 </fieldset>
 
@@ -648,8 +608,7 @@
             </div>
 
             <!-- STOCK WARNING -->
-            <p id="stock-warning"
-            style="display: none; color: #b00020; text-align: center;">
+            <p id="stock-warning" style="display: none; color: #b00020; text-align: center;">
             </p>
 
             <!-- CHECKOUT BUTTONS -->
@@ -669,103 +628,101 @@
 
 
 
-        
-      <!-- ORDER CONFIRMATION -->
-      <section id="order-confirmation" class="order-confirmation">
 
-          <h2>Ready to Place Your Order?</h2>
+        <!-- ORDER CONFIRMATION -->
+        <section id="order-confirmation" class="order-confirmation">
 
-          <p>
-              Review your order summary before continuing.
-          </p>
+            <h2>Ready to Place Your Order?</h2>
 
-          <!-- ORDER SUMMARY -->
-          <div id="order-summary-preview">
-              <!-- Generated by JavaScript -->
-          </div>
+            <p>
+                Review your order summary before continuing.
+            </p>
 
-          <!-- COPY ORDER SUMMARY -->
-          <button id="copy-order-btn" class="btn">
-              Copy Order Summary
-          </button>
+            <!-- ORDER SUMMARY -->
+            <div id="order-summary-preview">
+                <!-- Generated by JavaScript -->
+            </div>
 
-          <p id="copy-message"></p>
+            <!-- COPY ORDER SUMMARY -->
+            <button id="copy-order-btn" class="btn">
+                Copy Order Summary
+            </button>
 
-          <p>
-              You will be redirected to our Instagram chat
-              to finalise your purchase.
-          </p>
+            <p id="copy-message"></p>
 
-          <div class="checkout-buttons">
+            <p>
+                You will be redirected to our Instagram chat
+                to finalise your purchase.
+            </p>
 
-              <button id="instagram-btn" class="btn">
-                  Continue to Instagram
-              </button>
+            <div class="checkout-buttons">
 
-              <button id="cancel-order-btn" class="btn">
-                  Cancel
-              </button>
+                <button id="instagram-btn" class="btn">
+                    Continue to Instagram
+                </button>
 
-          </div>
+                <button id="cancel-order-btn" class="btn">
+                    Cancel
+                </button>
 
-      </section>
+            </div>
+
+        </section>
 
 
-      <!-- SUCCESSFUL ORDER CONFIRMATION -->
-      <div class="wishlist-notification order-success-notification"
-          id="successful-order">
+        <!-- SUCCESSFUL ORDER CONFIRMATION -->
+        <div class="wishlist-notification order-success-notification" id="successful-order">
 
-          <div class="notification-icon">✓</div>
+            <div class="notification-icon">✓</div>
 
-          <div class="order-success-content">
+            <div class="order-success-content">
 
-              <p id="notification-message">
-                  Have you successfully placed your order?
-              </p>
+                <p id="notification-message">
+                    Have you successfully placed your order?
+                </p>
 
-              <div class="order-success-buttons">
+                <div class="order-success-buttons">
 
-                  <button id="confirm-success-btn">
-                      Yes, order placed
-                  </button>
+                    <button id="confirm-success-btn">
+                        Yes, order placed
+                    </button>
 
-                  <button id="keep-cart-btn">
-                      No, keep my cart
-                  </button>
+                    <button id="keep-cart-btn">
+                        No, keep my cart
+                    </button>
 
-              </div>
+                </div>
 
-          </div>
+            </div>
 
-      </div>
+        </div>
 
-      <!-- REMOVE ORDERED BOOKS CONFIRMATION -->
-      <div class="wishlist-notification order-success-notification"
-          id="remove-ordered-confirmation">
+        <!-- REMOVE ORDERED BOOKS CONFIRMATION -->
+        <div class="wishlist-notification order-success-notification" id="remove-ordered-confirmation">
 
-          <div class="notification-icon">!</div>
+            <div class="notification-icon">!</div>
 
-          <div class="order-success-content">
+            <div class="order-success-content">
 
-              <p>
-                  Are you sure you want to remove your ordered books?
-              </p>
+                <p>
+                    Are you sure you want to remove your ordered books?
+                </p>
 
-              <div class="order-success-buttons">
+                <div class="order-success-buttons">
 
-                  <button id="confirm-remove-ordered-btn">
-                      Yes, remove books
-                  </button>
+                    <button id="confirm-remove-ordered-btn">
+                        Yes, remove books
+                    </button>
 
-                  <button id="cancel-remove-ordered-btn">
-                      No, keep my cart
-                  </button>
+                    <button id="cancel-remove-ordered-btn">
+                        No, keep my cart
+                    </button>
 
-              </div>
+                </div>
 
-          </div>
+            </div>
 
-      </div>
+        </div>
 
 
     </main>
@@ -819,27 +776,14 @@
 
                 <p>
 
-                    <a
-                        class="insta-link"
+                    <a class="insta-link"
                         href="https://www.instagram.com/bookshop_corner?lqvp=NnF5MGJhdDZ4ZG9j&utm_source=qr"
-                        target="_blank"
-                        rel="noopener"
-                    >
+                        target="_blank" rel="noopener">
 
-                        <svg
-                            width="24"
-                            height="24"
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                        >
+                        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
 
                             <defs>
-                                <radialGradient
-                                    id="ig-gradient"
-                                    cx="30%"
-                                    cy="107%"
-                                    r="150%"
-                                >
+                                <radialGradient id="ig-gradient" cx="30%" cy="107%" r="150%">
                                     <stop offset="0" stop-color="#fdf497" />
                                     <stop offset="0.05" stop-color="#fdf497" />
                                     <stop offset="0.45" stop-color="#fd5949" />
@@ -848,39 +792,14 @@
                                 </radialGradient>
                             </defs>
 
-                            <rect
-                                width="24"
-                                height="24"
-                                rx="6"
-                                fill="url(#ig-gradient)"
-                            />
+                            <rect width="24" height="24" rx="6" fill="url(#ig-gradient)" />
 
-                            <rect
-                                x="5"
-                                y="5"
-                                width="14"
-                                height="14"
-                                rx="4"
-                                fill="none"
-                                stroke="#fff"
-                                stroke-width="1.7"
-                            />
+                            <rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff"
+                                stroke-width="1.7" />
 
-                            <circle
-                                cx="12"
-                                cy="12"
-                                r="3.5"
-                                fill="none"
-                                stroke="#fff"
-                                stroke-width="1.7"
-                            />
+                            <circle cx="12" cy="12" r="3.5" fill="none" stroke="#fff" stroke-width="1.7" />
 
-                            <circle
-                                cx="17.5"
-                                cy="6.8"
-                                r="1"
-                                fill="#fff"
-                            />
+                            <circle cx="17.5" cy="6.8" r="1" fill="#fff" />
 
                         </svg>
 
@@ -920,5 +839,6 @@
     <script src="js/wishlist.js"></script>
 
 </body>
+
 </html>
 ```
