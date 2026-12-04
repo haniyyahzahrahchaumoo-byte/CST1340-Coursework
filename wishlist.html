@@ -1,13 +1,10 @@
 <!doctype html>
 <html>
-<<<<<<< HEAD
   <head>
-=======
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
->>>>>>> 129459035bf3b50fffcd030b1246759654da04aa
     <link rel="stylesheet" href="style.css" />
     <title>My Shopping Cart | Bookshop Corner</title>
 
@@ -41,12 +38,9 @@
         margin: 40px 0;
       }
 
-<<<<<<< HEAD
       /* ---------- CHECKOUT AND ORDER SUMMARY ---------- */
-=======
 
         /* ---------- CHECKOUT AND ORDER SUMMARY ---------- */
->>>>>>> 129459035bf3b50fffcd030b1246759654da04aa
 
       .checkout-section,
       .order-confirmation {
@@ -314,14 +308,12 @@
         font-weight: bold;
       }
 
-<<<<<<< HEAD
       .cart-remove-btn {
         flex-shrink: 0;
         margin: 0;
         padding: 7px 13px;
         font-size: 12px;
       }
-=======
         @media (max-width: 600px) {
 
             .checkout-section,
@@ -380,7 +372,6 @@
             gap: 12px;
             margin: 25px 0;
         }
->>>>>>> 129459035bf3b50fffcd030b1246759654da04aa
 
       @media (max-width: 500px) {
         .cart-book-card {
@@ -422,7 +413,6 @@
         color: #640049;
       }
 
-<<<<<<< HEAD
       .order-success-buttons {
         display: flex;
         flex-direction: column;
@@ -458,11 +448,10 @@
       .ordered-badge {
         background: #640049;
       }
-=======
-            .cart-remove-btn {
-                padding: 6px 9px;
-            }
-        }
+      .cart-remove-btn {
+          padding: 6px 9px;
+      }
+
 
         /* ---------- Order success notification ---------- */
 
@@ -520,7 +509,6 @@
         .ordered-badge {
             background: #640049;
         }
->>>>>>> 129459035bf3b50fffcd030b1246759654da04aa
     </style>
   </head>
 
@@ -530,31 +518,12 @@
       <div class="header-box">
         <h1 class="main-title">Bookshop Corner</h1>
 
-<<<<<<< HEAD
         <p class="tagline">
           A little corner of endless stories, where books come alive
         </p>
       </div>
 
-      <!-- NAVIGATION BAR -->
-      <nav class="navbar">
-        <a href="main.html">Home</a>
-        <a href="main.html#newsletter">Newsletter</a>
-        <a href="#contact">Contact Us</a>
-        <a href="main.html#visit">Address</a>
-        <a href="main.html#results">Our Books</a>
-        <a href="wishlist.html" id="wishlist"
-          >My Cart (<span id="cart-counter">0</span>)</a
-        >
-      </nav>
-    </section>
 
-=======
-            <p class="tagline">
-                A little corner of endless stories, where books come alive
-            </p>
-        </div>
-    </section>
 
     <!-- NAVIGATION BAR -->
     <nav class="navbar">
@@ -569,7 +538,6 @@
 
 
 
->>>>>>> 129459035bf3b50fffcd030b1246759654da04aa
     <!-- SHOPPING CART PAGE -->
     <main class="wishlist-page">
       <div class="wishlist-heading">
@@ -577,7 +545,6 @@
 
         <p>Your next favourite reads are waiting for you!</p>
 
-<<<<<<< HEAD
         <p id="wishlist-count">You have 0 books in your cart.</p>
       </div>
 
@@ -585,27 +552,10 @@
       <section id="wishlist-container" class="book-row">
         <!-- Cart items will be dynamically added here -->
       </section>
-=======
-            <h1>My Shopping Cart</h1>
-
-            <p>
-                Your next favourite reads are waiting for you!
-            </p>
-
             <p id="wishlist-count">
-                You have 0 books in your cart.
             </p>
 
         </div>
-
-
-        <!-- CART BOOK GRID -->
-        <section id="wishlist-container" class="book-row">
-
-            <!-- Cart items will be dynamically added here -->
-
-        </section>
-
 
         <!-- EMPTY CART MESSAGE -->
         <div id="empty-message" class="empty-message">
@@ -616,7 +566,7 @@
             </p>
 
             <a href="main.html#results" class="btn">
-                Explore Books
+                Explore Other Books
             </a>
 
         </div>
@@ -783,9 +733,6 @@
 
         </section>
 
-
-
-
         <!-- ORDER CONFIRMATION -->
         <section id="order-confirmation" class="order-confirmation">
 
@@ -811,225 +758,15 @@
                 You will be redirected to our Instagram chat
                 to finalise your purchase.
             </p>
-
             <div class="checkout-buttons">
-
                 <button id="instagram-btn" class="btn">
                     Continue to Instagram
                 </button>
-
                 <button id="cancel-order-btn" class="btn">
                     Cancel
                 </button>
-
             </div>
-
         </section>
->>>>>>> 129459035bf3b50fffcd030b1246759654da04aa
-
-      <!-- EMPTY CART MESSAGE -->
-      <div id="empty-message" class="empty-message">
-        <p>
-          Your shopping cart is empty. Explore our collection and find your next
-          read!
-        </p>
-
-<<<<<<< HEAD
-        <a href="main.html#results" class="btn"> Explore Books </a>
-      </div>
-
-      <!-- CART ACTION BUTTONS -->
-      <div id="cart-actions" class="cart-actions">
-        <!-- CONTINUE SHOPPING -->
-        <div id="continue-shopping" class="center-text" style="display: none">
-          <a href="main.html#results" class="btn"> Continue Shopping </a>
-        </div>
-
-        <!-- PROCEED TO ORDER -->
-        <div
-          id="checkout-trigger-container"
-          class="checkout-buttons"
-          style="display: none"
-        >
-          <button id="checkout-btn" class="btn">Proceed to Order</button>
-        </div>
-
-        <!-- REMOVE ORDERED BOOKS -->
-        <div id="remove-ordered-container" style="display: none">
-          <button id="remove-ordered-btn" class="btn">
-            Remove Ordered Books
-          </button>
-        </div>
-      </div>
-
-      <!-- ORDER SUMMARY / CHECKOUT -->
-      <section
-        id="checkout-section"
-        class="checkout-section"
-        style="display: none"
-      >
-        <h2>Order Summary</h2>
-
-        <!-- HORIZONTAL BOOK CARDS -->
-        <div id="order-book-list">
-          <!-- Generated by JavaScript -->
-        </div>
-
-        <!-- CUSTOMER CHECKOUT FORM -->
-        <form id="checkout-form">
-          <!-- CUSTOMER DETAILS -->
-          <fieldset class="customer-details">
-            <legend>Customer Details</legend>
-
-            <label for="customer-name">Full Name</label>
-            <input
-              type="text"
-              id="customer-name"
-              name="customer-name"
-              placeholder="Enter your full name"
-              required
-            />
-
-            <label for="customer-phone">Contact Number</label>
-            <input
-              type="tel"
-              id="customer-phone"
-              name="customer-phone"
-              placeholder="Enter your contact number"
-              required
-            />
-
-            <label for="customer-email">Email Address (Optional)</label>
-            <input
-              type="email"
-              id="customer-email"
-              name="customer-email"
-              placeholder="Enter your email address"
-            />
-          </fieldset>
-
-          <!-- DELIVERY OPTIONS -->
-          <fieldset class="delivery-options">
-            <legend>Delivery Options</legend>
-
-            <label class="delivery-option">
-              <input
-                type="radio"
-                name="delivery-method"
-                value="pickup"
-                checked
-              />
-              Pick-up (Free)
-            </label>
-
-            <label class="delivery-option">
-              <input type="radio" name="delivery-method" value="delivery" />
-              Delivery
-            </label>
-
-            <p id="delivery-message">
-              Pick-up selected. No additional charges.
-            </p>
-          </fieldset>
-
-          <!-- PICKUP DETAILS -->
-          <fieldset id="pickup-details">
-            <legend>Pick-up Details</legend>
-
-            <label for="pickup-date">Preferred Date</label>
-            <input type="date" id="pickup-date" name="pickup-date" required />
-
-            <label for="pickup-time">Preferred Time</label>
-            <input type="time" id="pickup-time" name="pickup-time" required />
-          </fieldset>
-
-          <!-- DELIVERY DETAILS -->
-          <fieldset id="delivery-details" style="display: none">
-            <legend>Delivery Details</legend>
-
-            <label for="delivery-address">Delivery Address</label>
-            <textarea
-              id="delivery-address"
-              name="delivery-address"
-              placeholder="Enter your delivery address"
-              required
-            ></textarea>
-
-            <label for="delivery-directions">
-              Additional Directions (Optional)
-            </label>
-
-            <textarea
-              id="delivery-directions"
-              name="delivery-directions"
-              placeholder="Any additional directions?"
-            ></textarea>
-          </fieldset>
-        </form>
-
-        <!-- PRICE SUMMARY -->
-        <div class="price-summary">
-          <div class="checkout-row">
-            <span>Subtotal</span>
-            <span id="cart-subtotal">Rs 0</span>
-          </div>
-
-          <div class="checkout-row">
-            <span>Delivery Fee</span>
-            <span id="delivery-fee">Rs 0</span>
-          </div>
-
-          <div class="checkout-row checkout-total">
-            <span>Total</span>
-            <span id="cart-total">Rs 0</span>
-          </div>
-        </div>
-
-        <!-- STOCK WARNING -->
-        <p
-          id="stock-warning"
-          style="display: none; color: #b00020; text-align: center"
-        ></p>
-
-        <!-- CHECKOUT BUTTONS -->
-        <div class="checkout-buttons">
-          <button type="button" id="confirm-order-btn" class="btn">
-            Place Order on Instagram
-          </button>
-
-          <button type="button" id="cancel-checkout-btn" class="btn">
-            Cancel Order
-          </button>
-        </div>
-      </section>
-
-      <!-- ORDER CONFIRMATION -->
-      <section id="order-confirmation" class="order-confirmation">
-        <h2>Ready to Place Your Order?</h2>
-
-        <p>Review your order summary before continuing.</p>
-
-        <!-- ORDER SUMMARY -->
-        <div id="order-summary-preview">
-          <!-- Generated by JavaScript -->
-        </div>
-
-        <!-- COPY ORDER SUMMARY -->
-        <button id="copy-order-btn" class="btn">Copy Order Summary</button>
-
-        <p id="copy-message"></p>
-
-        <p>
-          You will be redirected to our Instagram chat to finalise your
-          purchase.
-        </p>
-
-        <div class="checkout-buttons">
-          <button id="instagram-btn" class="btn">Continue to Instagram</button>
-
-          <button id="cancel-order-btn" class="btn">Cancel</button>
-        </div>
-      </section>
 
       <!-- SUCCESSFUL ORDER CONFIRMATION -->
       <div
@@ -1045,7 +782,6 @@
 
           <div class="order-success-buttons">
             <button id="confirm-success-btn">Yes, order placed</button>
-
             <button id="keep-cart-btn">No, keep my cart</button>
           </div>
         </div>
@@ -1068,79 +804,11 @@
           </div>
         </div>
       </div>
-=======
-        <!-- SUCCESSFUL ORDER CONFIRMATION -->
-        <div class="wishlist-notification order-success-notification" id="successful-order">
-
-            <div class="notification-icon">✓</div>
-
-            <div class="order-success-content">
-
-                <p id="notification-message">
-                    Have you successfully placed your order?
-                </p>
-
-                <div class="order-success-buttons">
-
-                    <button id="confirm-success-btn">
-                        Yes, order placed
-                    </button>
-
-                    <button id="keep-cart-btn">
-                        No, keep my cart
-                    </button>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- REMOVE ORDERED BOOKS CONFIRMATION -->
-        <div class="wishlist-notification order-success-notification" id="remove-ordered-confirmation">
-
-            <div class="notification-icon">!</div>
-
-            <div class="order-success-content">
-
-                <p>
-                    Are you sure you want to remove your ordered books?
-                </p>
-
-                <div class="order-success-buttons">
-
-                    <button id="confirm-remove-ordered-btn">
-                        Yes, remove books
-                    </button>
-
-                    <button id="cancel-remove-ordered-btn">
-                        No, keep my cart
-                    </button>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
->>>>>>> 129459035bf3b50fffcd030b1246759654da04aa
     </main>
+    </section>
 
     <!-- FOOTER -->
     <footer id="contact" class="main-footer">
-      <div class="footer-container">
-        <!-- SHOP LOCATION -->
-        <div class="footer-column">
-          <h3>Visit Our Shop</h3>
-
-<<<<<<< HEAD
-          <p>
-            📍 <strong>Address:</strong><br />
-            Caudan Waterfront,<br />
-            Port Louis, Mauritius
-          </p>
-=======
         <div class="footer-container">
 
             <!-- SHOP LOCATION -->
@@ -1181,11 +849,8 @@
 
             <!-- SOCIAL MEDIA -->
             <div class="footer-column">
-
                 <h3>Follow Us</h3>
-
                 <p>
-
                     <a class="insta-link"
                         href="https://www.instagram.com/bookshop_corner?lqvp=NnF5MGJhdDZ4ZG9j&utm_source=qr"
                         target="_blank" rel="noopener">
@@ -1214,91 +879,10 @@
                         </svg>
 
                         <span>Instagram</span>
-
                     </a>
-
                 </p>
-
             </div>
-
->>>>>>> 129459035bf3b50fffcd030b1246759654da04aa
         </div>
-
-        <!-- CONTACT INFORMATION -->
-        <div class="footer-column">
-          <h3>Contact Us</h3>
-
-          <p>
-            ☎ <strong>Phone:</strong><br />
-            <a href="tel:+2304541502"> +230 454 1502 </a>
-          </p>
-
-          <p>
-            ✉ <strong>Email Us:</strong><br />
-            <a href="mailto:Caudan@bookshopcorner.mu">
-              Caudan@bookshopcorner.mu
-            </a>
-          </p>
-        </div>
-
-        <!-- SOCIAL MEDIA -->
-        <div class="footer-column">
-          <h3>Follow Us</h3>
-
-          <p>
-            <a
-              class="insta-link"
-              href="https://www.instagram.com/bookshop_corner?lqvp=NnF5MGJhdDZ4ZG9j&utm_source=qr"
-              target="_blank"
-              rel="noopener"
-            >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <defs>
-                  <radialGradient id="ig-gradient" cx="30%" cy="107%" r="150%">
-                    <stop offset="0" stop-color="#fdf497" />
-                    <stop offset="0.05" stop-color="#fdf497" />
-                    <stop offset="0.45" stop-color="#fd5949" />
-                    <stop offset="0.6" stop-color="#d6249f" />
-                    <stop offset="0.9" stop-color="#285aeb" />
-                  </radialGradient>
-                </defs>
-
-                <rect width="24" height="24" rx="6" fill="url(#ig-gradient)" />
-
-                <rect
-                  x="5"
-                  y="5"
-                  width="14"
-                  height="14"
-                  rx="4"
-                  fill="none"
-                  stroke="#fff"
-                  stroke-width="1.7"
-                />
-
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="3.5"
-                  fill="none"
-                  stroke="#fff"
-                  stroke-width="1.7"
-                />
-
-                <circle cx="17.5" cy="6.8" r="1" fill="#fff" />
-              </svg>
-
-              <span>Instagram</span>
-            </a>
-          </p>
-        </div>
-      </div>
-
       <div class="footer-bottom">
         <p class="copyright">
           &copy; 2026 Bookshop Corner. All rights reserved.
@@ -1315,12 +899,8 @@
 
     <!-- JAVASCRIPT -->
     <script src="js/wishlist.js"></script>
-<<<<<<< HEAD
   </body>
-=======
 
 </body>
 
->>>>>>> 129459035bf3b50fffcd030b1246759654da04aa
 </html>
-```
