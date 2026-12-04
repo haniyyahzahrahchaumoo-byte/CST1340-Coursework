@@ -1008,6 +1008,7 @@ a.book-card {
 .out-of-stock {
   color: #c62828;
   font-weight: bold;
+  white-space: nowrap;
 }
 
 .catalogue-footer {
