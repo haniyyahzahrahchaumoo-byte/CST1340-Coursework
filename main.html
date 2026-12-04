@@ -8,7 +8,7 @@
 
     <!--Internal Styles-->
     <style>
-      /* Genre list: 2 columns, no bullets, gap between items, padding removed, margin-top for spacing */
+      /* Genre list: 2 equal columns, no bullets, gap between items, padding removed, margin-top for spacing */
       .genre-list {
         list-style: none; /* Removes default bullet points */
         display: grid;
@@ -49,7 +49,7 @@
       .tabs-wrap > details {
         display: contents;
       }
-      /* The tab button */
+      /* The tab button layout */
       .tabs-wrap > details > summary {
         display: flex;
         align-items: center;
@@ -75,7 +75,7 @@
       .tabs-wrap > details[open] > summary {
         background: #640049;
       }
-      /* The panel: order:1 puts it AFTER all buttons, width:100% gives it its own row (normal flow, pushes content down) */
+      /* The panel: order:1 puts it AFTER all tab buttons,pushes content down for normal flow of data */
       .tabs-wrap > details > .tab-panel {
         order: 1;
         width: 80%;
@@ -89,20 +89,22 @@
 
       /* Ordered book label */
       .ordered-tag {
-          display: inline-block;
-          margin: 5px 0 8px;
-          padding: 5px 12px;
-          background-color: #e5eee2;
-          color: #365b35;
-          border-radius: 20px;
-          font-size: 12px;
-          font-weight: 600;
+        display: inline-block;
+        margin: 5px 0 8px;
+        padding: 5px 12px;
+        background-color: #e5eee2;
+        color: #365b35;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
       }
     </style>
     <title>Bookshop Corner</title>
   </head>
 
   <body>
+    <!--- Top section with header and navigation bar + search button -->
+    <!---id in each section is used as a link target to move to that section -->
     <section id="top">
       <div class="header-box">
         <h1 class="main-title">Bookshop Corner</h1>
@@ -118,11 +120,14 @@
         <a href="#contact">Contact Us</a>
         <a href="#visit">Address</a>
         <a href="#results" id="all-books">Our Books</a>
-        <a href="wishlist.html" id="wishlist">My Cart (<span id="cart-counter">0</span>)</a>
+        <a href="wishlist.html" id="wishlist"
+          >My Cart (<span id="cart-counter">0</span>)</a
+        >
       </nav>
-      <!-- Search band: reads books.xml (script at the bottom) -->
+      <!-- Search band: reads books.xml (javascript used to read it) -->
       <div class="search-band">
         <form id="search-form">
+          <!-- Dropdown for selecting genre/category to search in -->
           <select id="search-genre" aria-label="Category">
             <option value="all">All</option>
             <option>Mystery</option>
@@ -140,6 +145,7 @@
             aria-label="Search"
           />
           <button class="search-btn" type="submit" aria-label="Search">
+            <!---inline svg for search icon-->
             <svg
               width="20"
               height="20"
@@ -158,18 +164,22 @@
       </div>
     </section>
 
-    <!-- ================= SEARCH RESULTS (hidden until someone searches) ================= -->
+    <!======= SEARCH RESULTS (hidden until someone searches) =======>
     <section id="results">
       <h2 class="section-title">Our Books</h2>
       <p class="center-text">
         <a class="xml-link" href="books.xml">View the XML book catalogue</a>
       </p>
+
+      <!-- Search results message and list of books displayed-->
       <p id="results-msg"></p>
       <div class="book-row" id="results-list"></div>
     </section>
-    <br />
+
+    <!-- ================= HOMEPAGE CONTENT ================= -->
+    <!---excludes our search results -->
     <div id="homepage-content">
-            <!-- Welcome title above the banner -->
+      <!-- Welcome title above the banner -->
       <div class="hero">
         <h2 class="hero-title">Welcome to <span>Bookshop Corner!</span></h2>
         <p class="hero-sub">Your next adventure read awaits...</p>
@@ -184,39 +194,62 @@
       <!-- Description in a speech bubble under the banner -->
       <!-- Welcome card under the banner -->
       <div class="welcome-card">
-        <div class="welcome-book"><span>Bookshop<br />Corner</span></div>
+        <div class="welcome-book">
+          <span>Bookshop<br />Corner</span>
+        </div>
         <div class="welcome-info">
           <p class="welcome-kicker">Welcome to our little corner</p>
           <h3 class="welcome-heading">Discover a variety of genres</h3>
-          <p class="welcome-by">From mystery to romance, we have something for every reader</p>
+          <p class="welcome-by">
+            From mystery to romance, we have something for every reader
+          </p>
           <p class="welcome-meta">
             Browse our <a href="#new">new arrivals</a> and
             <a href="#Best">best sellers</a>, join our
-            <a href="#newsletter">newsletter</a> for updates and events, or click
-            any book to learn more and buy it.<br />
-            Visit us at <a href="#visit">Caudan Waterfront, Port Louis, Mauritius</a> ·
-            We look forward to seeing you!
+            <a href="#newsletter">newsletter</a> for updates and events, or
+            click any book to learn more and buy it.<br />
+            Visit us at
+            <a href="#visit">Caudan Waterfront, Port Louis, Mauritius</a> · We
+            look forward to seeing you!
           </p>
         </div>
-        <a class="welcome-arrow" href="#new" aria-label="Go to new arrivals">&rarr;</a>
       </div>
+
+      <!-- Clickable Tabs revealing information -->
       <section id="info">
         <div class="tabs-wrap">
+          <!--name="tabs" for all 4 info tabs for one to close when another is opened -->
+          <!-- About Us tab -->
           <details name="tabs">
             <summary>About Us</summary>
             <!-- Panel: a direct child of <details>, so the CSS can drop it onto its own row -->
             <div class="tab-panel about-panel">
-              <p>
+              <!--Inline Styling used for both paragraphs-->
+              <p
+                style="
+                  color: #643c38;
+                  font-family: Georgia, serif;
+                  font-size: 16px;
+                  line-height: 1.6;
+                "
+              >
                 Bookshop Corner is a small existing book heaven since 2006
                 curated especially for book lovers, offering a variety of
                 selection of genres to cater to every reader's taste. Our
                 mission is to create a welcoming space where stories come alive
-                and readers can explore new worlds through literature.At our
+                and readers can explore new worlds through literature. At our
                 bookshop, we believe in the magic of books and supporting local
                 talent as well as providing several international bestsellers.
               </p>
 
-              <p>
+              <p
+                style="
+                  color: #643c38;
+                  font-family: Georgia, serif;
+                  font-size: 16px;
+                  line-height: 1.6;
+                "
+              >
                 Whether you're a fan of mystery, romance, fiction, non-fiction,
                 horror, historical, or self-help, we have something for
                 everyone. Our knowledgeable staff is always ready to assist you
@@ -227,13 +260,10 @@
             </div>
           </details>
 
+          <!-- Genres tab -->
           <details name="tabs">
-            <!-- Clickable Pill Button (Matches your screenshot's taupe/nude color) -->
             <summary>Explore Our Different Genres !</summary>
-
-            <!-- Panel: a direct child of <details>, so the CSS can drop it onto its own row -->
             <div class="tab-panel genre-panel">
-              <!-- Dropdown Card containing your exact 7 genres -->
               <ul class="genre-list">
                 <li>Mystery</li>
                 <li>Romance</li>
@@ -246,6 +276,7 @@
             </div>
           </details>
 
+          <!-- Opening Hours tab -->
           <details name="tabs">
             <summary>Click here to find our opening hours &#128338;</summary>
             <div class="tab-panel hours-panel">
@@ -256,9 +287,9 @@
                     <th>Opening Hours</th>
                   </tr>
                 </thead>
-
                 <tbody>
                   <tr>
+                    <!-- "Time" is only a placeholder: updateStatus() at the bottom replaces it with Open now / Closed now -->
                     <td id="open-status" colspan="2">Time</td>
                   </tr>
                   <tr>
@@ -298,8 +329,8 @@
             </div>
           </details>
 
+          <!-- Services tab -->
           <details name="tabs">
-            <!-- Clickable Pill Button (Matches your screenshot's taupe/nude color) -->
             <summary>Services</summary>
             <div class="tab-panel services-panel">
               <div class="services-grid">
@@ -393,13 +424,14 @@
         </div>
       </section>
 
+      <!-- ======== New Arrivals========= -->
       <section id="new">
         <h2 class="section-title">New Arrivals</h2>
+        <!-- Book cards: each book is a link to its own page, with a cover image, title, author, and price -->
         <div class="book-row shelf">
-          <!-- Book card: Picking Daisies on Sundays (ISBN 9798396490833) -->
+          <!--- books.html reads the book isbn after # to show specific book-->
           <a class="book-card" href="book.html#isbn-9798396490833">
             <span class="badge">NEW</span>
-            <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
             <div class="cover">
               Picking Daisies on Sundays
               <img
@@ -411,10 +443,9 @@
             <p class="author">By Liana Cincotti</p>
             <p class="price">Rs 450</p>
           </a>
-          <!-- Book card: The Housemaid's Secret (ISBN 9780349132617) -->
+
           <a class="book-card" href="book.html#isbn-9780349132617">
             <span class="badge">NEW</span>
-            <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
             <div class="cover">
               The Housemaid's Secret
               <img
@@ -426,10 +457,8 @@
             <p class="author">By Freida McFadden</p>
             <p class="price">Rs 650</p>
           </a>
-          <!-- Book card: The Let Them Theory (ISBN 9781401971373) -->
           <a class="book-card" href="book.html#isbn-9781401971373">
             <span class="badge">NEW</span>
-            <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
             <div class="cover">
               The Let Them Theory
               <img
@@ -441,10 +470,8 @@
             <p class="author">By Mel Robbins</p>
             <p class="price">Rs 550</p>
           </a>
-          <!-- Book card: The Let Them Theory (ISBN 9781401971373) -->
           <a class="book-card" href="book.html#isbn-9780312577223">
             <span class="badge">NEW</span>
-            <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
             <div class="cover">
               The Nightingale
               <img
@@ -459,13 +486,12 @@
         </div>
       </section>
 
+      <!-- ======== Best Sellers========= -->
       <section id="Best">
         <h2 class="section-title">Best Sellers</h2>
         <div class="book-row shelf">
-          <!-- Book card: The Midnight Library (ISBN 9780525559474) -->
           <a class="book-card" href="book.html#isbn-9781984806734">
             <span class="badge">BEST SELLER</span>
-            <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
             <div class="cover">
               Beach Read
               <img
@@ -479,7 +505,6 @@
           </a>
           <a class="book-card" href="book.html#isbn-9780735211292">
             <span class="badge">BEST SELLER</span>
-            <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
             <div class="cover">
               Atomic Habits
               <img
@@ -494,7 +519,6 @@
 
           <a class="book-card" href="book.html#isbn-9780857197689">
             <span class="badge">BEST SELLER</span>
-            <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
             <div class="cover">
               The Psychology of Money
               <img
@@ -509,13 +533,12 @@
         </div>
       </section>
 
-      <section id="Coming Soon">
+      <!-- ======== Coming Soon========= -->
+      <section id="ComingSoon">
         <h2 class="section-title">Coming Soon</h2>
         <div class="book-row shelf">
-          <!-- Book card: The Midnight Library (ISBN 9780525559474) -->
           <a class="book-card" href="book.html#isbn-9780593438534">
             <span class="badge">COMING SOON</span>
-            <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
             <div class="cover">
               Every Summer After
               <img
@@ -524,13 +547,10 @@
               />
             </div>
             <h3>Every Summer After</h3>
-            <p class="author">By Emily Henry</p>
+            <p class="author">By Carley Fortune</p>
           </a>
-
-          <!-- Book card: The Midnight Library (ISBN 9780525559474) -->
-          <a class="book-card" href="book.html#isbn-97801984896391">
+          <a class="book-card" href="book.html#isbn-9781984896391">
             <span class="badge">COMING SOON</span>
-            <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
             <div class="cover">
               A Good Girl's Guide to Murder
               <img
@@ -541,11 +561,8 @@
             <h3>A Good Girl's Guide to Murder</h3>
             <p class="author">By Holly Jackson</p>
           </a>
-
-          <!-- Book card: The Midnight Library (ISBN 9780525559474) -->
           <a class="book-card" href="book.html#isbn-9781538742570">
             <span class="badge">COMING SOON</span>
-            <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
             <div class="cover">
               The Housemaid
               <img
@@ -556,11 +573,8 @@
             <h3>The Housemaid</h3>
             <p class="author">By Freida McFadden</p>
           </a>
-
-          <!-- Book card: The Midnight Library (ISBN 9780525559474) -->
           <a class="book-card" href="book.html#isbn-9780593334836">
             <span class="badge">COMING SOON</span>
-            <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
             <div class="cover">
               Book Lovers
               <img
@@ -571,11 +585,8 @@
             <h3>Book Lovers</h3>
             <p class="author">By Emily Henry</p>
           </a>
-
-          <!-- Book card: The Midnight Library (ISBN 9780525559474) -->
           <a class="book-card" href="book.html#isbn-9781416524304">
             <span class="badge">COMING SOON</span>
-            <!-- Cover box: the title shows behind the image, so if no cover exists you still see the title -->
             <div class="cover">
               Carrie
               <img
@@ -592,6 +603,7 @@
       <!-- ======== Customer Reviews ========= -->
       <section id="reviews">
         <h2 class="section-title">Customer Reviews</h2>
+        <!--row of review cards centered-->
         <div class="book-row">
           <!-- Review card -->
           <div class="review-card">
@@ -613,11 +625,15 @@
         </div>
       </section>
 
+      <!-- ======== Newsletter Signup Form ========= -->
       <section id="newsletter">
         <h2 class="section-title">Join Our Newsletter</h2>
         <p>New arrivals and events, straight to your inbox.</p>
         <!-- Hidden iframe prevents the page from reloading or jumping to the top -->
+
         <iframe name="hidden_iframe" id="hidden_iframe"></iframe>
+        <!-- form sends the email entered in field securely to address in the action section, so every email gets stored in a google form response sheet below-->
+        <!--on submit ,waits 300 milliseconds giving browser enough time to process the submission and clear the text box-->
         <form
           onsubmit="
             var f = this;
@@ -641,9 +657,12 @@
         </form>
       </section>
 
+      <!-- ======== Visit Us Map ========= -->
       <section id="visit">
         <h2 class="section-title">&#x1F4CD; Find Our Shop</h2>
 
+        <!--- loading lazy does not load the iframe until it is needed ,iframe contains map-->
+        <!--- target ="blank" opens the link in new tab. rel="noopener" prevents the new page from accessing the window object -->
         <iframe
           class="map"
           title="Map of Caudan Waterfront, Port Louis"
@@ -670,6 +689,7 @@
     </div>
 
     <!-- ================= FOOTER ================= -->
+    <!-- footer outside of main content to be displayed in every page-->
     <footer id="contact" class="main-footer">
       <div class="footer-container">
         <!-- First column: Shop location -->
@@ -689,10 +709,12 @@
 
           <p>
             ☎ <strong>Phone:</strong><br />
+            <!--tel: link allows users to click and call the number directly on supported devices-->
             <a href="tel:+2304541502">+230 454 1502</a>
           </p>
 
           <p>
+            <!--mailto: link opens the user's default email client to send an email to the specified address-->
             ✉ <strong>Email Us:</strong><br />
             <a href="mailto:Caudan@bookshopcorner.mu"
               >Caudan@bookshopcorner.mu</a
@@ -710,6 +732,7 @@
               target="_blank"
               rel="noopener"
             >
+              <!-- Inline SVG for Instagram icon -->
               <svg
                 width="24"
                 height="24"
@@ -760,31 +783,39 @@
       </div>
     </footer>
 
+    <!-- ================= JAVASCRIPT ================= -->
     <script>
       // ---------- 1. SEARCH books.xml ----------
-      var books = null; // loaded once, then reused
-
+      // books is a global variable. Load the XML file once, then reuse it for every search. This avoids re-downloading the file every time.
+      var books = null;
       // Text inside one child tag, e.g. <title>Dracula</title> gives "Dracula"
+      // getElementsByTagName returns a list, so we take the first one [0]. If there is no such tag, return an empty string.
       function txt(node, tag) {
         var e = node.getElementsByTagName(tag)[0];
         return e ? e.textContent.trim() : "";
       }
-      // Lower-case and remove spaces/hyphens so "Self Help" = "self-help" and ISBNs match with or without dashes
+      // converts string to lower-case and remove spaces/hyphens
       function norm(s) {
         return s.toLowerCase().replace(/[\s-]/g, "");
       }
 
-      // Download books.xml and turn every <book> into a simple object
+      // Download books.xml and turn every <book> into a simple  javascript object
+      //async function because we are using fetch for xml file
       async function loadBooks() {
-        if (books) return books;
+        if (books) return books; // already loaded, returns the cached array
+        // await fetch() downloads the file, then await res.text() reads it as text, then DOMParser parses it into an XML document
         var res = await fetch("books.xml");
+        //Checks if the fetch was successful, if not throws an error
         if (!res.ok) throw new Error("books.xml not found");
         var xml = new DOMParser().parseFromString(
           await res.text(),
           "application/xml",
         );
+
+        // Checks if the XML is valid, if not throws an error
         if (xml.getElementsByTagName("parsererror").length)
           throw new Error("books.xml is not valid XML");
+        //builds an array of book objects from the XML, each with properties like isbn, title, author, category, genre, price, quantity, availability, and datePublished
         books = Array.from(xml.getElementsByTagName("book")).map(function (b) {
           return {
             isbn: txt(b, "isbn"),
@@ -794,12 +825,15 @@
             genre: txt(b, "genre"),
             price: txt(b, "price"),
             qty: txt(b, "quantity"),
+            // availability is either the text in <availability> or <status> (some books.xml files use one, some the other)
+            availability: txt(b, "availability") || txt(b, "status"),
+            date: txt(b, "datePublished"),
           };
         });
         return books;
       }
 
-      // Small helper: build an element (textContent is safe against HTML injection)
+      // build an HTML element(clickable card) from a tag, style, and text (textContent is safe against HTML injection)
       function el(tag, style, text) {
         var e = document.createElement(tag);
         if (style) e.style.cssText = style;
@@ -807,7 +841,7 @@
         return e;
       }
 
-      // One result card, same look as your book cards
+      // Build a book card for the search results
       function resultCard(b) {
         // every card is a link to that book's page in book.html (id = "isbn-" + ISBN)
         var c = el(
@@ -825,7 +859,10 @@
           "position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;border-radius:4px",
         );
         img.src = "https://covers.openlibrary.org/b/isbn/" + b.isbn + "-M.jpg";
+        // If the image fails to load, the alt text will be displayed instead, which is the book title
         img.alt = "Cover of " + b.title;
+
+        // Append the image to the cover div, and then append the cover div to the card
         cover.appendChild(img);
         c.appendChild(cover);
         c.appendChild(
@@ -844,57 +881,74 @@
         // Determine the book's availability
         var status = (b.availability || "").toLowerCase();
 
+        // A book is considered "coming soon" if its availability text contains "coming" or if it has a future publication date
+        var isSoon =
+          status.indexOf("coming") !== -1 ||
+          (b.date !== "" && new Date(b.date) > new Date());
         var stockText = "";
-
-        if (status === "coming soon") {
+        if (isSoon) {
+          // Coming soon text is prioritised (these books have quantity 0 but are not "out of stock")
           stockText = " (coming soon)";
         } else if (
           status === "out of stock" ||
           (!status && Number(b.qty) <= 0)
         ) {
+          // Out of stock if quantity is 0 or availability text says "out of stock"
           stockText = " (out of stock)";
         }
-
         // Display price and availability
         c.appendChild(
           el(
             "p",
             "margin:0 0 8px;font-weight:bold",
-            "Rs " + b.price + (Number(b.qty) > 0 ? "" : " (out of stock)"),
+            "Rs " + b.price + stockText,
           ),
         );
         return c;
       }
 
-      // Run a search with whatever is in the box and the dropdown
+      // Run a search with whatever is in the searchbox and the  selected dropdown box
       async function runSearch() {
+        // Get the search query and selected genre/category, normalizing them for comparison
         var q = norm(document.getElementById("search-input").value);
         var sel = norm(document.getElementById("search-genre").value);
+        // Hide the homepage content and show the results section
         document.getElementById("homepage-content").style.display = "none";
         var section = document.getElementById("results");
         var list = document.getElementById("results-list");
         var msg = document.getElementById("results-msg");
-        section.style.display = "block";
-        list.replaceChildren();
+        section.style.display = "block"; // Show the results section
+        list.replaceChildren(); // Clear previous results
+
         try {
           var all = await loadBooks();
+          //loop through all books and filter them based on the search query and selected genre/category
           var found = all.filter(function (b) {
+            // Check if the book's genre or category matches the selected filter, or if "all" is selected
             var okGroup =
               sel === "all" ||
               norm(b.genre) === sel ||
-              norm(b.category) === sel; // Fiction/Non-Fiction are categories, the rest are genres
+              norm(b.category) === sel;
+            // Check if the search query is empty or if it matches the book's title, author, or ISBN
             var okText =
               q === "" || norm(b.title + b.author + b.isbn).indexOf(q) !== -1;
             return okGroup && okText;
           });
-          msg.textContent = " Search Results";
+          // Display the search results message and append each found book as a result card
+          msg.textContent = "Search Results";
           found.forEach(function (b) {
             list.appendChild(resultCard(b));
           });
+          // If no books were found, display a message indicating that
+          if (found.length === 0) {
+            msg.textContent = "No books found matching your search.";
+          }
+          // If there was an error loading the books.xml file, display an error message
         } catch (err) {
           msg.textContent =
             "Could not load books.xml. Keep it next to this page and open the site through a web server.";
         }
+        // Scroll smoothly to the results section
         section.scrollIntoView({ behavior: "smooth" });
       }
 
@@ -902,10 +956,10 @@
       document
         .getElementById("search-form")
         .addEventListener("submit", function (e) {
-          e.preventDefault(); // stay on the page
+          e.preventDefault(); // stays on the page
           runSearch();
         });
-      // "Our Books" in the menu shows every book
+      // "Our Books" in the menu shows all the books
       document
         .getElementById("all-books")
         .addEventListener("click", function (e) {
@@ -916,11 +970,10 @@
           runSearch();
         });
 
-      // ---------- NAVIGATION: NEWSLETTER, ADDRESS AND CONTACT ----------
-
+      // ---------- NAVIGATION: NEWSLETTER AND ADDRESS from other navigation tabs ----------
       document
         .querySelectorAll(
-          '.navbar a[href="#newsletter"], .navbar a[href="#visit"], .navbar a[href="#contact"]',
+          '.navbar a[href="#newsletter"], .navbar a[href="#visit"]',
         )
         .forEach(function (link) {
           link.addEventListener("click", function (e) {
@@ -954,7 +1007,7 @@
       }
 
       // ---------- 2. OPEN NOW / CLOSED NOW (Mauritius time) ----------
-      // Opening hours by weekday (0 = Sunday), 24-hour clock
+      // Opening hours by weekday using a 24-hour clock, where 0 = Sunday, 1 = Monday, ..., 6 = Saturday, values are [opening hour, closing hour]. For example, [9, 18] means open from 9 am to 6 pm
       var HOURS = {
         0: [10, 15],
         1: [9, 18],
@@ -965,29 +1018,40 @@
         6: [10, 17],
       };
       function updateStatus() {
+        // Get the current time in Mauritius timezone
         var n = new Date(
           new Date().toLocaleString("en-US", { timeZone: "Indian/Mauritius" }),
         );
+        // Calculate the current hour as a decimal (e.g 14.5 for 2:30 PM)
         var h = n.getHours() + n.getMinutes() / 60,
+          // Get the opening and closing hours for the current day of the week
           r = HOURS[n.getDay()];
+        // Check if the current time is within the opening hours
         var open = h >= r[0] && h < r[1];
+        // Update the text and color of the open-status element based on whether the shop is open or closed
         var s = document.getElementById("open-status");
         s.textContent = open ? "● Open now" : "● Closed now";
         s.style.color = open ? "#2e7d32" : "#b23b3b";
         // Public holidays are not checked
       }
       updateStatus();
+      // Update the open/closed status every minute in case the user leaves the page open
       setInterval(updateStatus, 60000);
+
+      // ---------- 3. WISHLIST CART COUNTER ----------
       function updateCartCounter() {
-          const cartCounter = document.getElementById("cart-counter");
+        // Get the cart counter element from the DOM
+        const cartCounter = document.getElementById("cart-counter");
+        // If the cart counter element doesn't exist, exit the function early
+        if (!cartCounter) return;
+        // Retrieve the wishlist from localStorage, or initialize it as an empty array if it doesn't exist
+        // localStorage = small key/value storage inside the browser. It keeps data after the tab is closed and only stores text
+        const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
 
-          if (!cartCounter) return;
-
-          const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
-
-          cartCounter.textContent = wishlist.length;
+        //the length of the wishlist array is displayed in the cart counter element, showing how many items are in the wishlist
+        cartCounter.textContent = wishlist.length;
       }
-
+      // Call the updateCartCounter function to initialize the cart counter when the page loads
       updateCartCounter();
     </script>
   </body>
