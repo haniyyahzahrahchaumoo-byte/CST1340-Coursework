@@ -441,65 +441,64 @@
         </recommendations>
     </book>
 
-
     <!--Postmortem-->
-    <book isbn="9780593374238">
+<book isbn="9780743477154">
 
-        <hook>Sixteen years after she vanished, Rachel Price comes home.</hook>
+    <hook>A killer is strangling women in Richmond, and the medical examiner is next on his list.</hook>
 
-        <synopsis>
-            <p>
-                Bel Price was two years old when her mother Rachel disappeared, leaving her alone
-                in a car. Sixteen years later, while Bel's family is filming a documentary about
-                the case, Rachel suddenly walks back into their lives.
-            </p>
-            <p>
-                Rachel says she was held captive the whole time, but Bel does not believe her story.
-                As she starts digging, she uncovers secrets that could change everything she knows
-                about her family.
-            </p>
-        </synopsis>
+    <synopsis>
+        <p>
+            Dr Kay Scarpetta is the chief medical examiner of Virginia. When a serial killer
+            begins attacking women in Richmond, she is called to each crime scene to piece
+            together what happened from the evidence left behind.
+        </p>
+        <p>
+            As the murders continue, the police have few leads and the pressure on Scarpetta
+            grows, both from the press and from inside her own office. She must use forensic
+            science to stop the killer before he strikes again.
+        </p>
+    </synopsis>
 
-        <reviews average="4.5" count="31">
+    <reviews average="4.4" count="29">
 
-            <breakdown>
-                <star value="5" count="20" percentage="65"/>
-                <star value="4" count="8" percentage="26"/>
-                <star value="3" count="2" percentage="6"/>
-                <star value="2" count="1" percentage="3"/>
-                <star value="1" count="0" percentage="0"/>
-            </breakdown>
+        <breakdown>
+            <star value="5" count="16" percentage="55"/>
+            <star value="4" count="9" percentage="31"/>
+            <star value="3" count="3" percentage="10"/>
+            <star value="2" count="1" percentage="3"/>
+            <star value="1" count="0" percentage="0"/>
+        </breakdown>
 
-            <review initials="LM"
-                    name="Leila M."
-                    date="November 17, 2026"
-                    rating="5">
-                <heading>Holly Jackson does it again</heading>
-                <comment>So many twists. The documentary format is really clever.</comment>
-            </review>
+        <review initials="TB"
+                name="Tariq B."
+                date="November 8, 2026"
+                rating="5">
+            <heading>Where forensic crime fiction began</heading>
+            <comment>Scarpetta is a great lead. The detail makes it feel real.</comment>
+        </review>
 
-            <review initials="SW"
-                    name="Sam W."
-                    date="October 27, 2026"
-                    rating="4">
-                <heading>Gripping</heading>
-                <comment>Bel is prickly, but you end up rooting for her.</comment>
-            </review>
+        <review initials="CL"
+                name="Camille L."
+                date="October 14, 2026"
+                rating="4">
+            <heading>Dark but gripping</heading>
+            <comment>Not for the faint-hearted, but I could not stop reading.</comment>
+        </review>
 
-            <note>Example reviews for this coursework site.</note>
+        <note>Example reviews for this coursework site.</note>
 
-        </reviews>
+    </reviews>
 
-        <recommendations heading="More Mystery books">
-            <bookRef isbn="9781538742570"/>
-            <bookRef isbn="9780743477154"/>
-            <bookRef isbn="9780007119318"/>
-            <bookRef isbn="9781420925531"/>
-            <bookRef isbn="9781984896391"/>
-            <bookRef isbn="9780349132617"/>
-        </recommendations>
+    <recommendations heading="More Mystery books">
+        <bookRef isbn="9781538742570"/>
+        <bookRef isbn="9780593374238"/>
+        <bookRef isbn="9780007119318"/>
+        <bookRef isbn="9781420925531"/>
+        <bookRef isbn="9781984896391"/>
+        <bookRef isbn="9780349132617"/>
+    </recommendations>
 
-    </book>
+</book>
     
     <!--Murder on the Orient Express-->
     <book isbn="9780007119318">
