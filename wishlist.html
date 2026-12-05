@@ -1,5 +1,7 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
+  <head>
+
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,196 +9,311 @@
     <title>My Shopping Cart | Bookshop Corner</title>
 
     <style>
-        .wishlist-page {
-            padding: 30px 20px;
-        }
+      .wishlist-page {
+        padding: 30px 20px;
+      }
 
-        .wishlist-heading {
-            text-align: center;
-            color: #640049;
-            margin-bottom: 10px;
-        }
+      .wishlist-heading {
+        text-align: center;
+        color: #640049;
+        margin-bottom: 10px;
+      }
 
-        #wishlist-count {
-            text-align: center;
-            color: #6b625c;
-            margin-bottom: 30px;
-        }
+      #wishlist-count {
+        text-align: center;
+        color: #6b625c;
+        margin-bottom: 30px;
+      }
 
-        .wishlist-grid {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 22px;
-        }
+      .wishlist-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 22px;
+      }
 
-        .empty-message {
-            text-align: center;
-            color: #6b625c;
-            margin: 40px 0;
-        }
+      .empty-message {
+        text-align: center;
+        color: #6b625c;
+        margin: 40px 0;
+      }
 
+      /* ---------- CHECKOUT AND ORDER SUMMARY ---------- */
 
         /* ---------- CHECKOUT AND ORDER SUMMARY ---------- */
 
+      .checkout-section,
+      .order-confirmation {
+        max-width: 650px;
+        margin: 40px auto;
+        padding: 30px;
+        background: #fffdf7;
+        border: 1px solid #e3d8c8;
+        border-radius: 16px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        box-sizing: border-box;
+      }
+
+      .checkout-section h2,
+      .order-confirmation h2 {
+        text-align: center;
+        color: #640049;
+        margin: 0 0 10px;
+      }
+
+      .checkout-section h3 {
+        color: #640049;
+        font-size: 17px;
+        margin-bottom: 15px;
+      }
+
+      .checkout-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin: 15px 0;
+        color: #6b625c;
+      }
+
+      .delivery-options {
+        margin: 25px 0;
+        padding: 20px;
+        background: #faf4ec;
+        border: 1px solid #e3d8c8;
+        border-radius: 10px;
+      }
+
+      .delivery-option {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 15px 0;
+        color: #6b625c;
+        cursor: pointer;
+      }
+
+      .delivery-option input {
+        accent-color: #640049;
+        cursor: pointer;
+      }
+
+      #delivery-message {
+        color: #6b625c;
+        font-size: 13px;
+        margin: 15px 0 0;
+      }
+
+      .checkout-total {
+        border-top: 1px solid #e3d8c8;
+        padding-top: 18px;
+        margin-top: 20px;
+        color: #640049;
+        font-size: 20px;
+        font-weight: bold;
+      }
+
+      #stock-warning {
+        padding: 12px;
+        background: #f9e9e9;
+        border-radius: 8px;
+        font-size: 14px;
+      }
+
+      .checkout-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 25px;
+      }
+
+      .checkout-buttons button {
+        cursor: pointer;
+      }
+
+      #checkout-btn,
+      #instagram-btn,
+      #confirm-success-btn {
+        background: #640049;
+        color: #fffdf7;
+      }
+
+      #checkout-btn:hover,
+      #instagram-btn:hover,
+      #confirm-success-btn:hover {
+        background: #8a1768;
+      }
+
+      #checkout-btn:disabled {
+        background: #c9b9c5;
+        cursor: not-allowed;
+      }
+
+      /* ---------- ORDER CONFIRMATION ---------- */
+
+      .order-confirmation {
+        display: none;
+        text-align: center;
+      }
+
+      .order-confirmation p {
+        color: #6b625c;
+        line-height: 1.6;
+      }
+
+      #order-summary-preview {
+        margin: 20px 0;
+        padding: 20px;
+        background: #faf4ec;
+        border: 1px solid #e3d8c8;
+        border-radius: 10px;
+        color: #6b625c;
+        text-align: left;
+        white-space: pre-wrap;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+      }
+
+      #copy-order-btn {
+        background: #c2a690;
+        color: white;
+      }
+
+      #copy-message {
+        font-size: 13px;
+        margin-top: 10px;
+      }
+
+      #cancel-order-btn,
+      #keep-cart-btn {
+        background: #fffdf7;
+        color: #640049;
+        border: 1px solid #640049;
+      }
+
+      #cancel-order-btn:hover,
+      #keep-cart-btn:hover {
+        background: #640049;
+        color: #fffdf7;
+      }
+
+      /* ---------- MOBILE CHECKOUT ---------- */
+
+      @media (max-width: 600px) {
         .checkout-section,
         .order-confirmation {
-            max-width: 650px;
-            margin: 40px auto;
-            padding: 30px;
-            background: #fffdf7;
-            border: 1px solid #e3d8c8;
-            border-radius: 16px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-            box-sizing: border-box;
-        }
-
-        .checkout-section h2,
-        .order-confirmation h2 {
-            text-align: center;
-            color: #640049;
-            margin: 0 0 10px;
-        }
-
-        .checkout-section h3 {
-            color: #640049;
-            font-size: 17px;
-            margin-bottom: 15px;
+          width: 95%;
+          padding: 20px;
+          margin: 25px auto;
         }
 
         .checkout-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            margin: 15px 0;
-            color: #6b625c;
-        }
-
-        .delivery-options {
-            margin: 25px 0;
-            padding: 20px;
-            background: #faf4ec;
-            border: 1px solid #e3d8c8;
-            border-radius: 10px;
-        }
-
-        .delivery-option {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin: 15px 0;
-            color: #6b625c;
-            cursor: pointer;
-        }
-
-        .delivery-option input {
-            accent-color: #640049;
-            cursor: pointer;
-        }
-
-        #delivery-message {
-            color: #6b625c;
-            font-size: 13px;
-            margin: 15px 0 0;
+          font-size: 14px;
         }
 
         .checkout-total {
-            border-top: 1px solid #e3d8c8;
-            padding-top: 18px;
-            margin-top: 20px;
-            color: #640049;
-            font-size: 20px;
-            font-weight: bold;
-        }
-
-        #stock-warning {
-            padding: 12px;
-            background: #f9e9e9;
-            border-radius: 8px;
-            font-size: 14px;
+          font-size: 18px;
         }
 
         .checkout-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 12px;
-            margin-top: 25px;
+          flex-direction: column;
         }
 
         .checkout-buttons button {
-            cursor: pointer;
+          width: 100%;
         }
+      }
+      .cart-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        margin-top: 25px;
+      }
 
-        #checkout-btn,
-        #instagram-btn,
-        #confirm-success-btn {
-            background: #640049;
-            color: #fffdf7;
-        }
+      .cart-actions #continue-shopping,
+      .cart-actions .checkout-buttons {
+        margin: 0;
+      }
 
-        #checkout-btn:hover,
-        #instagram-btn:hover,
-        #confirm-success-btn:hover {
-            background: #8a1768;
-        }
+      #remove-ordered-btn {
+        background: #a83232;
+        color: #fffdf7;
+        cursor: pointer;
+      }
 
-        #checkout-btn:disabled {
-            background: #c9b9c5;
-            cursor: not-allowed;
-        }
+      #remove-ordered-btn:hover {
+        background: #802020;
+      }
+      /* ---------- ORDER SUMMARY BOOK CARDS ---------- */
 
-        /* ---------- ORDER CONFIRMATION ---------- */
+      #order-book-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 25px 0;
+      }
 
-        .order-confirmation {
-            display: none;
-            text-align: center;
-        }
+      .cart-book-card {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 12px;
+        background: #faf4ec;
+        border: 1px solid #e3d8c8;
+        border-radius: 10px;
+      }
 
-        .order-confirmation p {
-            color: #6b625c;
-            line-height: 1.6;
-        }
+      .cart-book-cover {
+        flex-shrink: 0;
+        width: 65px;
+        height: 95px;
+        border-radius: 4px;
+        overflow: hidden;
+        background: #e8d5c4;
+      }
 
-        #order-summary-preview {
-            margin: 20px 0;
-            padding: 20px;
-            background: #faf4ec;
-            border: 1px solid #e3d8c8;
-            border-radius: 10px;
-            color: #6b625c;
-            text-align: left;
-            white-space: pre-wrap;
-            line-height: 1.7;
-            overflow-wrap: anywhere;
-        }
+      .cart-book-cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
 
-        #copy-order-btn {
-            background: #c2a690;
-            color: white;
-        }
+      .cart-book-details {
+        flex: 1;
+        min-width: 0;
+      }
 
-        #copy-message {
-            font-size: 13px;
-            margin-top: 10px;
-        }
+      .cart-book-title {
+        color: #640049;
+        text-decoration: none;
+      }
 
-        #cancel-order-btn,
-        #keep-cart-btn {
-            background: #fffdf7;
-            color: #640049;
-            border: 1px solid #640049;
-        }
+      .cart-book-title h3 {
+        margin: 0 0 6px;
+        font-size: 15px;
+      }
 
-        #cancel-order-btn:hover,
-        #keep-cart-btn:hover {
-            background: #640049;
-            color: #fffdf7;
-        }
+      .cart-book-author {
+        margin: 0 0 6px;
+        color: #6b625c;
+        font-size: 13px;
+      }
 
-        /* ---------- MOBILE CHECKOUT ---------- */
+      .cart-book-price {
+        margin: 0;
+        color: #640049;
+        font-weight: bold;
+      }
 
+      .cart-remove-btn {
+        flex-shrink: 0;
+        margin: 0;
+        padding: 7px 13px;
+        font-size: 12px;
+      }
         @media (max-width: 600px) {
 
             .checkout-section,
@@ -256,84 +373,85 @@
             margin: 25px 0;
         }
 
+      @media (max-width: 500px) {
         .cart-book-card {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            padding: 12px;
-            background: #faf4ec;
-            border: 1px solid #e3d8c8;
-            border-radius: 10px;
+          gap: 10px;
+          padding: 9px;
         }
 
         .cart-book-cover {
-            flex-shrink: 0;
-            width: 65px;
-            height: 95px;
-            border-radius: 4px;
-            overflow: hidden;
-            background: #e8d5c4;
-        }
-
-        .cart-book-cover img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .cart-book-details {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .cart-book-title {
-            color: #640049;
-            text-decoration: none;
+          width: 52px;
+          height: 78px;
         }
 
         .cart-book-title h3 {
-            margin: 0 0 6px;
-            font-size: 15px;
-        }
-
-        .cart-book-author {
-            margin: 0 0 6px;
-            color: #6b625c;
-            font-size: 13px;
-        }
-
-        .cart-book-price {
-            margin: 0;
-            color: #640049;
-            font-weight: bold;
+          font-size: 13px;
         }
 
         .cart-remove-btn {
-            flex-shrink: 0;
-            margin: 0;
-            padding: 7px 13px;
-            font-size: 12px;
+          padding: 6px 9px;
         }
+      }
+      /* ---------- Order success notification ---------- */
 
-        @media (max-width: 500px) {
-            .cart-book-card {
-                gap: 10px;
-                padding: 9px;
-            }
+      .order-success-notification {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+        width: min(420px, calc(100% - 40px));
+        box-sizing: border-box;
+      }
 
-            .cart-book-cover {
-                width: 52px;
-                height: 78px;
-            }
+      .order-success-content {
+        width: 100%;
+      }
 
-            .cart-book-title h3 {
-                font-size: 13px;
-            }
+      .order-success-content p {
+        margin: 0 0 20px;
+        font-size: 17px;
+        font-weight: 600;
+        color: #640049;
+      }
 
-            .cart-remove-btn {
-                padding: 6px 9px;
-            }
-        }
+      .order-success-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .order-success-buttons button {
+        width: 100%;
+        padding: 12px 18px;
+        border-radius: 25px;
+        border: 1px solid #640049;
+        background-color: #c2a690;
+        color: #fffdf7;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+      }
+
+      .order-success-buttons button:hover {
+        background-color: #640049;
+      }
+
+      .order-success-buttons #keep-cart-btn {
+        background-color: #fffdf7;
+        color: #640049;
+      }
+
+      .order-success-buttons #keep-cart-btn:hover {
+        background-color: #f0e5d9;
+      }
+
+      .ordered-badge {
+        background: #640049;
+      }
+      .cart-remove-btn {
+          padding: 6px 9px;
+      }
+
 
         /* ---------- Order success notification ---------- */
 
@@ -392,23 +510,20 @@
             background: #640049;
         }
     </style>
+  </head>
 
-</head>
-
-<body>
-
+  <body>
     <!-- HEADER -->
     <section id="top">
-        <div class="header-box">
-            <h1 class="main-title">
-                Bookshop Corner
-            </h1>
+      <div class="header-box">
+        <h1 class="main-title">Bookshop Corner</h1>
 
-            <p class="tagline">
-                A little corner of endless stories, where books come alive
-            </p>
-        </div>
-    </section>
+        <p class="tagline">
+          A little corner of endless stories, where books come alive
+        </p>
+      </div>
+
+
 
     <!-- NAVIGATION BAR -->
     <nav class="navbar">
@@ -425,29 +540,22 @@
 
     <!-- SHOPPING CART PAGE -->
     <main class="wishlist-page">
+      <div class="wishlist-heading">
+        <h1>My Shopping Cart</h1>
 
-        <div class="wishlist-heading">
+        <p>Your next favourite reads are waiting for you!</p>
 
-            <h1>My Shopping Cart</h1>
+        <p id="wishlist-count">You have 0 books in your cart.</p>
+      </div>
 
-            <p>
-                Your next favourite reads are waiting for you!
-            </p>
-
+      <!-- CART BOOK GRID -->
+      <section id="wishlist-container" class="book-row">
+        <!-- Cart items will be dynamically added here -->
+      </section>
             <p id="wishlist-count">
-                You have 0 books in your cart.
             </p>
 
         </div>
-
-
-        <!-- CART BOOK GRID -->
-        <section id="wishlist-container" class="book-row">
-
-            <!-- Cart items will be dynamically added here -->
-
-        </section>
-
 
         <!-- EMPTY CART MESSAGE -->
         <div id="empty-message" class="empty-message">
@@ -458,7 +566,7 @@
             </p>
 
             <a href="main.html#results" class="btn">
-                Explore Books
+                Explore Other Books
             </a>
 
         </div>
@@ -625,9 +733,6 @@
 
         </section>
 
-
-
-
         <!-- ORDER CONFIRMATION -->
         <section id="order-confirmation" class="order-confirmation">
 
@@ -653,83 +758,57 @@
                 You will be redirected to our Instagram chat
                 to finalise your purchase.
             </p>
-
             <div class="checkout-buttons">
-
                 <button id="instagram-btn" class="btn">
                     Continue to Instagram
                 </button>
-
                 <button id="cancel-order-btn" class="btn">
                     Cancel
                 </button>
-
             </div>
-
         </section>
 
+      <!-- SUCCESSFUL ORDER CONFIRMATION -->
+      <div
+        class="wishlist-notification order-success-notification"
+        id="successful-order"
+      >
+        <div class="notification-icon">✓</div>
 
-        <!-- SUCCESSFUL ORDER CONFIRMATION -->
-        <div class="wishlist-notification order-success-notification" id="successful-order">
+        <div class="order-success-content">
+          <p id="notification-message">
+            Have you successfully placed your order?
+          </p>
 
-            <div class="notification-icon">✓</div>
-
-            <div class="order-success-content">
-
-                <p id="notification-message">
-                    Have you successfully placed your order?
-                </p>
-
-                <div class="order-success-buttons">
-
-                    <button id="confirm-success-btn">
-                        Yes, order placed
-                    </button>
-
-                    <button id="keep-cart-btn">
-                        No, keep my cart
-                    </button>
-
-                </div>
-
-            </div>
-
+          <div class="order-success-buttons">
+            <button id="confirm-success-btn">Yes, order placed</button>
+            <button id="keep-cart-btn">No, keep my cart</button>
+          </div>
         </div>
+      </div>
 
-        <!-- REMOVE ORDERED BOOKS CONFIRMATION -->
-        <div class="wishlist-notification order-success-notification" id="remove-ordered-confirmation">
+      <!-- REMOVE ORDERED BOOKS CONFIRMATION -->
+      <div
+        class="wishlist-notification order-success-notification"
+        id="remove-ordered-confirmation"
+      >
+        <div class="notification-icon">!</div>
 
-            <div class="notification-icon">!</div>
+        <div class="order-success-content">
+          <p>Are you sure you want to remove your ordered books?</p>
 
-            <div class="order-success-content">
+          <div class="order-success-buttons">
+            <button id="confirm-remove-ordered-btn">Yes, remove books</button>
 
-                <p>
-                    Are you sure you want to remove your ordered books?
-                </p>
-
-                <div class="order-success-buttons">
-
-                    <button id="confirm-remove-ordered-btn">
-                        Yes, remove books
-                    </button>
-
-                    <button id="cancel-remove-ordered-btn">
-                        No, keep my cart
-                    </button>
-
-                </div>
-
-            </div>
-
+            <button id="cancel-remove-ordered-btn">No, keep my cart</button>
+          </div>
         </div>
-
-
+      </div>
     </main>
-
+    </section>
 
     <!-- FOOTER -->
     <footer id="contact" class="main-footer">
-
         <div class="footer-container">
 
             <!-- SHOP LOCATION -->
@@ -770,11 +849,8 @@
 
             <!-- SOCIAL MEDIA -->
             <div class="footer-column">
-
                 <h3>Follow Us</h3>
-
                 <p>
-
                     <a class="insta-link"
                         href="https://www.instagram.com/bookshop_corner?lqvp=NnF5MGJhdDZ4ZG9j&utm_source=qr"
                         target="_blank" rel="noopener">
@@ -803,41 +879,28 @@
                         </svg>
 
                         <span>Instagram</span>
-
                     </a>
-
                 </p>
-
             </div>
-
         </div>
-
-
-        <div class="footer-bottom">
-
-            <p class="copyright">
-                &copy; 2026 Bookshop Corner. All rights reserved.
-            </p>
-
-        </div>
-
+      <div class="footer-bottom">
+        <p class="copyright">
+          &copy; 2026 Bookshop Corner. All rights reserved.
+        </p>
+      </div>
     </footer>
-
 
     <!-- NOTIFICATION -->
     <div id="wishlist-notification" class="wishlist-notification">
+      <span class="notification-icon">✓</span>
 
-        <span class="notification-icon">✓</span>
-
-        <span id="notification-message"></span>
-
+      <span id="notification-message"></span>
     </div>
-
 
     <!-- JAVASCRIPT -->
     <script src="js/wishlist.js"></script>
+  </body>
 
 </body>
 
 </html>
-```
