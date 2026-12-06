@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="books-details.xsl"?>
+<!DOCTYPE bookContents SYSTEM "book-details.dtd">
 <bookContents>
     <!--Pride and Prejudice-->
     <book isbn="9780553213102">
@@ -388,57 +390,49 @@
         <hook>Sixteen years after she vanished, Rachel Price comes home.</hook>
 
         <synopsis>
-            <paragraph>
+            <p>
                 Bel Price was two years old when her mother Rachel disappeared, leaving her alone
                 in a car. Sixteen years later, while Bel's family is filming a documentary about
                 the case, Rachel suddenly walks back into their lives.
-            </paragraph>
-            <paragraph>
+            </p>
+            <p>
                 Rachel says she was held captive the whole time, but Bel does not believe her story.
                 As she starts digging, she uncovers secrets that could change everything she knows
                 about her family.
-            </paragraph>
+            </p>
         </synopsis>
 
-        <reviews>
-            <averageRating>4.5</averageRating>
-            <reviewCount>31</reviewCount>
+        <reviews average="4.5" count="31">
 
-            <ratingBreakdown>
-                <rating stars="5" percentage="65">20</rating>
-                <rating stars="4" percentage="26">8</rating>
-                <rating stars="3" percentage="6">2</rating>
-                <rating stars="2" percentage="3">1</rating>
-                <rating stars="1" percentage="0">0</rating>
-            </ratingBreakdown>
+        <breakdown>
+            <star value="5" count="20" percentage="65"/>
+            <star value="4" count="8" percentage="26"/>
+            <star value="3" count="2" percentage="6"/>
+            <star value="2" count="1" percentage="3"/>
+            <star value="1" count="0" percentage="0"/>
+        </breakdown>
 
-            <review>
-                <initials>LM</initials>
-                <name>Leila M.</name>
-                <date>November 17, 2026</date>
-                <rating>5</rating>
-                <heading>Holly Jackson does it again</heading>
-                <comment>So many twists. The documentary format is really clever.</comment>
-            </review>
+        <review initials="LM" name="Leila M." date="November 17, 2026" rating="5">
+            <heading>Holly Jackson does it again</heading>
+            <comment>So many twists. The documentary format is really clever.</comment>
+        </review>
 
-            <review>
-                <initials>SW</initials>
-                <name>Sam W.</name>
-                <date>October 27, 2026</date>
-                <rating>4</rating>
-                <heading>Gripping</heading>
-                <comment>Bel is prickly, but you end up rooting for her.</comment>
-            </review>
-        </reviews>
+        <review initials="SW" name="Sam W." date="October 27, 2026" rating="4">
+            <heading>Gripping</heading>
+            <comment>Bel is prickly, but you end up rooting for her.</comment>
+        </review>
 
-        <recommendations heading="More Mystery books">
-            <bookRef>9781538742570</bookRef>
-            <bookRef>9780743477154</bookRef>
-            <bookRef>9780007119318</bookRef>
-            <bookRef>9781420925531</bookRef>
-            <bookRef>9781984896391</bookRef>
-            <bookRef>9780349132617</bookRef>
-        </recommendations>
+        <note>Example reviews for this coursework site.</note>
+    </reviews>
+
+    <recommendations heading="More Mystery books">
+        <bookRef isbn="9781538742570"/>
+        <bookRef isbn="9780743477154"/>
+        <bookRef isbn="9780007119318"/>
+        <bookRef isbn="9781420925531"/>
+        <bookRef isbn="9781984896391"/>
+        <bookRef isbn="9780349132617"/>
+    </recommendations>
     </book>
 
     <!--Postmortem-->
@@ -838,8 +832,6 @@
                 <star value="1" count="0" percentage="0"/>
             </breakdown>
 
-            <note>Example reviews for this coursework site.</note>
-
             <review initials="ML" name="Marie L." date="November 15, 2026" rating="5">
                 <heading>Keep tissues nearby</heading>
                 <comment>Beautiful and heartbreaking. The two sisters will stay with me for a long time.</comment>
@@ -849,6 +841,8 @@
                 <heading>Our book club's favourite this year</heading>
                 <comment>Everyone had a different sister they related to. Great for discussion.</comment>
             </review>
+
+            <note>Example reviews for this coursework site.</note>
         </reviews>
 
         <recommendations heading="More Historical books">
@@ -877,8 +871,6 @@
                 <star value="1" count="0" percentage="0"/>
             </breakdown>
 
-            <note>Example reviews for this coursework site.</note>
-
             <review initials="RG" name="Rachel G." date="November 4, 2026" rating="5">
                 <heading>Everyone should read this</heading>
                 <comment>Anne feels like a real teenager talking to you. Heartbreaking.</comment>
@@ -888,6 +880,9 @@
                 <heading>Powerful</heading>
                 <comment>I read it at school and again now. It hits even harder as an adult.</comment>
             </review>
+
+            <note>Example reviews for this coursework site.</note>
+
         </reviews>
 
         <recommendations heading="More Historical books">
@@ -914,8 +909,6 @@
                 <star value="1" count="0" percentage="0"/>
             </breakdown>
 
-            <note>Example reviews for this coursework site.</note>
-
             <review initials="RC" name="Robert C." date="October 24, 2026" rating="5">
                 <heading>Reads like a novel</heading>
                 <comment>History has never been this easy to follow.</comment>
@@ -925,6 +918,8 @@
                 <heading>Very detailed</heading>
                 <comment>A lot of names to keep track of, but well worth it.</comment>
             </review>
+
+            <note>Example reviews for this coursework site.</note>
         </reviews>
 
         <recommendations heading="More Historical books">
@@ -951,8 +946,6 @@
                 <star value="1" count="0" percentage="0"/>
             </breakdown>
 
-            <note>Example reviews for this coursework site.</note>
-
             <review initials="KT" name="Kenji T." date="November 11, 2026" rating="5">
                 <heading>Short but unforgettable</heading>
                 <comment>Simple writing that makes it even more powerful.</comment>
@@ -962,6 +955,8 @@
                 <heading>Important reading</heading>
                 <comment>I could not stop thinking about it for days.</comment>
             </review>
+
+            <note>Example reviews for this coursework site.</note>
         </reviews>
 
         <recommendations heading="More Historical books">
@@ -988,7 +983,6 @@
                 <star value="1" count="0" percentage="0"/>
             </breakdown>
 
-            <note>Example reviews for this coursework site.</note>
 
             <review initials="MF" name="Megan F." date="November 23, 2026" rating="5">
                 <heading>Atticus is a hero</heading>
@@ -999,6 +993,8 @@
                 <heading>Funny and serious at once</heading>
                 <comment>Scout's voice is brilliant. The trial chapters are gripping.</comment>
             </review>
+
+            <note>Example reviews for this coursework site.</note>
         </reviews>
 
         <recommendations heading="More Historical books">
@@ -1025,8 +1021,6 @@
                 <star value="1" count="0" percentage="0"/>
             </breakdown>
 
-            <note>Example reviews for this coursework site.</note>
-
             <review initials="YH" name="Yusuf H." date="November 20, 2026" rating="5">
                 <heading>Actually practical</heading>
                 <comment>Every chapter ends with something you can try straight away.</comment>
@@ -1036,6 +1030,8 @@
                 <heading>Bought a second copy for my brother</heading>
                 <comment>Easy to read and I keep going back to the habit tracker idea.</comment>
             </review>
+
+            <note>Example reviews for this coursework site.</note>
         </reviews>
 
         <recommendations heading="More Self Help books">
@@ -1063,8 +1059,6 @@
                 <star value="1" count="1" percentage="3"/>
             </breakdown>
 
-            <note>Example reviews for this coursework site.</note>
-
             <review initials="JM" name="Jordan M." date="October 20, 2026" rating="4">
                 <heading>Changed how I think about money</heading>
                 <comment>Simple ideas, explained through stories. Good first money book.</comment>
@@ -1074,6 +1068,8 @@
                 <heading>Take it with a pinch of salt</heading>
                 <comment>Some good points, but a lot of repetition and few details.</comment>
             </review>
+
+            <note>Example reviews for this coursework site.</note>
         </reviews>
 
         <recommendations heading="More Self Help books">
@@ -1101,8 +1097,6 @@
                 <star value="1" count="0" percentage="0"/>
             </breakdown>
 
-            <note>Example reviews for this coursework site.</note>
-
             <review initials="SB" name="Sarah B." date="November 10, 2026" rating="5">
                 <heading>Changed how I deal with people</heading>
                 <comment>Simple idea, but I catch myself using it every single day now.</comment>
@@ -1112,6 +1106,8 @@
                 <heading>Good, but repetitive</heading>
                 <comment>The main idea is great. The book could have been half as long.</comment>
             </review>
+
+            <note>Example reviews for this coursework site.</note>
         </reviews>
 
         <recommendations heading="More Self Help books">
@@ -1139,8 +1135,6 @@
                 <star value="1" count="2" percentage="6"/>
             </breakdown>
 
-            <note>Example reviews for this coursework site.</note>
-
             <review initials="MK" name="Melissa K." date="October 26, 2026" rating="5">
                 <heading>Made me more positive</heading>
                 <comment>I started a gratitude journal because of this book.</comment>
@@ -1150,6 +1144,8 @@
                 <heading>Not for me</heading>
                 <comment>Nice message, but I prefer books with more practical advice.</comment>
             </review>
+
+            <note>Example reviews for this coursework site.</note>
         </reviews>
 
         <recommendations heading="More Self Help books">
@@ -1177,8 +1173,6 @@
                 <star value="1" count="0" percentage="0"/>
             </breakdown>
 
-            <note>Example reviews for this coursework site.</note>
-
             <review initials="PS" name="Priya S." date="November 18, 2026" rating="5">
                 <heading>The money book for non-money people</heading>
                 <comment>No jargon, just good stories. Every student should read this.</comment>
@@ -1188,6 +1182,8 @@
                 <heading>Short chapters, big ideas</heading>
                 <comment>Perfect for reading a chapter on the bus each morning.</comment>
             </review>
+
+            <note>Example reviews for this coursework site.</note>
         </reviews>
 
         <recommendations heading="More Self Help books">
@@ -1215,8 +1211,6 @@
                 <star value="1" count="0" percentage="0"/>
             </breakdown>
 
-            <note>Example reviews for this coursework site.</note>
-
             <review initials="HW" name="Hannah W." date="November 26, 2026" rating="5">
                 <heading>My favourite Emily Henry</heading>
                 <comment>Nora and Charlie's conversations are so funny.</comment>
@@ -1226,6 +1220,8 @@
                 <heading>Also a sister story</heading>
                 <comment>The relationship between Nora and Libby made me cry.</comment>
             </review>
+
+            <note>Example reviews for this coursework site.</note>
         </reviews>
 
         <recommendations heading="More Romance books">
@@ -1255,8 +1251,6 @@
                 <star value="1" count="0" percentage="0"/>
             </breakdown>
 
-            <note>Example reviews for this coursework site.</note>
-
             <review initials="JC" name="Julia C." date="November 1, 2026" rating="5">
                 <heading>Made me want a lake holiday</heading>
                 <comment>Nostalgic and romantic. The summer chapters are lovely.</comment>
@@ -1266,6 +1260,8 @@
                 <heading>Emotional</heading>
                 <comment>The back and forth between past and present works really well.</comment>
             </review>
+
+            <note>Example reviews for this coursework site.</note>
         </reviews>
 
         <recommendations heading="More Romance books">
@@ -1295,8 +1291,6 @@
                 <star value="1" count="0" percentage="0"/>
             </breakdown>
 
-            <note>Example reviews for this coursework site.</note>
-
             <review initials="ET" name="Emily T." date="November 13, 2026" rating="5">
                 <heading>Could not put it down</heading>
                 <comment>The interview transcripts and notes make you feel like you are solving it too.</comment>
@@ -1306,6 +1300,8 @@
                 <heading>Best YA mystery</heading>
                 <comment>Pip is clever and brave. I went straight on to book two.</comment>
             </review>
+
+            <note>Example reviews for this coursework site.</note>
         </reviews>
 
         <recommendations heading="More Mystery books">
@@ -1335,8 +1331,6 @@
                 <star value="1" count="1" percentage="2"/>
             </breakdown>
 
-            <note>Example reviews for this coursework site.</note>
-
             <review initials="FZ" name="Fatima Z." date="November 25, 2026" rating="5">
                 <heading>That twist!</heading>
                 <comment>I did not see it coming at all. Read it in one night.</comment>
@@ -1346,6 +1340,8 @@
                 <heading>Very addictive</heading>
                 <comment>Short chapters make it impossible to stop reading.</comment>
             </review>
+
+            <note>Example reviews for this coursework site.</note>
         </reviews>
 
         <recommendations heading="More Mystery books">
@@ -1375,8 +1371,6 @@
                 <star value="1" count="0" percentage="0"/>
             </breakdown>
 
-            <note>Example reviews for this coursework site.</note>
-
             <review initials="CB" name="Chantal B." date="November 27, 2026" rating="5">
                 <heading>Short and shocking</heading>
                 <comment>You feel so sorry for Carrie the whole way through.</comment>
@@ -1386,6 +1380,8 @@
                 <heading>A great first novel</heading>
                 <comment>The news reports and interviews between chapters are a clever touch.</comment>
             </review>
+
+            <note>Example reviews for this coursework site.</note>
         </reviews>
 
         <recommendations heading="More Horror books">

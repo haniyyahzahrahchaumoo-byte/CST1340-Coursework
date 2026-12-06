@@ -163,7 +163,6 @@
             <firstname>Arthur</firstname>
             <lastname>Conan Doyle</lastname>
         </author>
-        <publisher></publisher>
         <datePublished>2005-01-01</datePublished>
         <genres>
             <genre>Mystery</genre>
@@ -300,7 +299,6 @@
             <lastname>McCullough</lastname>
         </author>
         <publisher>Simon Schuster</publisher>
-        <datePublished>2006-06-27</datePublished>
         <genres>
             <genre>Non-Fiction</genre>
             <genre>Historical</genre>
@@ -492,7 +490,7 @@
             <genre>Mystery</genre>
         </genres>
         <price>600</price>
-        <quantity>12</quantity>
+        <quantity>0</quantity>
         <availability>Coming Soon</availability>
     </book>
     <book id="30">

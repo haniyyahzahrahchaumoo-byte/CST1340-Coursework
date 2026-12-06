@@ -1175,10 +1175,12 @@ a.book-card {
   background: #640049;
   color: #fffdf7;
   border: 1px solid #640049;
+  font-weight: 400;
 }
 
 .go-to-cart-btn:hover {
-  background: #8a1768;
+  background: #fffdf7;
+  color: #640049;
 }
 
 #continue-browsing-btn {

@@ -1,17 +1,31 @@
+<!--Root element: The catalogue must contain one or more books-->
 <!ELEMENT books (book+)>
+
+<!--Individual book element: defines the order of information in each book-->
 <!ELEMENT book (isbn, title, author, publisher?, datePublished?, genres, price, quantity, availability)>
 
+<!--Each book have an identifier-->
 <!ATTLIST book id CDATA #REQUIRED>
-<!ELEMENT author (firstname, lastname)>
 
 <!ELEMENT isbn (#PCDATA)>
+
 <!ELEMENT title (#PCDATA)>
+
+<!--author is a container element that holds the elements lastname and firstname-->
+<!ELEMENT author (firstname, lastname)>
 <!ELEMENT firstname (#PCDATA)>
 <!ELEMENT lastname (#PCDATA)>
+
+<!--optional publication information-->
 <!ELEMENT publisher (#PCDATA)>
 <!ELEMENT datePublished (#PCDATA)>
+
+<!--genres is a container element that holds one or more genre elements-->
 <!ELEMENT genres (genre+)>
 <!ELEMENT genre (#PCDATA)>
+
 <!ELEMENT price (#PCDATA)>
+
 <!ELEMENT quantity (#PCDATA)>
+
 <!ELEMENT availability (#PCDATA)>

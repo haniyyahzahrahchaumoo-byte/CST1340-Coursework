@@ -1,27 +1,39 @@
+<!--Root element: The catalogue must contain one or more books-->
 <!ELEMENT bookContents (book+)>
 
+<!--Individual book element: defines the order of information in each book-->
 <!ELEMENT book (hook, synopsis, reviews, recommendations)>
+
+<!--Each book have an identifier-->
 <!ATTLIST book isbn CDATA #REQUIRED>
 
 <!ELEMENT hook (#PCDATA)>
 
+<!-- Contains one or more paragraphs describing the book. -->
 <!ELEMENT synopsis (p+)>
 <!ELEMENT p (#PCDATA)>
 
+<!-- Contains the review summary, one or more individual reviews and an optional note in that specific order-->
 <!ELEMENT reviews (breakdown, review+, note?)>
+
+<!-- Stores the required overall average rating and total number of reviews-->
 <!ATTLIST reviews 
     average CDATA #REQUIRED 
     count   CDATA #REQUIRED
 >
 
-<!ELEMENT breakdown (#PCDATA)>
+<!-- Contains one or more star rating entries. -->
 <!ELEMENT breakdown (star+)>
+
+<!--EMPTY means it does not contain child elements or text content, it only has an attribute-->
 <!ELEMENT star EMPTY>
 <!ATTLIST star 
     value      CDATA #REQUIRED 
     count      CDATA #REQUIRED 
     percentage CDATA #REQUIRED
 >
+
+<!--each individual review contains a heading followed by a comment-->
 <!ELEMENT review (heading, comment)>
 <!ATTLIST review
     initials CDATA #REQUIRED
@@ -34,11 +46,14 @@
 <!ELEMENT comment (#PCDATA)>
 <!ELEMENT note (#PCDATA)>
 
+<!--contains one or more references to recommended books-->
 <!ELEMENT recommendations (bookRef+)>
+<!--stores the heading displayed above the recommendations-->
 <!ATTLIST recommendations
     heading CDATA #REQUIRED
 >
 <!ELEMENT bookRef EMPTY>
+<!--uses the ISBN to identify the recommended book in the main books.xml document-->
 <!ATTLIST bookRef
     isbn CDATA #REQUIRED
 >

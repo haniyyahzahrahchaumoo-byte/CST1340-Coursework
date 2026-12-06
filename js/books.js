@@ -73,8 +73,12 @@ function showNotification(message) {
   notification.classList.add("show");
 }
 
+function getSavedWishlist() {
+  return JSON.parse(localStorage.getItem("wishlist") || "[]");
+}
+
 function addToWishlist(bookID) {
-  const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+  const wishlist = getSavedWishlist();
 
   if (!wishlist.includes(bookID)) {
     wishlist.push(bookID);
@@ -83,9 +87,7 @@ function addToWishlist(bookID) {
 }
 
 function isInWishlist(bookID) {
-  const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
-
-  return wishlist.includes(bookID);
+  return getSavedWishlist().includes(bookID);
 }
 
 async function loadBookXSL() {
@@ -141,13 +143,6 @@ async function generateBookDetails() {
     const generatedBook = temporaryContainer.querySelector(
       `[data-isbn="${isbn}"]`,
     );
-
-    console.log("Current article ISBN:", isbn);
-    console.log("Matching generated book:", generatedBook);
-
-    if (generatedBook) {
-      console.log("Generated content:", generatedBook.innerHTML);
-    }
 
     if (!generatedBook) {
       console.warn("Book not found:", isbn);
@@ -244,9 +239,6 @@ function updateCartCounter() {
 
   if (!cartCounter) return;
 
-  const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
-
-  cartCounter.textContent = wishlist.length;
+  cartCounter.textContent = getSavedWishlist().length;
 }
-
 updateCartCounter();

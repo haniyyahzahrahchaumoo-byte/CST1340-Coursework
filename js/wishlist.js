@@ -3,8 +3,10 @@ const DELIVERY_FEE = 150;
 const FREE_DELIVERY_LIMIT = 1000;
 const INSTAGRAM_URL =
   "https://www.instagram.com/bookshop_corner?lqvp=NnF5MGJhdDZ4ZG9j&utm_source=qr";
+
 // Temporary selection for the current order
 let currentOrder = [];
+
 // Load the books from books.xml
 async function loadBooks() {
   try {
@@ -34,15 +36,10 @@ async function loadBooks() {
 
 function updateWishlistDisplay(bookCount) {
   const wishlistContainer = document.getElementById("wishlist-container");
-
   const emptyMessage = document.getElementById("empty-message");
-
   const wishlistCount = document.getElementById("wishlist-count");
-
   const continueShopping = document.getElementById("continue-shopping");
-
   const cartCounter = document.getElementById("cart-counter");
-
   const checkoutTrigger = document.getElementById("checkout-trigger-container");
 
   // Update the cart display
@@ -69,30 +66,15 @@ function updateWishlistDisplay(bookCount) {
 }
 
 function getWishlist() {
-  const savedWishlist = localStorage.getItem("wishlist");
-
-  if (savedWishlist === null) {
-    return [];
-  }
-
-  return JSON.parse(savedWishlist);
+  return JSON.parse(localStorage.getItem("wishlist") || "[]");
 }
 
 function findWishlistBooks(xmlDoc) {
   const wishlistIDs = getWishlist();
-  const allBooks = xmlDoc.querySelectorAll("book");
 
-  const wishlistBooks = [];
-
-  allBooks.forEach((book) => {
-    const bookID = book.getAttribute("id");
-
-    if (wishlistIDs.includes(bookID)) {
-      wishlistBooks.push(book);
-    }
-  });
-
-  return wishlistBooks;
+  return Array.from(xmlDoc.querySelectorAll("book")).filter((book) =>
+    wishlistIDs.includes(book.getAttribute("id")),
+  );
 }
 
 function findOrderBooks(xmlDoc) {
@@ -101,71 +83,17 @@ function findOrderBooks(xmlDoc) {
   return books.filter((book) => currentOrder.includes(book.getAttribute("id")));
 }
 
-function displayOrderBooks(xmlDoc) {
-  const container = document.getElementById("order-book-list");
-
-  container.innerHTML = "";
-
-  const orderBooks = findOrderBooks(xmlDoc);
-
-  if (orderBooks.length === 0) {
-    container.innerHTML = `
-            <p class="empty-order-message">
-                No books selected for this order.
-                Your saved cart has not been changed.
-            </p>
-        `;
-    return;
-  }
-
-  orderBooks.forEach((book) => {
-    const bookID = book.getAttribute("id");
-    const title =
-      book.getElementsByTagName("title")[0]?.textContent || "Untitled";
-    const author =
-      book.getElementsByTagName("author")[0]?.textContent || "Unknown author";
-    const price = book.getElementsByTagName("price")[0]?.textContent || "0";
-    const isbn = book.getAttribute("isbn");
-    const image = `https://covers.openlibrary.org/b/isbn/${isbn}-M.jpg`;
-
-    const card = document.createElement("div");
-    card.className = "cart-book-card";
-
-    card.innerHTML = `
-            <img class="cart-book-cover" src="${image}" alt="${title}">
-
-            <div class="cart-book-details">
-                <h3 class="cart-book-title">${title}</h3>
-                <p class="cart-book-author">${author}</p>
-                <p class="cart-book-price">Rs ${Number(price).toFixed(2)}</p>
-            </div>
-
-            <button class="cart-remove-btn" data-id="${bookID}">
-                Remove
-            </button>
-        `;
-
-    container.appendChild(card);
-  });
-}
-
 function updateOrderCheckout(xmlDoc) {
   const orderBooks = findOrderBooks(xmlDoc);
 
-  let subtotal = 0;
-  let hasUnavailableBooks = false;
+  const subtotal = orderBooks.reduce((total, book) => {
+  const price = Number(book.querySelector("price")?.textContent || 0);
+  return total + price;
+  }, 0);
 
-  orderBooks.forEach((book) => {
-    const price = Number(
-      book.getElementsByTagName("price")[0]?.textContent || 0,
-    );
-
-    subtotal += price;
-
-    if (!isBookOrderable(book)) {
-      hasUnavailableBooks = true;
-    }
-  });
+  const hasUnavailableBooks = orderBooks.some(
+    (book) => !isBookOrderable(book),
+  );
 
   // Get selected delivery method
   const deliveryMethod = document.querySelector(
@@ -197,11 +125,10 @@ function updateOrderCheckout(xmlDoc) {
   }
 
   // Calculate delivery fee
-  let deliveryFee = 0;
-
-  if (deliveryMethod === "delivery" && subtotal < FREE_DELIVERY_LIMIT) {
-    deliveryFee = DELIVERY_FEE;
-  }
+  const deliveryFee =
+  deliveryMethod === "delivery" && subtotal < FREE_DELIVERY_LIMIT
+    ? DELIVERY_FEE
+    : 0;
 
   const total = subtotal + deliveryFee;
 
@@ -243,32 +170,8 @@ function updateOrderCheckout(xmlDoc) {
   confirmButton.disabled = hasUnavailableBooks || orderBooks.length === 0;
 }
 
-document
-  .getElementById("order-book-list")
-  .addEventListener("click", function (event) {
-    if (event.target.classList.contains("cart-remove-btn")) {
-      const bookID = event.target.getAttribute("data-id");
-
-      // Remove the book from the current order only
-      currentOrder = currentOrder.filter((id) => id !== bookID);
-
-      // Refresh the order summary
-      displayOrderBooks(window.cartXMLDocument);
-      updateOrderCheckout(window.cartXMLDocument);
-    }
-  });
-
-function createBookCard(book) {
-  const id = book.getAttribute("id");
-  const orderedBooks = JSON.parse(localStorage.getItem("orderedBooks") || "[]");
-
-  const isOrdered = orderedBooks.includes(id);
+function getBookDetails(book) {
   const isbn = book.querySelector("isbn").textContent.trim();
-
-  const coverURL = `https://covers.openlibrary.org/b/isbn/${isbn}-M.jpg`;
-
-  const bookDetailsURL = `book.html#isbn-${isbn}`;
-
   const title = book.querySelector("title").textContent.trim();
 
   const firstName =
@@ -279,13 +182,36 @@ function createBookCard(book) {
 
   const author = `${firstName} ${lastName}`.trim();
 
+  const price = book.querySelector("price").textContent.trim();
+
+  const coverURL = `https://covers.openlibrary.org/b/isbn/${isbn}-M.jpg`;
+
+  return {
+    id: book.getAttribute("id"),
+    isbn,
+    title,
+    author,
+    price,
+    coverURL,
+  };
+}
+
+function createBookCard(book) {
+  const { id, isbn, title, author, price, coverURL } =
+    getBookDetails(book);
+
+  const orderedBooks = JSON.parse(
+    localStorage.getItem("orderedBooks") || "[]",
+  );
+
+  const isOrdered = orderedBooks.includes(id);
+  const bookDetailsURL = `book.html#isbn-${isbn}`;
+
   const genres = Array.from(book.querySelectorAll("genres > genre"))
     .map((genre) => genre.textContent.trim())
     .filter((genre) => genre !== "");
 
   const genreText = genres.join(", ");
-
-  const price = book.querySelector("price").textContent.trim();
 
   const availability =
     book.querySelector("availability")?.textContent.trim() || "";
@@ -338,21 +264,8 @@ function createBookCard(book) {
 }
 
 function createOrderBookCard(book) {
-  const id = book.getAttribute("id");
-  const isbn = book.querySelector("isbn").textContent.trim();
-  const title = book.querySelector("title").textContent.trim();
-
-  const firstName =
-    book.querySelector("author > firstname")?.textContent.trim() || "";
-
-  const lastName =
-    book.querySelector("author > lastname")?.textContent.trim() || "";
-
-  const author = `${firstName} ${lastName}`.trim();
-
-  const price = book.querySelector("price").textContent.trim();
-
-  const coverURL = `https://covers.openlibrary.org/b/isbn/${isbn}-M.jpg`;
+  const { id, isbn, title, author, price, coverURL } =
+    getBookDetails(book);
 
   const card = document.createElement("div");
   card.classList.add("cart-book-card");
@@ -385,23 +298,17 @@ function displayOrderBooks(xmlDoc) {
 
   orderBookList.innerHTML = "";
 
-  const allBooks = xmlDoc.querySelectorAll("book");
+  const orderBooks = Array.from(xmlDoc.querySelectorAll("book")).filter(
+    (book) => currentOrder.includes(book.getAttribute("id")),
+  );
 
-  allBooks.forEach((book) => {
-    const bookID = book.getAttribute("id");
-
-    if (currentOrder.includes(bookID)) {
-      const card = createOrderBookCard(book);
-
-      orderBookList.appendChild(card);
-    }
+  orderBooks.forEach((book) => {
+    orderBookList.appendChild(createOrderBookCard(book));
   });
 }
 
 function removeFromWishlist(bookID) {
-  let wishlist = getWishlist();
-
-  wishlist = wishlist.filter((id) => id !== bookID);
+  const wishlist = getWishlist().filter((id) => id !== bookID);
 
   localStorage.setItem("wishlist", JSON.stringify(wishlist));
 }
@@ -435,8 +342,6 @@ function displayWishlist(xmlDoc) {
   });
 
   updateWishlistDisplay(wishlistBooks.length);
-
-  updateCheckout(wishlistBooks);
 }
 
 document
@@ -446,11 +351,9 @@ document
       const bookID = event.target.dataset.id;
 
       // Remove the book from the ordered books list
-      let orderedBooks = JSON.parse(
+      const orderedBooks = JSON.parse(
         localStorage.getItem("orderedBooks") || "[]",
-      );
-
-      orderedBooks = orderedBooks.filter((id) => id !== bookID);
+      ).filter((id) => id !== bookID);
 
       localStorage.setItem("orderedBooks", JSON.stringify(orderedBooks));
 
@@ -459,82 +362,14 @@ document
 
       // Refresh the cart
       loadBooks().then((xmlDoc) => {
-        if (xmlDoc) {
-          displayWishlist(xmlDoc);
-        }
+        if (xmlDoc) displayWishlist(xmlDoc);
       });
     }
   });
 
 loadBooks().then((xmlDoc) => {
-  if (xmlDoc) {
-    displayWishlist(xmlDoc);
-  }
+  if (xmlDoc) displayWishlist(xmlDoc);
 });
-
-function updateCheckout(wishlistBooks) {
-  const checkoutSection = document.getElementById("checkout-section");
-
-  const subtotalElement = document.getElementById("cart-subtotal");
-
-  const deliveryFeeElement = document.getElementById("delivery-fee");
-
-  const totalElement = document.getElementById("cart-total");
-
-  const deliveryMessage = document.getElementById("delivery-message");
-
-  const stockWarning = document.getElementById("stock-warning");
-
-  const checkoutButton = document.getElementById("checkout-btn");
-
-  // Hide checkout if the cart is empty
-  if (wishlistBooks.length === 0) {
-    checkoutTrigger.style.display = "flex";
-    return;
-  }
-
-  // Calculate subtotal
-  let subtotal = 0;
-
-  wishlistBooks.forEach((book) => {
-    const priceText = book.querySelector("price").textContent.trim();
-
-    const price = Number(priceText.replace(/[^0-9.]/g, ""));
-
-    subtotal += price;
-  });
-
-  // Get selected delivery method
-  const selectedMethod = document.querySelector(
-    'input[name="delivery-method"]:checked',
-  ).value;
-
-  // Calculate delivery fee
-  let deliveryFee = 0;
-
-  if (selectedMethod === "delivery") {
-    if (subtotal < FREE_DELIVERY_LIMIT) {
-      deliveryFee = DELIVERY_FEE;
-
-      deliveryMessage.textContent = `A delivery fee of Rs ${DELIVERY_FEE} applies to orders below Rs ${FREE_DELIVERY_LIMIT}.`;
-    } else {
-      deliveryMessage.textContent =
-        "Congratulations! Your order qualifies for free delivery.";
-    }
-  } else {
-    deliveryMessage.textContent = "Pick-up selected. No additional charges.";
-  }
-
-  // Calculate total
-  const total = subtotal + deliveryFee;
-
-  // Display amounts
-  subtotalElement.textContent = `Rs ${subtotal.toFixed(2)}`;
-
-  deliveryFeeElement.textContent = `Rs ${deliveryFee.toFixed(2)}`;
-
-  totalElement.textContent = `Rs ${total.toFixed(2)}`;
-}
 
 // Listen for changes in delivery preference
 document.querySelectorAll('input[name="delivery-method"]').forEach((radio) => {
@@ -557,20 +392,15 @@ function isBookOrderable(book) {
     book.querySelector("quantity")?.textContent.trim() || 0,
   );
 
-  if (
-    availability === "out of stock" ||
-    availability === "coming soon" ||
-    quantity <= 0
-  ) {
-    return false;
-  }
-
-  return true;
+  return (
+    availability !== "out of stock" &&
+    availability !== "coming soon" &&
+    quantity > 0
+  );
 }
 
 function generateOrderSummary() {
-  let summary = "BOOKSHOP CORNER - ORDER DETAILS\n";
-  summary += "==============================\n\n";
+  let summary = `BOOKSHOP CORNER - ORDER DETAILS\n\n`;
 
   // Customer details
   const name = document.getElementById("customer-name").value.trim();
@@ -592,27 +422,24 @@ function generateOrderSummary() {
   currentOrder.forEach((bookID) => {
     const book = window.cartXMLDocument.querySelector(`book[id="${bookID}"]`);
 
-    if (book) {
-      const title = book.querySelector("title")?.textContent || "Unknown title";
-      const author =
-        book.querySelector("author")?.textContent || "Unknown author";
-      const price = parseFloat(book.querySelector("price")?.textContent || 0);
+    if (!book) return;
 
-      subtotal += price;
+    const { title, author, price } = getBookDetails(book);
+    const numericPrice = Number(price);
 
-      summary += `- ${title} by ${author} - Rs ${price.toFixed(2)}\n`;
-    }
-  });
+    subtotal += numericPrice;
+
+    summary += `- ${title} by ${author || "Unknown author"} - Rs ${numericPrice.toFixed(2)}\n`;
+      });
 
   const deliveryMethod = document.querySelector(
     'input[name="delivery-method"]:checked',
   ).value;
 
-  let deliveryFee = 0;
-
-  if (deliveryMethod === "delivery" && subtotal < FREE_DELIVERY_LIMIT) {
-    deliveryFee = DELIVERY_FEE;
-  }
+  const deliveryFee =
+  deliveryMethod === "delivery" && subtotal < FREE_DELIVERY_LIMIT
+    ? DELIVERY_FEE
+    : 0;
 
   const total = subtotal + deliveryFee;
 
@@ -654,10 +481,13 @@ document.getElementById("checkout-btn").addEventListener("click", function () {
 
   // Select books that are available and haven't been ordered
   currentOrder = cartBooks
-    .filter((book) => isBookOrderable(book))
-    .filter((book) => !orderedBooks.includes(book.getAttribute("id")))
+    .filter(
+      (book) =>
+        isBookOrderable(book) &&
+        !orderedBooks.includes(book.getAttribute("id")),
+    )
     .map((book) => book.getAttribute("id"));
-
+    
   // Count books excluded from this order
   const unavailableCount = cartBooks.filter(
     (book) => !isBookOrderable(book),
