@@ -1,29 +1,37 @@
+/* cream background for the whole site */
 body {
   background-color: rgba(245, 244, 220, 0.867);
   margin: 0;
   padding: 20px;
 }
+
+/* table rows get a light line underneath */
 tr {
   border-bottom: 1px solid #efe8dc;
   color: #333333;
   font-size: 16px;
   padding: 10px 18px;
 }
+
+/* a bit of space inside each table cell */
 td {
   padding: 10px 14px;
   font-size: 15px;
 }
 
-/* all links are burgundy by default */
+/* all links are burgundy to match the theme */
 a {
   color: #640049;
 }
 
+/* lighter burgundy when you hover over a link */
 a:hover {
-  color: #8a1768; /* slightly lighter burgundy on hover */
+  color: #8a1768;
 }
-/* ================= FOOTER ================= */
 
+/*footer section*/
+
+/* main footer box with a brown line on top */
 .main-footer {
   background-color: #e9ded1;
   border-top: 3px solid #a98262;
@@ -33,7 +41,7 @@ a:hover {
   box-sizing: border-box;
 }
 
-/* Three equal columns across the footer */
+/* footer split into 3 equal columns using grid */
 .footer-container {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -42,18 +50,18 @@ a:hover {
   align-items: start;
 }
 
-/* Individual footer columns */
+/* padding inside each column, min-width 0 stops long text overflowing */
 .footer-column {
   padding: 10px 35px;
   min-width: 0;
 }
 
-/* Vertical separators */
+/* thin line between the columns but not after the last one */
 .footer-column:not(:last-child) {
   border-right: 1px solid #c5a991;
 }
 
-/* Footer headings */
+/* column headings in Georgia so they look a bit more bookish */
 .footer-column h3 {
   color: #643c38;
   font-family: Georgia, serif;
@@ -62,7 +70,7 @@ a:hover {
   margin-bottom: 18px;
 }
 
-/* Footer paragraphs */
+/* footer text with more line spacing so it's easier to read */
 .footer-column p {
   color: #332a25;
   font-size: 15px;
@@ -70,7 +78,7 @@ a:hover {
   margin: 0 0 12px;
 }
 
-/* Footer links */
+/* footer links, overflow-wrap lets the long email go onto the next line */
 .footer-column a {
   color: #643c38;
   text-decoration: none;
@@ -78,19 +86,20 @@ a:hover {
   overflow-wrap: anywhere;
 }
 
+/* underline and lighter colour on hover */
 .footer-column a:hover {
   color: #a98262;
   text-decoration: underline;
 }
 
-/* Instagram icon and text */
+/* puts the instagram logo and the text side by side */
 .insta-link {
   display: inline-flex;
   align-items: center;
   gap: 10px;
 }
 
-/* Copyright section */
+/* copyright line at the bottom with a line above it */
 .footer-bottom {
   display: block;
   width: 100%;
@@ -102,6 +111,7 @@ a:hover {
   box-sizing: border-box;
 }
 
+/* copyright text itself, small and bold */
 .footer-bottom .copyright {
   margin: 0;
   color: #643c38;
@@ -109,31 +119,39 @@ a:hover {
   font-weight: 600;
 }
 
-/* Responsive footer for mobile screens */
+/* on phones the 3 columns go under each other instead */
 @media (max-width: 650px) {
+
+  /* one column only */
   .footer-container {
     grid-template-columns: 1fr;
     gap: 15px;
   }
 
+  /* less side padding since the screen is small */
   .footer-column {
     padding: 15px 10px;
   }
 
+  /* the lines go underneath now instead of on the right */
   .footer-column:not(:last-child) {
     border-right: none;
     border-bottom: 1px solid #c5a991;
   }
 
+  /* less gap above the copyright */
   .footer-bottom {
     margin-top: 20px;
   }
 }
+
+/* times in the hours table, grey and on the right */
 .hours {
   color: grey;
   text-align: right;
 }
 
+/* list items shown as blocks with a line under each one */
 li {
   border-bottom: 1px solid #efe8dc;
   display: block;
@@ -142,34 +160,44 @@ li {
   text-decoration: none;
   font-size: 16px;
 }
+
+/* forms are centred and wrap onto a new line if there's no space */
 form {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   justify-content: center;
 }
-details[open] > summary {
+
+/* the tab that is open turns burgundy so you know which one you're on */
+details[open]>summary {
   background-color: #640049 !important;
 }
 
+/*header and navbar*/
+
+/* box at the very top with the shop name */
 .header-box {
   background: #fffdf7;
   text-align: center;
   padding: 18px 10px 12px;
 }
 
+/* shop name */
 .main-title {
   color: #640049;
   margin: 0 0 4px;
   font-size: 34px;
 }
 
+/* small italic line under the shop name */
 .tagline {
   color: olive;
   font-style: italic;
   margin: 0;
 }
 
+/* menu bar, sticky so it stays at the top when you scroll down */
 .navbar {
   display: flex;
   flex-wrap: wrap;
@@ -187,12 +215,14 @@ details[open] > summary {
   z-index: 100;
 }
 
+/* menu links, bold with no underline */
 .navbar a {
   color: #640049;
   text-decoration: none;
   font-weight: bold;
 }
 
+/* headings for each section of the home page */
 .section-title {
   text-align: center;
   color: #640049;
@@ -200,16 +230,15 @@ details[open] > summary {
   font-size: 28px;
 }
 
+/* leaves space at the top so the sticky navbar doesn't cover the heading */
 #top,
 #visit {
   scroll-margin-top: 70px;
 }
 
-/* Hover effect for book cards (Bookshop Corner)
-   Link this file in the <head> of your page:
-   <link rel="stylesheet" href="hover.css">
-   Then add class="book-card" to each book card <div>. */
+/*book card hover*/
 
+/* soft shadow and a transition so the hover is smooth */
 .book-card {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
   transition:
@@ -217,31 +246,34 @@ details[open] > summary {
     box-shadow 0.3s ease;
 }
 
+/* card moves up a little and the shadow gets bigger */
 .book-card:hover {
   transform: translateY(-8px);
   box-shadow: 0 14px 24px rgba(100, 0, 73, 0.18);
 }
 
-/* the cover tilts slightly, like pulling a book off a shelf */
+/* cover image also animates */
 .book-card img {
   transition: transform 0.3s ease;
 }
 
+/* cover tilts a bit, like taking a book off a shelf */
 .book-card:hover img {
   transform: rotate(-2deg) scale(1.04);
 }
 
-/* turn the animation off for people who prefer less motion */
+/* turns the animation off if the user has reduced motion on */
 @media (prefers-reduced-motion: reduce) {
+
   .book-card,
   .book-card img {
     transition: none;
   }
 }
 
-/* ===== BOOKSHELF ===== */
-/* (!important is needed because your cards use inline styles) */
-
+/* bookshelf section */
+/* !important is used here because the inline styles in the html were overriding these rules */
+/* space between the shelf rows */
 .shelf {
   row-gap: 40px !important;
   max-width: 1100px;
@@ -249,32 +281,34 @@ details[open] > summary {
   padding: 10px 0 20px;
 }
 
-/* the books stand on the wood, so the card box disappears */
+/* take away the card box so it looks like the books are on the shelf */
 .shelf .book-card {
   background: transparent !important;
   border: none !important;
   box-shadow: none;
 }
 
-/* the wooden plank: each card draws one piece and the pieces join up */
+/* the wooden plank, every card draws its own bit and they join together */
 .shelf .book-card::after {
   content: "";
   position: absolute;
-  top: 207px; /* 12px card padding + 195px cover height */
-  left: -11px; /* half of the 22px gap between cards */
+  top: 207px;
+  /* 12px padding + 195px cover */
+  left: -11px;
+  /* half of the 22px gap */
   right: -11px;
   height: 14px;
   background: linear-gradient(#8a6446, #6b4a33 55%, #553925);
   box-shadow: 0 8px 12px -6px rgba(49, 30, 18, 0.5);
 }
 
-/* move the title below the plank */
+/* move the book title down so it's under the plank */
 .shelf .book-card h3 {
   margin-top: 26px !important;
 }
 
-/* make the cover look like a standing book */
-.shelf .book-card > div {
+/* shadow under the cover so it looks like it's standing up */
+.shelf .book-card>div {
   box-shadow:
     0 1px 1px rgba(40, 22, 12, 0.14),
     0 8px 16px -6px rgba(40, 22, 12, 0.35);
@@ -282,36 +316,38 @@ details[open] > summary {
   transform-origin: 50% 100%;
 }
 
-/* hover on the shelf: the card stays put and only the book tips up */
+/* on the shelf the card itself doesn't move */
 .shelf .book-card:hover {
   transform: none;
   box-shadow: none;
 }
 
-.shelf .book-card:hover > div {
+/* only the book lifts and tilts */
+.shelf .book-card:hover>div {
   transform: translateY(-8px) rotate(-2deg);
 }
 
+/* image doesn't tilt again, the div already does it */
 .shelf .book-card:hover img {
   transform: none;
 }
 
+/* no shelf animation for reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .shelf .book-card > div {
+  .shelf .book-card>div {
     transition: none;
   }
 }
 
-/* =====================================================
-   STYLES MOVED OUT OF index.html (no more inline styles)
-   ===================================================== */
+/*search bar on top of webpage*/
 
-/* ---------- Search band ---------- */
+/* burgundy strip behind the search bar */
 .search-band {
   background: #640049;
   padding: 28px 20px;
 }
 
+/* white rounded search box */
 #search-form {
   max-width: 560px;
   margin: 0 auto;
@@ -323,6 +359,7 @@ details[open] > summary {
   padding: 4px 6px 4px 18px;
 }
 
+/* genre dropdown on the left with a small line after it */
 #search-genre {
   border: none;
   background: transparent;
@@ -335,6 +372,7 @@ details[open] > summary {
   margin-right: 10px;
 }
 
+/* text box takes up the rest of the space */
 #search-input {
   flex: 1;
   min-width: 0;
@@ -346,6 +384,7 @@ details[open] > summary {
   padding: 10px;
 }
 
+/* round search button with the icon in the middle */
 .search-btn {
   border: none;
   background: #c2a690;
@@ -358,18 +397,21 @@ details[open] > summary {
   justify-content: center;
 }
 
-/* ---------- Search results ---------- */
+/*search results*/
+
+/* hidden until someone searches, the js shows it */
 #results {
   display: none;
   scroll-margin-top: 20px;
 }
 
+/* message like "5 books found" */
 #results-msg {
   text-align: center;
   margin: 0 0 20px;
 }
 
-/* a centred row of cards (used by search results and reviews) */
+/* row of cards in the middle, used for results and reviews */
 .book-row {
   display: flex;
   flex-wrap: wrap;
@@ -377,23 +419,27 @@ details[open] > summary {
   justify-content: center;
 }
 
+/* just centres text with some space above */
 .center-text {
   text-align: center;
   margin-top: 20px;
 }
 
+/* link to the xml catalogue page */
 .xml-link {
   color: #640049;
   font-weight: bold;
 }
 
-/* ---------- Banner (hero) ---------- */
+/*banner */
+
+/* banner area at the top of the home page */
 .hero {
   text-align: center;
   margin-top: 10px;
 }
 
-/* title with a thin tan line on each side */
+/* banner title, flex so the lines can sit on both sides */
 .hero-title {
   display: flex;
   align-items: center;
@@ -406,6 +452,7 @@ details[open] > summary {
     serif;
 }
 
+/* the thin lines left and right of the title */
 .hero-title::before,
 .hero-title::after {
   content: "";
@@ -414,6 +461,7 @@ details[open] > summary {
   background: #c2a690;
 }
 
+/* subtitle under the banner title */
 .hero-sub {
   margin: 0 0 18px;
   color: olive;
@@ -422,6 +470,7 @@ details[open] > summary {
     serif;
 }
 
+/* banner photo, object-fit cover so it doesn't stretch */
 .hero-img {
   display: block;
   width: 100%;
@@ -432,12 +481,15 @@ details[open] > summary {
   box-shadow: 0 8px 24px rgba(100, 0, 73, 0.15);
 }
 
-/* ---------- Welcome card (under the banner) ---------- */
+/*welcome card */
+
+/* card under the banner, it's a link so the colour and underline are removed */
 .welcome-card {
   display: flex;
   align-items: center;
   gap: 26px;
-  width: 100%; /* same width as the banner photo */
+  width: 100%;
+  /* same width as the banner */
   box-sizing: border-box;
   margin: 30px 0 10px;
   padding: 22px 32px;
@@ -452,12 +504,13 @@ details[open] > summary {
     box-shadow 0.3s ease;
 }
 
+/* darker border and bigger shadow on hover */
 .welcome-card:hover {
   border-color: #c2a690;
   box-shadow: 0 10px 24px rgba(100, 0, 73, 0.14);
 }
 
-/* the burgundy book on the left */
+/* little burgundy book made with css only, no image */
 .welcome-book {
   position: relative;
   flex-shrink: 0;
@@ -467,10 +520,11 @@ details[open] > summary {
   border-radius: 3px 8px 8px 3px;
   box-shadow:
     inset 7px 0 0 #4a0036,
-    /* darker spine */ 0 10px 16px -6px rgba(60, 0, 44, 0.45);
+    /* the darker spine */
+    0 10px 16px -6px rgba(60, 0, 44, 0.45);
 }
 
-/* gold label with a rounded top, like the picture */
+/* gold label on the front of the book, rounded at the top */
 .welcome-book span {
   position: absolute;
   top: 12px;
@@ -489,11 +543,13 @@ details[open] > summary {
     serif;
 }
 
+/* text part of the card fills the middle */
 .welcome-info {
   flex: 1;
   min-width: 0;
 }
 
+/* small uppercase text above the heading */
 .welcome-kicker {
   margin: 0 0 4px;
   color: olive;
@@ -504,6 +560,7 @@ details[open] > summary {
   text-transform: uppercase;
 }
 
+/* main heading in the card */
 .welcome-heading {
   margin: 0 0 4px;
   color: #2b1d1a;
@@ -512,6 +569,7 @@ details[open] > summary {
     serif;
 }
 
+/* the "by ..." line */
 .welcome-by {
   margin: 0 0 8px;
   color: #5e524c;
@@ -520,6 +578,7 @@ details[open] > summary {
     sans-serif;
 }
 
+/* extra info like date and time */
 .welcome-meta {
   margin: 0;
   color: #6b625c;
@@ -528,11 +587,12 @@ details[open] > summary {
     sans-serif;
 }
 
+/* bold parts in burgundy */
 .welcome-meta strong {
   color: #640049;
 }
 
-/* arrow on the right slides a little on hover */
+/* arrow on the right side of the card */
 .welcome-arrow {
   flex-shrink: 0;
   color: #640049;
@@ -540,40 +600,55 @@ details[open] > summary {
   transition: transform 0.3s ease;
 }
 
+/* arrow moves right a bit when hovering the card */
 .welcome-card:hover .welcome-arrow {
   transform: translateX(6px);
 }
 
-/* phones: smaller banner title and welcome card */
+/* smaller banner and welcome card on phones */
 @media (max-width: 650px) {
+
+  /* smaller title */
   .hero-title {
     font-size: 24px;
     gap: 10px;
   }
+
+  /* shorter banner photo */
   .hero-img {
     height: 240px;
   }
+
+  /* less padding in the card */
   .welcome-card {
     padding: 18px;
     gap: 16px;
   }
+
+  /* smaller book */
   .welcome-book {
     width: 60px;
     height: 84px;
   }
+
   .welcome-heading {
     font-size: 20px;
   }
+
+  /* no space for the arrow so it's hidden */
   .welcome-arrow {
     display: none;
   }
 }
 
-/* ---------- Tab panels ---------- */
+/*tabs*/
+
+/* space above the tabs section */
 #info {
   margin-top: 30px;
 }
 
+/* about us tab */
 .about-panel {
   background: #ede1d0;
   color: #000;
@@ -582,10 +657,12 @@ details[open] > summary {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 
+/* space between the paragraphs in the about tab */
 .about-panel p {
   margin: 0 0 14px;
 }
 
+/* genres tab */
 .genre-panel {
   background: #fffdf7;
   border: 1px solid #e3d8c8;
@@ -594,6 +671,7 @@ details[open] > summary {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 
+/* opening hours tab, same colour as the page background */
 .hours-panel {
   background: rgba(245, 244, 220, 0.867);
   border: 1px solid #e3d8c8;
@@ -602,6 +680,7 @@ details[open] > summary {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 
+/* services tab, overflow hidden so the corners stay rounded */
 .services-panel {
   background: #ede1d0;
   border: 1px solid #e3d8c8;
@@ -610,7 +689,9 @@ details[open] > summary {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 
-/* ---------- Opening hours table ---------- */
+/*opening hours*/
+
+/* hours table in the middle, half the width */
 .hours-table {
   width: 50%;
   margin: 0 auto;
@@ -619,6 +700,7 @@ details[open] > summary {
   overflow: hidden;
 }
 
+/* table heading row */
 .hours-table th {
   background-color: #eae0d5;
   color: #643c38;
@@ -626,12 +708,14 @@ details[open] > summary {
   font-size: 15px;
 }
 
+/* shows if the shop is open or closed right now (set by js) */
 #open-status {
   text-align: center;
   font-weight: bold;
   color: #640049;
 }
 
+/* row for the public holiday note */
 .holiday {
   font-size: 15px;
   background-color: #eae0d5;
@@ -640,12 +724,15 @@ details[open] > summary {
   text-align: center;
 }
 
-/* ---------- Services (2 x 2 grid) ---------- */
+/*services*/
+
+/* 2 by 2 grid, goes to 1 column when the screen is too small */
 .services-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 }
 
+/* each service has an icon on the left and text next to it */
 .service {
   display: flex;
   align-items: center;
@@ -653,19 +740,19 @@ details[open] > summary {
   padding: 24px 28px;
 }
 
-/* dashed lines between the 4 boxes:
-   boxes 1 and 2 (top row) get a line underneath,
-   boxes 1 and 3 (left column) get a line on the right */
+/* dashed line under the top two boxes */
 .service:nth-child(1),
 .service:nth-child(2) {
   border-bottom: 1px dashed #cdbfa8;
 }
 
+/* dashed line on the right of the left two boxes */
 .service:nth-child(1),
 .service:nth-child(3) {
   border-right: 1px dashed #cdbfa8;
 }
 
+/* name of the service */
 .service-title {
   font:
     bold 17px Arial,
@@ -673,6 +760,7 @@ details[open] > summary {
   color: #1f1a17;
 }
 
+/* short description under it */
 .service-text {
   font:
     15px Arial,
@@ -680,7 +768,8 @@ details[open] > summary {
   color: #6b625c;
 }
 
-/* ---------- Book cards ---------- */
+/*book cards*/
+/* space at the top when jumping to these sections from the menu */
 #new,
 #Best,
 #reviews,
@@ -689,6 +778,7 @@ details[open] > summary {
   scroll-margin-top: 20px;
 }
 
+/* the card itself, position relative so the badge can sit in the corner */
 .book-card {
   position: relative;
   width: 195px;
@@ -699,6 +789,7 @@ details[open] > summary {
   text-align: center;
 }
 
+/* small "new" or "bestseller" label on the top left */
 .badge {
   position: absolute;
   top: 8px;
@@ -713,7 +804,7 @@ details[open] > summary {
   border-radius: 10px;
 }
 
-/* the title shows behind the image, so if no cover exists you still see the title */
+/* cover box, the title is behind the image so it still shows if the image is missing */
 .cover {
   position: relative;
   width: 130px;
@@ -730,6 +821,7 @@ details[open] > summary {
   color: #640049;
 }
 
+/* image covers the whole box on top of the title */
 .cover img {
   position: absolute;
   top: 0;
@@ -740,30 +832,36 @@ details[open] > summary {
   border-radius: 4px;
 }
 
+/* book title */
 .book-card h3 {
   font-size: 15px;
   margin: 10px 0 2px;
   color: #640049;
 }
 
+/* author name under the title */
 .author {
   margin: 0 0 4px;
   font-size: 13px;
   color: #6b625c;
 }
 
+/* genres, smaller and grey */
 .book-genres {
   margin: 4px 0;
   font-size: 12px;
   color: #6b625c;
 }
 
+/* price in bold */
 .price {
   margin: 0 0 8px;
   font-weight: bold;
 }
 
-/* ---------- Customer reviews ---------- */
+/*reviews*/
+
+/* box for each customer review */
 .review-card {
   width: 300px;
   background: #fffdf7;
@@ -774,27 +872,33 @@ details[open] > summary {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
+/* review in italic like a quote */
 .review-text {
   font-style: italic;
   color: #6b625c;
 }
 
+/* name of the person who wrote it */
 .review-name {
   font-weight: bold;
   margin-top: 10px;
   color: #640049;
 }
 
-/* ---------- Newsletter ---------- */
+/*newsletter*/
+
+/* newsletter section centred */
 #newsletter {
   text-align: center;
   margin-top: 50px;
 }
 
+/* hidden iframe, the form sends to it so the page doesn't reload */
 #hidden_iframe {
   display: none;
 }
 
+/* rounded email box */
 .email-input {
   width: 260px;
   max-width: 90%;
@@ -806,7 +910,7 @@ details[open] > summary {
     serif;
 }
 
-/* one button style for Subscribe, View in Google Maps and Get directions */
+/* one button style used for subscribe, google maps and directions */
 .btn {
   display: inline-block;
   background: #c2a690;
@@ -822,7 +926,9 @@ details[open] > summary {
   cursor: pointer;
 }
 
-/* ---------- Map ---------- */
+/*map*/
+
+/* embedded google map, full width with rounded corners */
 .map {
   width: 100%;
   height: 350px;
@@ -830,12 +936,15 @@ details[open] > summary {
   border-radius: 12px;
 }
 
+/* buttons under the map */
 .map-buttons {
   text-align: center;
   margin-top: 14px;
 }
 
-/* ---------- Footer ---------- */
+/*contact section*/
+
+/* contact area at the bottom of the page */
 #contact {
   background-color: #eae0d5;
   color: #3d312c;
@@ -845,6 +954,7 @@ details[open] > summary {
   font-family: Georgia, serif;
 }
 
+/* headings in the contact area */
 #contact h3 {
   color: #630d43;
   text-align: left;
@@ -852,21 +962,25 @@ details[open] > summary {
   font-size: 20px;
 }
 
+/* contact text */
 #contact p {
   margin: 4px 0;
   font-size: 15px;
   line-height: 1.5;
 }
 
+/* contact links without underline */
 #contact a {
   color: #630d43;
   text-decoration: none;
 }
 
+/* email address in bold */
 .email-link {
   font-weight: bold;
 }
 
+/* small copyright text */
 #contact .copyright {
   margin: 10px 0 0;
   font-size: 13px;
@@ -874,73 +988,78 @@ details[open] > summary {
   text-align: center;
 }
 
-/* book cards are links to book.html: keep the normal text look */
+/* book cards that link to book.html, keeps the text looking normal */
 a.book-card {
   display: block;
   color: inherit;
   text-decoration: none;
 }
 
-/* ---------- Hover effect for search result cards ---------- */
-/* The cards are made by JavaScript inside #results-list.
-   "> *" means every element directly inside #results-list,
-   so it works for both <div> cards and <a> (link) cards */
-#results-list > * {
+/*search result cards hover*/
+
+/* the js makes these cards, > * means every card directly inside the list */
+#results-list>* {
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease;
 }
 
-#results-list > *:hover {
+/* same lift as the home page cards */
+#results-list>*:hover {
   transform: translateY(-8px);
-  /* !important is needed because the JavaScript gives each card
-     an inline box-shadow, and inline styles beat style.css */
+  /* !important because the js puts an inline box-shadow on each card */
   box-shadow: 0 14px 24px rgba(100, 0, 73, 0.18) !important;
 }
 
-/* the cover tilts slightly, like on the home page */
+/* cover images in the results */
 #results-list img {
   transition: transform 0.3s ease;
 }
 
-#results-list > *:hover img {
+/* cover tilts like on the home page */
+#results-list>*:hover img {
   transform: rotate(-2deg) scale(1.04);
 }
 
-/* cards that link to book.html keep normal text colour, no underline */
-#results-list > a {
+/* result cards that are links keep the normal text colour */
+#results-list>a {
   color: inherit;
   text-decoration: none;
 }
 
-/* no animation for people who prefer less motion */
+/* no animation for reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  #results-list > *,
+
+  #results-list>*,
   #results-list img {
     transition: none;
   }
 }
 
-/* no animation for people who prefer less motion */
+/* same thing again for the div cards */
 @media (prefers-reduced-motion: reduce) {
-  #results-list > div,
+
+  #results-list>div,
   #results-list img {
     transition: none;
   }
 }
 
-/* ------ BOOK CATALOGUE PAGE (books.xml + books.xsl) ----- */
+/*catalogue page (books.xml and books.xsl) */
 
+/* main area of the catalogue page */
 .catalogue-main {
   max-width: 1200px;
   margin: 40px auto;
 }
 
+/* intro text above the table */
 .intro {
   text-align: center;
   margin-bottom: 25px;
 }
 
+/* box around the table, it scrolls if the table is too big */
 .table-container {
   width: 100%;
   max-height: 70vh;
@@ -950,12 +1069,14 @@ a.book-card {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
+/* min-width so the columns don't get squashed on small screens */
 .catalogue-table {
   border-collapse: collapse;
   width: 100%;
   min-width: 800px;
 }
 
+/* header row, sticky so you can still see it when scrolling down */
 .catalogue-table th {
   background-color: #640049;
   color: white;
@@ -967,6 +1088,7 @@ a.book-card {
   z-index: 1;
 }
 
+/* normal cells with a line under each row */
 .catalogue-table td {
   padding: 12px 10px;
   border-bottom: 1px solid #efe8dc;
@@ -975,7 +1097,7 @@ a.book-card {
   text-align: left;
 }
 
-/* Centre the short columns */
+/* centre the columns that only have short values */
 .catalogue-table td:nth-child(1),
 .catalogue-table td:nth-child(2),
 .catalogue-table th:nth-child(3),
@@ -987,30 +1109,36 @@ a.book-card {
   text-align: center;
 }
 
-/* Left-align the headings of the long text columns */
+/* headings for the long text columns go on the left */
 .catalogue-table th:nth-child(4),
 .catalogue-table th:nth-child(5) {
   text-align: left;
 }
 
+/* every second row is a bit darker so it's easier to follow */
 .catalogue-table tr:nth-child(even) {
   background-color: #f8f1e8;
 }
 
+/* highlight the row you're hovering */
 .catalogue-table tr:hover {
   background-color: #ede1d0;
 }
 
+/* green when the book is in stock */
 .in-stock {
   color: #2e7d32;
   font-weight: bold;
 }
+
+/* red when it's out of stock, nowrap keeps it on one line */
 .out-of-stock {
   color: #c62828;
   font-weight: bold;
   white-space: nowrap;
 }
 
+/* footer on the catalogue page */
 .catalogue-footer {
   background-color: #eae0d5;
   color: #6e5d55;
@@ -1023,8 +1151,9 @@ a.book-card {
     serif;
 }
 
-/* WISHLIST BUTTONS */
+/*wishlist buttons*/
 
+/* shared style for the add and remove buttons */
 .add-to-wishlist,
 .remove-btn {
   display: inline-block;
@@ -1039,8 +1168,7 @@ a.book-card {
     border-color 0.2s ease;
 }
 
-/* ADD TO WISHLIST */
-
+/* add to wishlist button, filled burgundy */
 .add-to-wishlist {
   margin-top: 15px;
   background-color: #640049;
@@ -1048,13 +1176,13 @@ a.book-card {
   border: 1px solid #640049;
 }
 
+/* lighter on hover, but only if the button isn't disabled */
 .add-to-wishlist:hover:not(:disabled) {
   background-color: #8a1768;
   border-color: #8a1768;
 }
 
-/* ALREADY ADDED */
-
+/* when the book is already added the button goes pale and can't be clicked */
 .add-to-wishlist:disabled {
   background-color: #eadfe8;
   color: #640049;
@@ -1062,8 +1190,7 @@ a.book-card {
   cursor: default;
 }
 
-/* REMOVE FROM WISHLIST */
-
+/* remove button, just an outline */
 .remove-btn {
   margin-top: 12px;
   background-color: #fffdf7;
@@ -1071,20 +1198,22 @@ a.book-card {
   border: 1px solid #640049;
 }
 
+/* fills in burgundy on hover */
 .remove-btn:hover {
   background-color: #640049;
   color: #fffdf7;
 }
 
-/* KEYBOARD ACCESSIBILITY */
-
+/* outline shows when you use the tab key to get to the button */
 .add-to-wishlist:focus-visible,
 .remove-btn:focus-visible {
   outline: 3px solid #b58aa9;
   outline-offset: 3px;
 }
 
-/* WISHLIST NOTIFICATION */
+/*wishlist popup*/
+
+/* popup in the middle of the screen, hidden until the js adds .show */
 .wishlist-notification {
   position: fixed;
   top: 50%;
@@ -1116,12 +1245,14 @@ a.book-card {
   z-index: 1000;
 }
 
+/* fades in and slides up a little when shown */
 .wishlist-notification.show {
   opacity: 1;
   visibility: visible;
   transform: translate(-50%, -50%);
 }
 
+/* round burgundy circle with the tick inside */
 .notification-icon {
   display: flex;
   align-items: center;
@@ -1138,11 +1269,13 @@ a.book-card {
   font-weight: bold;
 }
 
+/* the "added to wishlist" text */
 #notification-message {
   font-size: 16px;
   font-weight: 600;
 }
 
+/* message and buttons stacked in a column */
 .notification-content {
   display: flex;
   flex-direction: column;
@@ -1150,6 +1283,7 @@ a.book-card {
   gap: 12px;
 }
 
+/* buttons one under the other */
 .notification-buttons {
   display: flex;
   flex-direction: column;
@@ -1157,6 +1291,7 @@ a.book-card {
   width: 100%;
 }
 
+/* both buttons full width, works for the link and the button */
 .notification-buttons a,
 .notification-buttons button {
   display: block;
@@ -1171,6 +1306,7 @@ a.book-card {
   text-decoration: none;
 }
 
+/* go to wishlist button, filled */
 .go-to-cart-btn {
   background: #640049;
   color: #fffdf7;
@@ -1183,6 +1319,7 @@ a.book-card {
   color: #640049;
 }
 
+/* continue browsing button, outline only */
 #continue-browsing-btn {
   background: #fffdf7;
   color: #640049;
@@ -1192,17 +1329,21 @@ a.book-card {
 #continue-browsing-btn:hover {
   background: #f0e5d9;
 }
+
+/* book names on the wishlist page are links but look like normal text */
 .wishlist-book-link {
   color: inherit;
   text-decoration: none;
 }
 
+/* turn burgundy on hover so you know you can click */
 .wishlist-book-link:hover {
   color: #640049;
 }
 
-/* ---------- Checkout Form ---------- */
+/* checkout form*/
 
+/* white box around the whole form */
 .checkout-section {
   max-width: 750px;
   margin: 40px auto;
@@ -1212,12 +1353,14 @@ a.book-card {
   border-radius: 12px;
 }
 
+/* form title */
 .checkout-section h2 {
   text-align: center;
   color: #640049;
   margin-bottom: 25px;
 }
 
+/* each group of fields (details, address, delivery) */
 .checkout-section fieldset {
   border: 1px solid #e3d8c8;
   border-radius: 10px;
@@ -1225,18 +1368,21 @@ a.book-card {
   margin-bottom: 20px;
 }
 
+/* name of each group */
 .checkout-section legend {
   color: #640049;
   font-weight: bold;
   padding: 0 8px;
 }
 
+/* labels go above the inputs */
 .checkout-section label {
   display: block;
   margin: 12px 0 6px;
   font-weight: 600;
 }
 
+/* text boxes full width, radio buttons are left out */
 .checkout-section input:not([type="radio"]),
 .checkout-section textarea {
   width: 100%;
@@ -1248,11 +1394,13 @@ a.book-card {
   background: white;
 }
 
+/* address box, can only be resized up and down */
 .checkout-section textarea {
   min-height: 85px;
   resize: vertical;
 }
 
+/* burgundy border when you click into a field */
 .checkout-section input:focus,
 .checkout-section textarea:focus {
   outline: none;
@@ -1260,7 +1408,7 @@ a.book-card {
   box-shadow: 0 0 0 2px rgba(100, 0, 73, 0.12);
 }
 
-/* Delivery options */
+/* radio button and its text on the same line */
 .delivery-option {
   display: flex !important;
   align-items: center;
@@ -1268,10 +1416,12 @@ a.book-card {
   font-weight: normal !important;
 }
 
+/* makes the radio buttons burgundy instead of blue */
 .delivery-option input[type="radio"] {
   accent-color: #640049;
 }
 
+/* message that changes depending on which delivery is picked */
 #delivery-message {
   color: #640049;
   font-size: 14px;
